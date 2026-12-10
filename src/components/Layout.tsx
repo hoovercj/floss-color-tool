@@ -99,7 +99,6 @@ export const Footer = () => {
                     <Link to="/about">About</Link>
                     <Link to="/about#privacy">Privacy</Link>
                     <Link to="/about#disclosures">Disclosures</Link>
-                    <Link to="/about#data">Data sources</Link>
                     {kofiUrl && <a href={kofiUrl} target="_blank" rel="noopener noreferrer">☕ Support on Ko-fi</a>}
                     {githubSponsorsUrl && <a href={githubSponsorsUrl} target="_blank" rel="noopener noreferrer">GitHub Sponsors</a>}
                     <a href={SITE_CONFIG.repoUrl} target="_blank" rel="noopener noreferrer">Source</a>

@@ -1,15 +1,12 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router';
 import { SITE_CONFIG } from '../config';
-import { BRANDS } from '../data/brands';
-import { useCatalog } from '../data/catalog-context';
 import { hasAffiliatePrograms, hasAmazonProgram, REGIONS } from '../lib/retail';
 import { updateSettings, useSettings, type RegionId } from '../state/user-data';
 
 export const AboutPage = () => {
     const { hash } = useLocation();
     const { region } = useSettings();
-    const catalog = useCatalog();
     const { kofiUrl, githubSponsorsUrl } = SITE_CONFIG.support;
 
     useEffect(() => {
@@ -40,6 +37,11 @@ export const AboutPage = () => {
             </ul>
             <p className="notice">
                 Screen colors are approximations. Monitors, dye lots, sheen and lighting all change how floss looks, so check real skeins before committing to a large project.
+            </p>
+            <p>
+                {SITE_CONFIG.contactEmail
+                    ? <>Spotted a wrong color, or have a request? Email <a href={`mailto:${SITE_CONFIG.contactEmail}`}>{SITE_CONFIG.contactEmail}</a>.</>
+                    : <>Spotted a wrong color? <a href={`${SITE_CONFIG.repoUrl}/issues`} target="_blank" rel="noopener noreferrer">Open an issue</a>.</>}
             </p>
 
             <h2 id="privacy">Privacy</h2>
@@ -79,23 +81,6 @@ export const AboutPage = () => {
                     </p>
                 </>
             )}
-
-            <h2 id="data">Data sources</h2>
-            <ul>
-                {BRANDS.map(brand => (
-                    <li key={brand.id}>
-                        <strong>{brand.name}</strong> ({catalog.threadsByBrand[brand.id].length} colors): {brand.source.description}{' '}
-                        {brand.source.url && <a href={brand.source.url} target="_blank" rel="noopener noreferrer">Source</a>}
-                    </li>
-                ))}
-            </ul>
-            <p>
-                DMC, Anchor and other brand names are trademarks of their respective owners and are used only to identify their products.
-                This site is not affiliated with or endorsed by any thread manufacturer.
-                {SITE_CONFIG.contactEmail
-                    ? <> Spotted a wrong color, or have a request? Email <a href={`mailto:${SITE_CONFIG.contactEmail}`}>{SITE_CONFIG.contactEmail}</a>.</>
-                    : <> Spotted a wrong color? <a href={`${SITE_CONFIG.repoUrl}/issues`} target="_blank" rel="noopener noreferrer">Open an issue</a>.</>}
-            </p>
         </div>
     );
 };
