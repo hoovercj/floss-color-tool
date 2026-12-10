@@ -1,4 +1,4 @@
-import { Columns2, Image, Info, LayoutList, Monitor, Moon, Package, Palette, Sun } from 'lucide-react';
+import { Scale, Image, Info, LayoutList, Monitor, Moon, Package, Palette, Sun } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
 import { SITE_CONFIG } from '../config';
@@ -67,7 +67,7 @@ export const Header = () => {
                     </NavLink>
                     <NavItem to="/palette" icon={<Palette size={16} />} label="Palette" />
                     <NavItem to="/stash" icon={<Package size={16} />} label="My stash" badge={Object.keys(stash).length} />
-                    <NavItem to="/compare" icon={<Columns2 size={16} />} label="Compare" badge={compare.length} />
+                    <NavItem to="/compare" icon={<Scale size={16} />} label="Compare" badge={compare.length} />
                     <NavItem to="/image" icon={<Image size={16} />} label="From image" />
                     <NavItem to="/about" icon={<Info size={16} />} label="About" />
                 </nav>

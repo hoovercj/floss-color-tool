@@ -1,4 +1,4 @@
-import { Columns2, PackageCheck, PackagePlus, Star } from 'lucide-react';
+import { Scale, PackageCheck, PackagePlus, Star } from 'lucide-react';
 import type { MouseEvent } from 'react';
 import type { Thread } from '../models/thread';
 import { toggleCompare, toggleFavorite, toggleStash, useCompare, useFavorites, useStash } from '../state/user-data';
@@ -48,7 +48,7 @@ export const ThreadActions = ({ thread }: { thread: Thread }) => {
                 title={inCompare ? 'Remove from compare' : 'Add to compare'}
                 onClick={stop(() => toggleCompare(thread.key))}
             >
-                <Columns2 size={17} />
+                <Scale size={17} />
             </button>
         </span>
     );
