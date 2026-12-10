@@ -1,4 +1,4 @@
-import type { Brand } from '../Models/thread';
+import type { Brand } from '../models/thread';
 
 const LEGACY_SOURCE = {
     description: 'Screen approximations bundled with Floss Color Tool since 2018 (original source undocumented). Not measured from physical skeins.',

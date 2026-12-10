@@ -1,5 +1,5 @@
 import { averageLab, hexToLab, isValidHex, labToHex, normalizeHex } from '../lib/color';
-import { threadKey, type Brand, type Thread, type ThreadType } from '../Models/thread';
+import { threadKey, type Brand, type Thread, type ThreadType } from '../models/thread';
 
 const THREAD_TYPES: ThreadType[] = ['solid', 'variegated', 'metallic'];
 

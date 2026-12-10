@@ -1,4 +1,4 @@
-import type { Thread } from '../Models/thread';
+import type { Thread } from '../models/thread';
 import { BRANDS, getBrand } from './brands';
 import { parseThreadCsv } from './parse-threads';
 

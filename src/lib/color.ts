@@ -90,6 +90,10 @@ export const averageLab = (labs: Lab[]): Lab => {
 const toRadians = (degrees: number): number => (degrees * Math.PI) / 180;
 const toDegrees = (radians: number): number => (radians * 180) / Math.PI;
 const POW25_7 = Math.pow(25, 7);
+const pow7 = (x: number): number => {
+    const x2 = x * x;
+    return x2 * x2 * x2 * x;
+};
 
 /** CIEDE2000 color difference (Sharma, Wu & Dalal 2005) with kL = kC = kH = 1. */
 export const deltaE2000 = (lab1: Lab, lab2: Lab): number => {
@@ -98,7 +102,8 @@ export const deltaE2000 = (lab1: Lab, lab2: Lab): number => {
 
     const C1 = Math.hypot(a1, b1);
     const C2 = Math.hypot(a2, b2);
-    const meanC7 = Math.pow((C1 + C2) / 2, 7);
+    const meanC = (C1 + C2) / 2;
+    const meanC7 = pow7(meanC);
     const G = 0.5 * (1 - Math.sqrt(meanC7 / (meanC7 + POW25_7)));
 
     const a1p = a1 * (1 + G);
@@ -150,10 +155,11 @@ export const deltaE2000 = (lab1: Lab, lab2: Lab): number => {
         + 0.32 * Math.cos(toRadians(3 * meanHp + 6))
         - 0.2 * Math.cos(toRadians(4 * meanHp - 63));
 
-    const deltaTheta = 30 * Math.exp(-Math.pow((meanHp - 275) / 25, 2));
-    const meanCp7 = Math.pow(meanCp, 7);
+    const hueOffset = (meanHp - 275) / 25;
+    const deltaTheta = 30 * Math.exp(-hueOffset * hueOffset);
+    const meanCp7 = pow7(meanCp);
     const RC = 2 * Math.sqrt(meanCp7 / (meanCp7 + POW25_7));
-    const meanLpMinus50Sq = Math.pow(meanLp - 50, 2);
+    const meanLpMinus50Sq = (meanLp - 50) * (meanLp - 50);
     const SL = 1 + (0.015 * meanLpMinus50Sq) / Math.sqrt(20 + meanLpMinus50Sq);
     const SC = 1 + 0.045 * meanCp;
     const SH = 1 + 0.015 * meanCp * T;

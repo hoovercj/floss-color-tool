@@ -1,6 +1,7 @@
 import { deltaE2000, hexToLab } from './color';
 import { findNearest } from './matching';
-import type { Thread } from '../Models/thread';
+import type { Thread } from '../models/thread';
+import { loadAllBrands } from '../data/catalog';
 
 const thread = (code: string, hex: string): Thread => ({
     key: `test:${code}`,
@@ -40,6 +41,19 @@ describe('findNearest', () => {
         const result = findNearest(red.lab, candidates, 2, { exclude: [red.key] });
         expect(result.map(m => m.thread.code)).not.toContain('red');
         expect(result).toHaveLength(2);
+    });
+
+    it('gives the same results as an exhaustive CIEDE2000 search on the real thread data', async () => {
+        const all = Object.values(await loadAllBrands()).flat();
+        for (const target of all) {
+            const exhaustive = all
+                .filter(c => c.key !== target.key)
+                .map(c => ({ key: c.key, deltaE: deltaE2000(target.lab, c.lab) }))
+                .sort((a, b) => a.deltaE - b.deltaE)
+                .slice(0, 5);
+            const fast = findNearest(target.lab, all, 5, { exclude: [target.key] });
+            expect(fast.map(m => m.deltaE)).toEqual(exhaustive.map(e => e.deltaE));
+        }
     });
 
     it('returns everything available when asking for more than exists', () => {
