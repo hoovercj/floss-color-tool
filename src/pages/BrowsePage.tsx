@@ -6,6 +6,7 @@ import { DeltaChip } from '../components/DeltaChip';
 import { nearestInPool, useProgressiveCount, useScrollToHash, useStashThreads, useToolbarHeight } from '../components/hooks';
 import { Swatch } from '../components/Swatch';
 import { ThreadActions } from '../components/ThreadActions';
+import { ThreadMatrix, type MatchGroup } from '../components/ThreadMatrix';
 import { ThreadRef, threadHref } from '../components/ThreadRef';
 import { BRANDS, getBrand } from '../data/brands';
 import { useCatalog } from '../data/catalog-context';
@@ -212,66 +213,38 @@ const ThreadRow = memo(({ thread, brand, similarPool, bestPool, targeted }: Thre
     );
 });
 
+const MATCH_COUNT = 5;
+
 const ThreadDetail = ({ thread, brand }: { thread: Thread; brand: Brand }) => {
     const catalog = useCatalog();
     const { matchScope } = useSettings();
     const stashThreads = useStashThreads();
-    const sameBrand = nearestInPool(thread, catalog.threadsByBrand[brand.id], 6);
-    const otherBrands = BRANDS.filter(b => b.id !== brand.id);
+
+    const groups: MatchGroup[] = [
+        ...(matchScope === 'stash' ? [{ title: 'Your stash', matches: nearestInPool(thread, stashThreads, MATCH_COUNT), empty: 'Stash is empty', showBrand: true }] : []),
+        { title: `Similar ${brand.shortName}`, matches: nearestInPool(thread, catalog.threadsByBrand[brand.id], MATCH_COUNT) },
+        ...BRANDS.filter(other => other.id !== brand.id).map(other => ({
+            title: other.shortName,
+            matches: nearestInPool(thread, catalog.threadsByBrand[other.id], MATCH_COUNT),
+        })),
+    ];
 
     return (
         <div className="thread-detail">
-            <div className="thread-detail-hero">
-                <Swatch thread={thread} width="100%" height="var(--hero-swatch-height, 96px)" />
-                <dl>
-                    <dt>Brand</dt><dd>{brand.name}</dd>
-                    <dt>Number</dt><dd className="code">{thread.code}</dd>
-                    <dt>Name</dt><dd>{thread.name}</dd>
-                    <dt>Screen hex</dt><dd className="mono">#{thread.hex}</dd>
-                    {thread.type !== 'solid' && <><dt>Type</dt><dd>{thread.type}</dd></>}
-                </dl>
-                <div className="row-gap" style={{ marginTop: 10 }}>
-                    <ThreadActions thread={thread} />
-                </div>
-                <div style={{ marginTop: 8 }}>
-                    <BuyLinks thread={thread} placement="row" />
-                </div>
-            </div>
-            <div className="detail-sections">
-                {matchScope === 'stash' && (
-                    <MatchSection title="Closest in your stash" thread={thread} matches={nearestInPool(thread, stashThreads, 6)} empty="Your stash is empty." />
+            <ThreadMatrix
+                thread={thread}
+                groups={groups}
+                details={(
+                    <>
+                        <span className="thread-matrix-code code">{thread.code}</span>
+                        <span className="thread-matrix-name">{thread.name}</span>
+                        <span className="thread-matrix-meta">{brand.name}{thread.type !== 'solid' ? ` · ${thread.type}` : ''}</span>
+                        <span className="thread-matrix-meta mono">#{thread.hex}</span>
+                        <span className="thread-matrix-actions"><ThreadActions thread={thread} /></span>
+                        <BuyLinks thread={thread} placement="row" compact />
+                    </>
                 )}
-                <MatchSection title={`Similar ${brand.name}`} thread={thread} matches={sameBrand} />
-                {otherBrands.map(other => (
-                    <MatchSection
-                        key={other.id}
-                        title={`Closest ${other.name}`}
-                        thread={thread}
-                        matches={nearestInPool(thread, catalog.threadsByBrand[other.id], 3)}
-                    />
-                ))}
-            </div>
+            />
         </div>
     );
 };
-
-const MatchSection = ({ title, thread, matches, empty }: { title: string; thread: Thread; matches: ReturnType<typeof nearestInPool>; empty?: string }) => (
-    <section className="detail-section">
-        <h3>{title}</h3>
-        {matches.length === 0 ? <p className="muted">{empty}</p> : (
-            <ul className="match-list">
-                {matches.map(match => (
-                    <li key={match.thread.key}>
-                        <span className="pair-swatch" title="Original | match">
-                            <Swatch thread={thread} width={22} height={22} className="" />
-                            <Swatch thread={match.thread} width={22} height={22} />
-                        </span>
-                        <ThreadRef thread={match.thread} swatch={false} showBrand={match.thread.brandId !== thread.brandId} />
-                        <span className="match-name">{match.thread.name}</span>
-                        <DeltaChip deltaE={match.deltaE} />
-                    </li>
-                ))}
-            </ul>
-        )}
-    </section>
-);

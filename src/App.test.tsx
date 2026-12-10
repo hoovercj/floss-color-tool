@@ -27,6 +27,16 @@ describe('App', () => {
         expect(await screen.findByRole('link', { name: 'Anchor', current: 'page' })).toBeInTheDocument();
     });
 
+    it('expands a row into ranked matches per brand', async () => {
+        const user = userEvent.setup();
+        renderAt('/');
+        await user.click(await screen.findByRole('button', { name: 'Show details for DMC 310' }));
+        const anchorColumn = screen.getByRole('region', { name: 'Anchor' });
+        const matches = within(anchorColumn).getAllByRole('link');
+        expect(matches).toHaveLength(5);
+        expect(matches[0]).toHaveAccessibleName(/^Anchor 403 — Black, difference 0\.0$/);
+    });
+
     it('adds a color to the stash and matches against it', async () => {
         const user = userEvent.setup();
         renderAt('/');
