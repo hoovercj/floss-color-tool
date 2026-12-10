@@ -108,7 +108,9 @@ export const BrowsePage = () => {
 
             {scope === 'stash' && stashThreads.length === 0 && (
                 <p className="notice" role="status">
-                    Your stash is empty, so there's nothing to match against yet. Add colors you own with the package button on any row, or paste a list on the <Link to="/stash">My stash</Link> page.
+                    <span>
+                        Your stash is empty, so there's nothing to match against yet. Add colors you own with the package button on any row, or paste a list on the <Link to="/stash">My stash</Link> page.
+                    </span>
                 </p>
             )}
 
