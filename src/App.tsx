@@ -1,15 +1,18 @@
 import * as React from 'react';
 import {
     BrowserRouter as Router,
+    Routes,
     Route,
     Link,
+    useLocation,
     useParams,
-} from 'react-router-dom';
+} from 'react-router';
 import './App.css';
 import { ColorTool } from './Components/color-tool';
 import { AllColors } from './Models/color';
+import colorsJson from './Resources/colors.json';
 
-const allColors: AllColors = require('./Resources/colors.json');
+const allColors = colorsJson as unknown as AllColors;
 
 const brands = Object.keys(allColors);
 
@@ -28,14 +31,26 @@ const App = () => {
     // TODO: Clear the filter when the location changes
 
     return (<Router basename='/floss-color-tool' >
-        <Route path='/:brand?'>
-            <RoutedApp/>
-        </Route>
+        <Routes>
+            <Route path='/:brand?' element={<RoutedApp/>} />
+        </Routes>
     </Router>)
+}
+
+const useScrollToHash = () => {
+    const { hash, pathname } = useLocation();
+    React.useEffect(() => {
+        if (!hash) {
+            return;
+        }
+        const element = document.getElementById(decodeURIComponent(hash.slice(1)));
+        element?.scrollIntoView({ behavior: 'smooth' });
+    }, [hash, pathname]);
 }
 
 const RoutedApp = () => {
     const { brand: brandParam } = useParams<{brand?: string}>();
+    useScrollToHash();
     const [filterText, setFilterText] = React.useState('');
 
     const onInputChanged = React.useCallback((event: {target: { value: string}}) => {

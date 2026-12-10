@@ -1,12 +1,16 @@
-import * as React from 'react';
-import * as ReactDOM from 'react-dom';
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
 import App from './App';
-import registerServiceWorker from './registerServiceWorker';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './index.css';
 
-ReactDOM.render(
-  <App />,
-  document.getElementById('root') as HTMLElement
+// Older builds registered a caching service worker; make sure it is gone.
+navigator.serviceWorker?.getRegistrations().then(registrations => {
+    registrations.forEach(registration => registration.unregister());
+}).catch(() => undefined);
+
+createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+        <App />
+    </StrictMode>
 );
-registerServiceWorker();

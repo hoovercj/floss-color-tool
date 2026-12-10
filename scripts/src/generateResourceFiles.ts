@@ -13,7 +13,7 @@ const run = () => {
     const resourcesDir = path.resolve(__dirname, '../resources');
     const outputDir = path.join(resourcesDir, 'out');
 
-    fs.rmdirSync(outputDir, { recursive: true });
+    fs.rmSync(outputDir, { recursive: true, force: true });
     fs.mkdirSync(outputDir);
 
     const distanceMatrices = {} as ColorsPerBrand;
@@ -48,7 +48,7 @@ const run = () => {
 }
 
 
-const emitDiagnosticFiles = (brand: string, colors: Color[], outputDir: string) => {
+export const emitDiagnosticFiles = (brand: string, colors: Color[], outputDir: string) => {
     const colorsJsonPath = path.join(outputDir, `${brand}.json`);
     console.log(`Saving json ${colorsJsonPath}`);
     fs.writeFileSync(colorsJsonPath, JSON.stringify(colors, undefined, 4));
@@ -58,7 +58,7 @@ const emitDiagnosticFiles = (brand: string, colors: Color[], outputDir: string) 
     fs.writeFileSync(completeDistanceMatrixPath, JSON.stringify(completeDistanceMatrix, undefined, 4));
 }
 
-const emitAlternativeFiles = (distanceMatrices: ColorsPerBrand, outputDir: string) => {
+export const emitAlternativeFiles = (distanceMatrices: ColorsPerBrand, outputDir: string) => {
     const brandAlternativesPath = path.join(outputDir, `brandAlternatives.json`);
     const brandAlternatives = generateBrandAlternatives(distanceMatrices);
     fs.writeFileSync(brandAlternativesPath, JSON.stringify(brandAlternatives, undefined, 4));

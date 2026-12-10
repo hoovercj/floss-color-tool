@@ -2,7 +2,7 @@ import * as React from 'react';
 import { Color, ColorDistanceMatrix } from '../../Models/color';
 import chevronRight from '../../Resources/chevron-right.svg'
 import { CloseColorRow } from './close-color-row';
-import { HashLink } from 'react-router-hash-link';
+import { Link } from 'react-router';
 import './color-row.css';
 
 interface ColorRowProps {
@@ -43,9 +43,9 @@ export const ColorRow = (props: ColorRowProps) =>{
                 <td style={{backgroundColor: '#' + color.rgbCode, minWidth: "30px"}}/>
                 <td>{color.description}</td>
                 <td>{color.substitute ? Object.keys(color.substitute).map(brand => (
-                    <HashLink key={brand + color.substitute![brand]} smooth to={`/${brand.toLowerCase()}#${color.substitute![brand]}`}>
+                    <Link key={brand + color.substitute![brand]} to={`/${brand.toLowerCase()}#${color.substitute![brand]}`}>
                         {brand} {color.substitute![brand]}
-                    </HashLink>
+                    </Link>
                 )) : undefined}
                 </td>
                 {color.distances.slice(0, 5).map(closeColor =>

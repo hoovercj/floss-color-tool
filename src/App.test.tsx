@@ -1,8 +1,9 @@
-import * as React from 'react';
-import * as ReactDOM from 'react-dom';
+import { render, screen } from '@testing-library/react';
 import App from './App';
 
-it('renders without crashing', () => {
-  const div = document.createElement('div');
-  ReactDOM.render(<App />, div);
+it('renders the DMC table by default', () => {
+    window.history.pushState({}, '', '/floss-color-tool/');
+    render(<App />);
+    expect(screen.getByText('Floss Color Tool')).toBeInTheDocument();
+    expect(screen.getByText('310')).toBeInTheDocument();
 });
