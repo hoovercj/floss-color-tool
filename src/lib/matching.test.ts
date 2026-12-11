@@ -1,5 +1,5 @@
 import { deltaE2000, hexToLab } from './color';
-import { findNearest } from './matching';
+import { findNearest, matchLabel } from './matching';
 import type { Thread } from '../models/thread';
 import { loadAllBrands } from '../data/catalog';
 
@@ -22,6 +22,13 @@ const candidates = [
     thread('blue', '0000FF'),
     thread('grey', '808080'),
 ];
+
+describe('matchLabel', () => {
+    it.each([[0, 'Identical'], [0.99, 'Identical'], [1, 'Indistinguishable'], [3.9, 'Very close'], [4, 'Close'], [7, 'Noticeable'], [12, 'Very different'], [80, 'Very different']])(
+        'ΔE %f is "%s"',
+        (deltaE, label) => expect(matchLabel(deltaE)).toBe(label),
+    );
+});
 
 describe('findNearest', () => {
     it('returns the closest candidates in ascending order, matching a brute-force sort', () => {

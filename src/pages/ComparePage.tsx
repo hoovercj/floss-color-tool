@@ -118,7 +118,7 @@ export const ComparePage = () => {
                     {threads.length > 1 && (
                         <section className="card">
                             <h2>Color difference</h2>
-                            <p className="muted">CIEDE2000 ΔE between each pair. Under ~2 is hard to distinguish on screen; over 10 is clearly different.</p>
+                            <p className="muted">How different each pair looks on screen.</p>
                             <div style={{ overflowX: 'auto' }}>
                                 <table className="matrix">
                                     <thead>
@@ -133,7 +133,7 @@ export const ComparePage = () => {
                                                 <th><ThreadRef thread={row} /></th>
                                                 {threads.map(column => (
                                                     <td key={column.key}>
-                                                        {row.key === column.key ? '—' : <DeltaChip deltaE={deltaE2000(row.lab, column.lab)} compact />}
+                                                        {row.key === column.key ? '—' : <DeltaChip deltaE={deltaE2000(row.lab, column.lab)} />}
                                                     </td>
                                                 ))}
                                             </tr>

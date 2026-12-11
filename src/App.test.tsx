@@ -73,7 +73,7 @@ describe('App', () => {
         const anchorColumn = screen.getByRole('region', { name: 'Anchor' });
         const matches = within(anchorColumn).getAllByRole('link');
         expect(matches).toHaveLength(5);
-        expect(matches[0]).toHaveAccessibleName(/^Anchor 403 — Black, difference \d+\.\d$/);
+        expect(matches[0]).toHaveAccessibleName(/^Anchor 403 — Black, (identical|indistinguishable|very close)$/);
     });
 
     it('adds a color to the stash and matches against it', async () => {

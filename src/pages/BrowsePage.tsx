@@ -12,6 +12,7 @@ import { ThreadRef, threadHref } from '../components/ThreadRef';
 import { BRANDS, getBrand } from '../data/brands';
 import { useCatalog } from '../data/catalog-context';
 import type { Brand, Thread } from '../models/thread';
+import { matchLabel } from '../lib/matching';
 import { useBrandPrefs } from '../state/brand-prefs';
 import { updateSettings, useFavorites, useSettings, useStash, type MatchScope } from '../state/user-data';
 
@@ -239,7 +240,7 @@ const ThreadRow = memo(({ thread, brand, similarPool, bestPool, targeted }: Thre
                                 <Swatch thread={best.thread} width={26} height={26} />
                             </Link>
                             <ThreadRef thread={best.thread} showBrand={best.thread.brandId !== brand.id} swatch={false} />
-                            <DeltaChip deltaE={best.deltaE} compact />
+                            <DeltaChip deltaE={best.deltaE} />
                         </span>
                     )}
                 </td>
@@ -250,7 +251,7 @@ const ThreadRow = memo(({ thread, brand, similarPool, bestPool, targeted }: Thre
                                 key={match.thread.key}
                                 to={threadHref(match.thread)}
                                 onClick={event => event.stopPropagation()}
-                                title={`${describeThread(match.thread)} (Δ${match.deltaE.toFixed(1)})`}
+                                title={`${describeThread(match.thread)} (${matchLabel(match.deltaE)})`}
                             >
                                 <Swatch thread={match.thread} width={26} height={26} />
                             </Link>

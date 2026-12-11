@@ -576,11 +576,12 @@ p {
     font-variant-numeric: tabular-nums;
 }
 
-.delta-chip[data-quality="identical"] { color: var(--q-identical); }
+.delta-chip[data-quality="identical"],
+.delta-chip[data-quality="indistinguishable"] { color: var(--q-identical); }
 .delta-chip[data-quality="very-close"] { color: var(--q-very-close); }
 .delta-chip[data-quality="close"] { color: var(--q-close); }
-.delta-chip[data-quality="similar"] { color: var(--q-similar); }
-.delta-chip[data-quality="distant"] { color: var(--q-distant); }
+.delta-chip[data-quality="noticeable"] { color: var(--q-similar); }
+.delta-chip[data-quality="very-different"] { color: var(--q-distant); }
 
 .badge {
     display: inline-block;

@@ -1,6 +1,8 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router';
+import { DeltaChip } from '../components/DeltaChip';
 import { SITE_CONFIG } from '../config';
+import { MATCH_QUALITY_BANDS } from '../lib/matching';
 import { hasAffiliatePrograms, hasAmazonProgram, REGIONS } from '../lib/retail';
 import { updateSettings, useSettings, type RegionId } from '../state/user-data';
 
@@ -25,15 +27,13 @@ export const AboutPage = () => {
 
             <h2>How matching works</h2>
             <p>
-                Every thread has an approximate on-screen color. Matches are ranked by <strong>CIEDE2000 (ΔE)</strong>, the
-                industry-standard measure of how different two colors look to the human eye:
+                Every thread has an approximate on-screen color. Matches are ranked by how different two colors look to the
+                human eye (using the industry-standard CIEDE2000 formula), and each match is labelled:
             </p>
             <ul>
-                <li><strong>Under 1.5</strong>: near-identical on screen</li>
-                <li><strong>1.5–3</strong>: very close, a good substitute</li>
-                <li><strong>3–6</strong>: close, noticeable side by side</li>
-                <li><strong>6–10</strong>: similar color family</li>
-                <li><strong>Over 10</strong>: clearly different</li>
+                {MATCH_QUALITY_BANDS.map(band => (
+                    <li key={band.quality}><DeltaChip deltaE={band.below === Infinity ? 100 : band.below - 0.01} /> {band.description}</li>
+                ))}
             </ul>
             <p className="notice">
                 Screen colors are approximations. Monitors, dye lots, sheen and lighting all change how floss looks, so check real skeins before committing to a large project.

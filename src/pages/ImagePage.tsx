@@ -239,7 +239,7 @@ export const ImagePage = () => {
                                                 <div className="coverage-bar" style={{ width: `${Math.max(4, entry.share * 100)}%` }} />
                                                 <span className="muted" style={{ fontSize: 12 }}>{(entry.share * 100).toFixed(0)}%</span>
                                             </td>
-                                            <td><DeltaChip deltaE={entry.deltaE} compact /></td>
+                                            <td><DeltaChip deltaE={entry.deltaE} /></td>
                                         </tr>
                                     ))}
                                 </tbody>

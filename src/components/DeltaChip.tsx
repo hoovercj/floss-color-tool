@@ -1,15 +1,12 @@
-import { MATCH_QUALITY_LABELS, matchQuality } from '../lib/matching';
+import { MATCH_QUALITY_BANDS, matchQuality } from '../lib/matching';
 
-export const DeltaChip = ({ deltaE, compact = false }: { deltaE: number; compact?: boolean }) => {
+/** Colored label describing how close two colors look, e.g. "Very close". */
+export const DeltaChip = ({ deltaE }: { deltaE: number }) => {
     const quality = matchQuality(deltaE);
-    const label = MATCH_QUALITY_LABELS[quality];
+    const band = MATCH_QUALITY_BANDS.find(b => b.quality === quality)!;
     return (
-        <span
-            className="delta-chip"
-            data-quality={quality}
-            title={`${label} — color difference ΔE ${deltaE.toFixed(1)} (CIEDE2000). Under ~2 is hard to tell apart on screen.`}
-        >
-            {compact ? `Δ${deltaE.toFixed(1)}` : <>{label} <span className="muted">·</span> Δ{deltaE.toFixed(1)}</>}
+        <span className="delta-chip" data-quality={quality} title={band.description}>
+            {band.label}
         </span>
     );
 };

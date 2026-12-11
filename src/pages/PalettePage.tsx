@@ -10,7 +10,7 @@ import { ThreadRef } from '../components/ThreadRef';
 import { BRANDS, getBrand } from '../data/brands';
 import { useCatalog } from '../data/catalog-context';
 import { deltaE2000 } from '../lib/color';
-import { findClosest, type Match } from '../lib/matching';
+import { findClosest, matchLabel, type Match } from '../lib/matching';
 import { encodePalette, formatPaletteText, parsePaletteText } from '../lib/palette-codec';
 import { getAmazonCartLink } from '../lib/retail';
 import type { Thread } from '../models/thread';
@@ -199,7 +199,7 @@ export const PalettePage = () => {
                         <p className="notice">
                             <span>
                                 <strong>Very similar colors in this palette:</strong>{' '}
-                                {duplicates.map(([a, b, deltaE]) => `${a.code} & ${b.code} (Δ${deltaE.toFixed(1)})`).join(', ')}. These may be hard to tell apart once stitched.
+                                {duplicates.map(([a, b, deltaE]) => `${a.code} & ${b.code} (${matchLabel(deltaE).toLowerCase()})`).join(', ')}. These may be hard to tell apart once stitched.
                             </span>
                         </p>
                     )}
@@ -240,7 +240,7 @@ export const PalettePage = () => {
                         <div className="page-header">
                             <h2><ShoppingCart size={18} style={{ verticalAlign: '-3px' }} /> Shopping list</h2>
                             <div className="row-gap no-print">
-                                <label className="field" title={`Skip colors where you own something within ΔE ${OWNED_SUBSTITUTE_THRESHOLD}`}>
+                                <label className="field" title="Skip colors where you own something indistinguishable from them">
                                     <input type="checkbox" checked={countSubstitutes} onChange={event => setCountSubstitutes(event.target.checked)} />
                                     Skip colors I have a near-identical substitute for
                                 </label>

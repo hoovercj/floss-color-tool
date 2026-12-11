@@ -90,32 +90,32 @@ export const findNearest = (
 export const findClosest = (target: Lab, candidates: readonly Thread[], options?: FindNearestOptions): Match | undefined =>
     findNearest(target, candidates, 1, options)[0];
 
-export type MatchQuality = 'identical' | 'very-close' | 'close' | 'similar' | 'distant';
+export type MatchQuality = 'identical' | 'indistinguishable' | 'very-close' | 'close' | 'noticeable' | 'very-different';
 
-export const MATCH_QUALITY_LABELS: Record<MatchQuality, string> = {
-    'identical': 'Near-identical',
-    'very-close': 'Very close',
-    'close': 'Close',
-    'similar': 'Similar',
-    'distant': 'Distant',
-};
+interface QualityBand {
+    quality: MatchQuality;
+    label: string;
+    /** Exclusive upper bound of the CIEDE2000 difference for this band. */
+    below: number;
+    description: string;
+}
 
 /**
- * Buckets a CIEDE2000 difference into a human friendly label. Thread colors are
- * screen approximations, so even "near-identical" matches should be checked in person.
+ * Human-friendly bands for a CIEDE2000 difference. Thread colors are screen approximations,
+ * so even "identical" matches should be checked against real skeins.
  */
-export const matchQuality = (deltaE: number): MatchQuality => {
-    if (deltaE < 1.5) {
-        return 'identical';
-    }
-    if (deltaE < 3) {
-        return 'very-close';
-    }
-    if (deltaE < 6) {
-        return 'close';
-    }
-    if (deltaE < 10) {
-        return 'similar';
-    }
-    return 'distant';
-};
+export const MATCH_QUALITY_BANDS: QualityBand[] = [
+    { quality: 'identical', label: 'Identical', below: 1, description: 'No visible difference.' },
+    { quality: 'indistinguishable', label: 'Indistinguishable', below: 2, description: 'Only visible side by side, if at all.' },
+    { quality: 'very-close', label: 'Very close', below: 4, description: 'A slight difference; a good substitute.' },
+    { quality: 'close', label: 'Close', below: 7, description: 'Clearly the same color, but noticeable next to each other.' },
+    { quality: 'noticeable', label: 'Noticeable', below: 12, description: 'Same color family, visibly different.' },
+    { quality: 'very-different', label: 'Very different', below: Infinity, description: 'Not a substitute.' },
+];
+
+export const MATCH_QUALITY_LABELS = Object.fromEntries(MATCH_QUALITY_BANDS.map(band => [band.quality, band.label])) as Record<MatchQuality, string>;
+
+export const matchQuality = (deltaE: number): MatchQuality =>
+    MATCH_QUALITY_BANDS.find(band => deltaE < band.below)!.quality;
+
+export const matchLabel = (deltaE: number): string => MATCH_QUALITY_LABELS[matchQuality(deltaE)];

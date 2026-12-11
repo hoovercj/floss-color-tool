@@ -4,6 +4,7 @@ import { Link } from 'react-router';
 import { BRANDS, getBrand } from '../data/brands';
 import { readableTextColor } from '../lib/color';
 import type { Match } from '../lib/matching';
+import { matchLabel } from '../lib/matching';
 import type { Thread } from '../models/thread';
 import { BrandSelect } from './BrandSelect';
 import { swatchBackground } from './Swatch';
@@ -71,14 +72,14 @@ export const ThreadMatrix = ({ thread, groups, details, onAdd, excludeFromAdd = 
                                     to={threadHref(match.thread)}
                                     className="thread-matrix-cell"
                                     style={{ background: swatchBackground(match.thread), color: readableTextColor(match.thread.hex) }}
-                                    title={`${describeThread(match.thread)} (Δ${match.deltaE.toFixed(1)})`}
-                                    aria-label={`${describeThread(match.thread)}, difference ${match.deltaE.toFixed(1)}`}
+                                    title={`${describeThread(match.thread)} (${matchLabel(match.deltaE)})`}
+                                    aria-label={`${describeThread(match.thread)}, ${matchLabel(match.deltaE).toLowerCase()}`}
                                 >
                                     <span className="code">
                                         {group.showBrand && <span className="thread-matrix-brand">{getBrand(match.thread.brandId)?.shortName} </span>}
                                         {match.thread.code}
                                     </span>
-                                    <span className="thread-matrix-delta">Δ{match.deltaE.toFixed(1)}</span>
+                                    <span className="thread-matrix-delta">{matchLabel(match.deltaE)}</span>
                                 </Link>
                             ))}
                         </div>
