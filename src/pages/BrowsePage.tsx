@@ -17,7 +17,7 @@ type RowFilter = 'all' | 'owned' | 'favorites';
 
 const SIMILAR_COUNT = 5;
 
-export const defaultCompareBrand = (brandId: string): string => (brandId === 'dmc' ? 'anchor' : 'dmc');
+const compareBrandFor = (brandId: string): string => (brandId === 'dmc' ? 'anchor' : 'dmc');
 
 export const BrowsePage = () => {
     const { brandId } = useParams<{ brandId?: string }>();
@@ -36,8 +36,7 @@ export const BrowsePage = () => {
     useToolbarHeight(toolbarRef);
 
     const scope = settings.matchScope;
-    const compareBrandId = settings.compareBrand[brand.id] ?? defaultCompareBrand(brand.id);
-    const compareBrand = getBrand(compareBrandId) ?? BRANDS[0];
+    const compareBrand = getBrand(compareBrandFor(brand.id)) ?? BRANDS[0];
 
     const threads = catalog.threadsByBrand[brand.id];
     const similarPool = scope === 'stash' ? stashThreads : threads;
@@ -93,18 +92,6 @@ export const BrowsePage = () => {
                     <button type="button" aria-pressed={scope === 'all'} onClick={() => setScope('all')} title="Match against every color">All colors</button>
                     <button type="button" aria-pressed={scope === 'stash'} onClick={() => setScope('stash')} title="Only suggest colors you own">My stash</button>
                 </div>
-                {scope === 'all' && (
-                    <label className="field">
-                        Match in
-                        <select
-                            className="select"
-                            value={compareBrand.id}
-                            onChange={event => updateSettings({ compareBrand: { ...settings.compareBrand, [brand.id]: event.target.value } })}
-                        >
-                            {BRANDS.filter(b => b.id !== brand.id).map(b => <option key={b.id} value={b.id}>{b.name}</option>)}
-                        </select>
-                    </label>
-                )}
             </div>
 
             {scope === 'stash' && stashThreads.length === 0 && (
@@ -120,9 +107,9 @@ export const BrowsePage = () => {
                 <thead>
                     <tr>
                         <th className="col-expand"><span className="visually-hidden">Details</span></th>
-                        <th className="col-swatch">Color</th>
-                        <th className="col-code">#</th>
-                        <th className="col-name">Name</th>
+                        {/* Spans swatch, number and name; on narrow screens the name column is hidden, so it spans two. */}
+                        <th colSpan={3} className="th-wide">{brand.name} color</th>
+                        <th colSpan={2} className="th-narrow">{brand.name} color</th>
                         <th className="col-best">{scope === 'stash' ? 'Closest you own' : `Closest ${compareBrand.name}`}</th>
                         <th className="col-similar">{scope === 'stash' ? 'Also in your stash' : `Similar ${brand.name}`}</th>
                         <th className="col-actions"><span className="visually-hidden">Actions</span></th>

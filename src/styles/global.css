@@ -908,11 +908,14 @@ tbody.targeted .thread-row td {
     }
 }
 
+.th-narrow,
 .mobile-name {
     display: none;
 }
 
 @media (max-width: 600px) {
+    .th-wide { display: none; }
+    .th-narrow { display: table-cell; }
     .col-name { display: none; }
     .mobile-name {
         display: block;

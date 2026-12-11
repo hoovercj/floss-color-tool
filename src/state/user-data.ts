@@ -27,8 +27,6 @@ export interface Settings {
     region: RegionId;
     matchScope: MatchScope;
     theme: ThemePreference;
-    /** Which brand to show cross-brand matches for, per browsed brand. */
-    compareBrand: Record<string, string>;
 }
 
 export const MAX_COMPARE = 8;
@@ -57,7 +55,7 @@ export const palettesStore = createPersistentStore<SavedPalette[]>({ key: 'palet
 export const settingsStore = createPersistentStore<Settings>({
     key: 'settings',
     version: 1,
-    defaultValue: { region: detectRegion(), matchScope: 'all', theme: 'system', compareBrand: {} },
+    defaultValue: { region: detectRegion(), matchScope: 'all', theme: 'system' },
 });
 
 export const useStash = () => useStore(stashStore);
