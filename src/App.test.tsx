@@ -28,6 +28,12 @@ describe('App', () => {
         expect(screen.getByRole('combobox', { name: 'Compare with brand' })).toHaveValue('dmc');
     });
 
+    it('ignores brand settings saved in an older format', async () => {
+        settingsStore.set({ ...settingsStore.get(), compareBrand: { dmc: 'madeira' } as unknown as string, detailBrands: 'anchor' as unknown as string[] });
+        renderAt('/dmc');
+        expect(await screen.findByRole('combobox', { name: 'Compare with brand' })).toHaveValue('anchor');
+    });
+
     it('swaps the browsed and compared brands', async () => {
         const user = userEvent.setup();
         renderAt('/dmc');

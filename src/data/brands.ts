@@ -67,5 +67,5 @@ export const BRANDS: Brand[] = [
 
 export const BRAND_GROUPS: BrandGroup[] = ['Stranded cotton', 'Hand-dyed', 'Specialty'];
 
-export const getBrand = (id: string | undefined): Brand | undefined =>
-    id ? BRANDS.find(brand => brand.id === id.toLowerCase()) : undefined;
+export const getBrand = (id: unknown): Brand | undefined =>
+    typeof id === 'string' ? BRANDS.find(brand => brand.id === id.toLowerCase()) : undefined;
