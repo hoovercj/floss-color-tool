@@ -1,6 +1,7 @@
 import { Link2, Plus, Trash2, X } from 'lucide-react';
 import { useMemo, useState, type FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router';
+import { BrandSelect } from '../components/BrandSelect';
 import { BuyLinks } from '../components/BuyLinks';
 import { DeltaChip } from '../components/DeltaChip';
 import { useCopyFeedback } from '../components/hooks';
@@ -68,9 +69,7 @@ export const ComparePage = () => {
 
             {!sharedKeys && (
                 <form className="row-gap" onSubmit={addColors} style={{ marginBottom: 16 }}>
-                    <select className="select" value={inputBrand} onChange={event => setInputBrand(event.target.value)} aria-label="Brand">
-                        {BRANDS.map(brand => <option key={brand.id} value={brand.id}>{brand.name}</option>)}
-                    </select>
+                    <BrandSelect value={inputBrand} onChange={setInputBrand} aria-label="Brand" />
                     <input
                         className="input"
                         style={{ flex: '1 1 220px', maxWidth: 360 }}

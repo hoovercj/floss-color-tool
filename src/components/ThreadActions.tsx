@@ -16,7 +16,7 @@ export const ThreadActions = ({ thread }: { thread: Thread }) => {
     const isFavorite = favorites.includes(thread.key);
     const inStash = Boolean(stash[thread.key]);
     const inCompare = compare.includes(thread.key);
-    const label = `${thread.code} ${thread.name}`;
+    const label = [thread.code, thread.name].filter(Boolean).join(' ');
 
     return (
         <span className="row-actions">

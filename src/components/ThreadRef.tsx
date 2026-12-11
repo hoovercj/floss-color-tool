@@ -18,7 +18,7 @@ export const ThreadRef = ({ thread, showBrand = true, showName = false, swatch =
     return (
         <span className="thread-ref">
             {swatch && <Swatch thread={thread} width={22} height={22} />}
-            <Link to={threadHref(thread)} onClick={event => event.stopPropagation()} title={`${brand?.name} ${thread.code} — ${thread.name}`}>
+            <Link to={threadHref(thread)} onClick={event => event.stopPropagation()} title={`${brand?.name} ${thread.code}${thread.name ? ` — ${thread.name}` : ''}`}>
                 {showBrand && <span className="brand-label">{brand?.shortName} </span>}
                 <span className="code">{thread.code}</span>
             </Link>

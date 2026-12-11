@@ -2,7 +2,7 @@ import { BrowserRouter, Route, Routes } from 'react-router';
 import { Footer, Header } from './components/Layout';
 import { CatalogProvider } from './data/catalog-context';
 import { AboutPage } from './pages/AboutPage';
-import { BrowsePage } from './pages/BrowsePage';
+import { BrowseRoute } from './pages/BrowsePage';
 import { ComparePage } from './pages/ComparePage';
 import { ImagePage } from './pages/ImagePage';
 import { PalettePage } from './pages/PalettePage';
@@ -15,13 +15,13 @@ const App = () => (
         <main>
             <CatalogProvider fallback={<p className="page-message">Loading colors…</p>}>
                 <Routes>
-                    <Route path="/" element={<BrowsePage />} />
+                    <Route path="/" element={<BrowseRoute />} />
                     <Route path="/palette" element={<PalettePage />} />
                     <Route path="/stash" element={<StashPage />} />
                     <Route path="/compare" element={<ComparePage />} />
                     <Route path="/image" element={<ImagePage />} />
                     <Route path="/about" element={<AboutPage />} />
-                    <Route path="/:brandId" element={<BrowsePage />} />
+                    <Route path="/:brandId" element={<BrowseRoute />} />
                 </Routes>
             </CatalogProvider>
         </main>

@@ -1,6 +1,7 @@
 import { ImagePlus, Lock, Palette } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type ClipboardEvent, type DragEvent } from 'react';
 import { useNavigate } from 'react-router';
+import { BrandSelect } from '../components/BrandSelect';
 import { DeltaChip } from '../components/DeltaChip';
 import { useStashThreads } from '../components/hooks';
 import { Swatch } from '../components/Swatch';
@@ -211,10 +212,9 @@ export const ImagePage = () => {
                         </label>
                         <label className="field">
                             Match to
-                            <select className="select" value={pool} onChange={event => setPool(event.target.value)}>
-                                {BRANDS.map(brand => <option key={brand.id} value={brand.id}>{brand.name}</option>)}
+                            <BrandSelect value={pool} onChange={setPool}>
                                 <option value={STASH_POOL}>My stash ({stashThreads.length})</option>
-                            </select>
+                            </BrandSelect>
                         </label>
                     </div>
 

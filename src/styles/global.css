@@ -656,6 +656,17 @@ p {
     border-bottom: none;
 }
 
+/* Skip layout and paint for rows that are off screen; keeps brand switches fast with long tables. */
+.thread-table tbody:not(.expanded) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 39px;
+}
+
+.thread-table[data-switching] tbody {
+    opacity: 0.45;
+    transition: opacity 0.15s ease 0.05s;
+}
+
 .thread-row {
     cursor: pointer;
 }
@@ -793,8 +804,17 @@ tbody.targeted .thread-row td {
 }
 
 .thread-matrix-head {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    min-height: 38px;
+    padding: 6px 0 4px 2px;
+}
+
+.thread-matrix-head h3 {
+    flex: 1;
+    min-width: 0;
     margin: 0;
-    padding: 10px 2px 8px;
     font-size: 12px;
     font-weight: 600;
     text-transform: uppercase;
@@ -803,6 +823,80 @@ tbody.targeted .thread-row td {
     overflow: hidden;
     text-overflow: ellipsis;
     opacity: 0.85;
+}
+
+.thread-matrix .thread-matrix-remove {
+    width: 22px;
+    height: 22px;
+    flex: none;
+    opacity: 0.6;
+}
+
+.thread-matrix .thread-matrix-remove:hover,
+.thread-matrix .thread-matrix-remove:focus-visible {
+    opacity: 1;
+}
+
+/* Reserved slot for adding a brand column. */
+.thread-matrix-add {
+    position: relative;
+    flex: none;
+    align-self: stretch;
+    width: 44px;
+    margin-top: 38px;
+    border: 2px dashed currentColor;
+    border-radius: var(--radius-sm);
+    opacity: 0.45;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.thread-matrix-add:hover,
+.thread-matrix-add:focus-within {
+    opacity: 0.9;
+}
+
+.thread-matrix-add-select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    font: inherit;
+}
+
+@media (max-width: 600px) {
+    .thread-matrix-add {
+        width: 100%;
+        min-height: 44px;
+        margin-top: 12px;
+    }
+}
+
+/* Two brand pickers with a swap button between them. */
+.brand-pair {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+}
+
+.brand-pair .select {
+    max-width: 190px;
+}
+
+@media (max-width: 600px) {
+    .brand-pair {
+        flex: 1 1 100%;
+    }
+
+    .brand-pair .select {
+        flex: 1 1 0;
+        min-width: 0;
+        max-width: none;
+    }
 }
 
 .thread-matrix-cells {

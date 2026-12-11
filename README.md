@@ -2,7 +2,7 @@
 
 A free, ad-free web app for cross-stitchers and embroiderers: <https://www.codyhoover.com/floss-color-tool/>
 
-- **Browse** DMC, Anchor and DMC Light Effects colors with the closest match in another brand and the most similar colors in the same brand (CIEDE2000).
+- **Browse** 12 thread lines (DMC, Anchor, Madeira, Cosmo, Sullivans, Presencia, J&P Coats, Weeks Dye Works, Classic Colorworks, The Gentle Art, DMC Light Effects, Kreinik), comparing any brand against any other (CIEDE2000). Expanded rows show ranked matches in the brands you choose.
 - **My stash**: track the floss you own and match against only what you have.
 - **Palette**: paste a pattern's floss list to convert it to another brand or your stash, spot near-duplicates, share it as a link, and get a shopping list of what you're missing.
 - **Compare** up to 8 threads side by side with a ΔE matrix.

@@ -24,7 +24,35 @@ describe('App', () => {
 
     it('keeps old brand URLs working', async () => {
         renderAt('/anchor');
-        expect(await screen.findByRole('link', { name: 'Anchor', current: 'page' })).toBeInTheDocument();
+        expect(await screen.findByRole('combobox', { name: 'Browse brand' })).toHaveValue('anchor');
+        expect(screen.getByRole('combobox', { name: 'Compare with brand' })).toHaveValue('dmc');
+    });
+
+    it('swaps the browsed and compared brands', async () => {
+        const user = userEvent.setup();
+        renderAt('/dmc');
+        await user.selectOptions(await screen.findByRole('combobox', { name: 'Compare with brand' }), 'madeira');
+        expect(screen.getByRole('columnheader', { name: 'Closest Madeira' })).toBeInTheDocument();
+
+        await user.click(screen.getByRole('button', { name: /^Swap/ }));
+        expect(screen.getByRole('combobox', { name: 'Browse brand' })).toHaveValue('madeira');
+        expect(screen.getByRole('combobox', { name: 'Compare with brand' })).toHaveValue('dmc');
+        expect(window.location.pathname).toBe('/floss-color-tool/madeira');
+    });
+
+    it('lets the user remove and add brand columns in the expanded row, and remembers them', async () => {
+        const user = userEvent.setup();
+        renderAt('/');
+        await user.click(await screen.findByRole('button', { name: 'Show details for DMC 310' }));
+        expect(screen.getByRole('region', { name: 'Anchor' })).toBeInTheDocument();
+        expect(screen.getByRole('region', { name: 'Madeira' })).toBeInTheDocument();
+
+        await user.click(screen.getByRole('button', { name: 'Remove Madeira column' }));
+        expect(screen.queryByRole('region', { name: 'Madeira' })).not.toBeInTheDocument();
+
+        await user.selectOptions(screen.getByRole('combobox', { name: 'Add a brand column' }), 'cosmo');
+        expect(screen.getByRole('region', { name: 'Cosmo' })).toBeInTheDocument();
+        expect(settingsStore.get().detailBrands).toEqual(['anchor', 'cosmo']);
     });
 
     it('expands a row into ranked matches per brand', async () => {

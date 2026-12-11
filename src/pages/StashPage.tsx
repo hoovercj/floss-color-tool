@@ -1,6 +1,7 @@
 import { Download, PackagePlus, ShieldCheck, ShieldAlert, Trash2, Upload } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { Link } from 'react-router';
+import { BrandSelect } from '../components/BrandSelect';
 import { Swatch } from '../components/Swatch';
 import { ThreadRef } from '../components/ThreadRef';
 import { BRANDS } from '../data/brands';
@@ -130,9 +131,7 @@ export const StashPage = () => {
                         Paste or type numbers separated by spaces, commas or new lines. Add quantities with <span className="mono">x2</span>, and switch brands mid-list by typing a brand name, e.g. <span className="mono">310 321x2 Anchor 403</span>.
                     </p>
                     <div className="row-gap">
-                        <select className="select" value={inputBrand} onChange={event => setInputBrand(event.target.value)} aria-label="Brand">
-                            {BRANDS.map(brand => <option key={brand.id} value={brand.id}>{brand.name}</option>)}
-                        </select>
+                        <BrandSelect value={inputBrand} onChange={setInputBrand} aria-label="Brand" />
                     </div>
                     <textarea className="textarea" value={input} onChange={event => setInput(event.target.value)} aria-label="Colors to add" placeholder="310 321 3865 B5200 …" />
                     <div className="row-gap">

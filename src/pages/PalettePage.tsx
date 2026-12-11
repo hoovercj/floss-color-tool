@@ -1,6 +1,7 @@
 import { ClipboardCopy, Link2, PackagePlus, Printer, Save, ShoppingCart, Trash2, Wand2 } from 'lucide-react';
 import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
+import { BrandSelect } from '../components/BrandSelect';
 import { AffiliateLabel, BuyLinks } from '../components/BuyLinks';
 import { DeltaChip } from '../components/DeltaChip';
 import { useCopyFeedback, useStashThreads } from '../components/hooks';
@@ -126,9 +127,7 @@ export const PalettePage = () => {
                         <input className="input" style={{ flex: 1 }} placeholder="Palette name (optional)" aria-label="Palette name" value={name} onChange={event => setName(event.target.value)} />
                         <label className="field">
                             Default brand
-                            <select className="select" value={defaultBrand} onChange={event => setDefaultBrand(event.target.value)}>
-                                {BRANDS.map(brand => <option key={brand.id} value={brand.id}>{brand.name}</option>)}
-                            </select>
+                            <BrandSelect value={defaultBrand} onChange={setDefaultBrand} />
                         </label>
                     </div>
                     <textarea
@@ -211,10 +210,9 @@ export const PalettePage = () => {
                             <div className="row-gap">
                                 <label className="field">
                                     Convert to
-                                    <select className="select" value={target} onChange={event => setTarget(event.target.value)}>
-                                        {BRANDS.map(brand => <option key={brand.id} value={brand.id}>{brand.name}</option>)}
+                                    <BrandSelect value={target} onChange={setTarget}>
                                         <option value={STASH_TARGET}>My stash ({stashThreads.length})</option>
-                                    </select>
+                                    </BrandSelect>
                                 </label>
                                 <button type="button" className="btn btn-sm" onClick={useConverted} disabled={conversions.every(match => !match)}>
                                     <Wand2 size={14} /> Use converted colors

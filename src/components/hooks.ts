@@ -37,7 +37,7 @@ export const useStashThreads = (): Thread[] => {
  * Renders long lists in slices so the first screen appears immediately.
  * Always includes `minimum` items (e.g. a deep-linked row further down the list).
  */
-export const useProgressiveCount = (total: number, minimum = 0, initial = 60, step = 120): number => {
+export const useProgressiveCount = (total: number, minimum = 0, initial = 30, step = 120): number => {
     const [count, setCount] = useState(Math.max(initial, minimum));
 
     useEffect(() => {

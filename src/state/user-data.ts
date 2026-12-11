@@ -27,6 +27,10 @@ export interface Settings {
     region: RegionId;
     matchScope: MatchScope;
     theme: ThemePreference;
+    /** Brand shown in the "Closest …" column; defaults per browsed brand when unset. */
+    compareBrand?: string;
+    /** Brand columns in the expanded row (besides "Similar …"); a computed default is used when unset. */
+    detailBrands?: string[];
 }
 
 export const MAX_COMPARE = 8;

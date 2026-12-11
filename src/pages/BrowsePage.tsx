@@ -1,42 +1,77 @@
-import { ChevronRight, Search } from 'lucide-react';
-import { memo, useDeferredValue, useMemo, useRef, useState } from 'react';
-import { Link, useLocation, useParams } from 'react-router';
+import { ArrowLeftRight, ChevronRight, Search } from 'lucide-react';
+import { memo, useDeferredValue, useMemo, useOptimistic, useRef, useState, useTransition } from 'react';
+import { Link, useLocation, useNavigate, useParams } from 'react-router';
+import { BrandSelect } from '../components/BrandSelect';
 import { BuyLinks } from '../components/BuyLinks';
 import { DeltaChip } from '../components/DeltaChip';
 import { nearestInPool, useProgressiveCount, useScrollToHash, useStashThreads, useToolbarHeight } from '../components/hooks';
 import { Swatch } from '../components/Swatch';
 import { ThreadActions } from '../components/ThreadActions';
-import { ThreadMatrix, type MatchGroup } from '../components/ThreadMatrix';
+import { describeThread, ThreadMatrix, type MatchGroup } from '../components/ThreadMatrix';
 import { ThreadRef, threadHref } from '../components/ThreadRef';
 import { BRANDS, getBrand } from '../data/brands';
 import { useCatalog } from '../data/catalog-context';
 import type { Brand, Thread } from '../models/thread';
+import { useBrandPrefs } from '../state/brand-prefs';
 import { updateSettings, useFavorites, useSettings, useStash, type MatchScope } from '../state/user-data';
 
 type RowFilter = 'all' | 'owned' | 'favorites';
 
 const SIMILAR_COUNT = 5;
 
-const compareBrandFor = (brandId: string): string => (brandId === 'dmc' ? 'anchor' : 'dmc');
-
-export const BrowsePage = () => {
+export const BrowseRoute = () => {
     const { brandId } = useParams<{ brandId?: string }>();
-    const brand = getBrand(brandId) ?? BRANDS[0];
+    return <BrowsePage brand={getBrand(brandId) ?? BRANDS[0]} />;
+};
+
+const BrowsePage = ({ brand }: { brand: Brand }) => {
     const catalog = useCatalog();
     const settings = useSettings();
     const stash = useStash();
     const favorites = useFavorites();
     const stashThreads = useStashThreads();
     const { hash } = useLocation();
+    const navigate = useNavigate();
+    const { compareBrandId, setCompareBrand } = useBrandPrefs(brand.id);
 
     const [query, setQuery] = useState('');
     const [rowFilter, setRowFilter] = useState<RowFilter>('all');
+    // Start each brand with an empty search.
+    const [queryBrand, setQueryBrand] = useState(brand.id);
+    if (queryBrand !== brand.id) {
+        setQueryBrand(brand.id);
+        setQuery('');
+    }
     const deferredQuery = useDeferredValue(query.trim().toLowerCase());
     const toolbarRef = useRef<HTMLDivElement>(null);
     useToolbarHeight(toolbarRef);
 
     const scope = settings.matchScope;
-    const compareBrand = getBrand(compareBrandFor(brand.id)) ?? BRANDS[0];
+
+    // Brand changes render a whole new table; show the new selection immediately and dim the table meanwhile.
+    const [switching, startSwitch] = useTransition();
+    const [shownBrandId, setShownBrandId] = useOptimistic(brand.id);
+    const [shownCompareId, setShownCompareId] = useOptimistic(compareBrandId);
+    const compareBrand = getBrand(compareBrandId) ?? BRANDS[0];
+
+    const browseBrand = (nextId: string) => startSwitch(() => {
+        setShownBrandId(nextId);
+        if (nextId === compareBrand.id) {
+            setShownCompareId(brand.id);
+            setCompareBrand(brand.id);
+        }
+        navigate(`/${nextId}`);
+    });
+    const swapBrands = () => startSwitch(() => {
+        setShownBrandId(compareBrand.id);
+        setShownCompareId(brand.id);
+        setCompareBrand(brand.id);
+        navigate(`/${compareBrand.id}`);
+    });
+    const changeCompareBrand = (nextId: string) => startSwitch(() => {
+        setShownCompareId(nextId);
+        setCompareBrand(nextId);
+    });
 
     const threads = catalog.threadsByBrand[brand.id];
     const similarPool = scope === 'stash' ? stashThreads : threads;
@@ -56,20 +91,25 @@ export const BrowsePage = () => {
     }), [threads, rowFilter, stash, favorites, deferredQuery]);
 
     const targetCode = hash ? decodeURIComponent(hash.slice(1)) : undefined;
-    const targetIndex = targetCode ? rows.findIndex(thread => thread.code === targetCode) : -1;
-    const visibleCount = useProgressiveCount(rows.length, targetIndex + 20);
-    useScrollToHash(visibleCount > targetIndex);
 
     const setScope = (matchScope: MatchScope) => updateSettings({ matchScope });
 
     return (
         <div className="page">
             <div className="toolbar" ref={toolbarRef}>
-                <nav className="segmented" aria-label="Brand">
-                    {BRANDS.map(b => (
-                        <Link key={b.id} to={`/${b.id}`} aria-current={b.id === brand.id ? 'page' : undefined}>{b.name}</Link>
-                    ))}
-                </nav>
+                <div className="brand-pair" role="group" aria-label="Brands to compare">
+                    <BrandSelect value={shownBrandId} onChange={browseBrand} aria-label="Browse brand" />
+                    <button
+                        type="button"
+                        className="icon-btn"
+                        onClick={swapBrands}
+                        aria-label={`Swap: browse ${compareBrand.name} and compare with ${brand.name}`}
+                        title="Swap brands"
+                    >
+                        <ArrowLeftRight size={16} />
+                    </button>
+                    <BrandSelect value={shownCompareId} onChange={changeCompareBrand} exclude={[shownBrandId]} aria-label="Compare with brand" />
+                </div>
                 <label className="field" style={{ flex: '1 1 180px' }}>
                     <Search size={16} aria-hidden />
                     <input
@@ -102,7 +142,7 @@ export const BrowsePage = () => {
                 </p>
             )}
 
-            <table className="thread-table">
+            <table className="thread-table" aria-busy={switching} data-switching={switching || undefined}>
                 <caption className="visually-hidden">{brand.name} colors with their closest matches</caption>
                 <thead>
                     <tr>
@@ -115,19 +155,40 @@ export const BrowsePage = () => {
                         <th className="col-actions"><span className="visually-hidden">Actions</span></th>
                     </tr>
                 </thead>
-                {rows.slice(0, visibleCount).map(thread => (
-                    <ThreadRow
-                        key={thread.key}
-                        thread={thread}
-                        brand={brand}
-                        similarPool={similarPool}
-                        bestPool={bestPool}
-                        targeted={thread.code === targetCode}
-                    />
-                ))}
+                {/* Keyed per brand so progressive rendering starts over instead of rendering every row at once. */}
+                <ThreadRows key={brand.id} rows={rows} brand={brand} similarPool={similarPool} bestPool={bestPool} targetCode={targetCode} />
             </table>
             {rows.length === 0 && <p className="page-message">No {brand.name} colors match “{query}”.</p>}
         </div>
+    );
+};
+
+interface ThreadRowsProps {
+    rows: Thread[];
+    brand: Brand;
+    similarPool: readonly Thread[];
+    bestPool: readonly Thread[];
+    targetCode: string | undefined;
+}
+
+const ThreadRows = ({ rows, brand, similarPool, bestPool, targetCode }: ThreadRowsProps) => {
+    const targetIndex = targetCode ? rows.findIndex(thread => thread.code === targetCode) : -1;
+    const visibleCount = useProgressiveCount(rows.length, targetIndex + 20);
+    useScrollToHash(visibleCount > targetIndex);
+
+    return (
+        <>
+            {rows.slice(0, visibleCount).map(thread => (
+                <ThreadRow
+                    key={thread.key}
+                    thread={thread}
+                    brand={brand}
+                    similarPool={similarPool}
+                    bestPool={bestPool}
+                    targeted={thread.code === targetCode}
+                />
+            ))}
+        </>
     );
 };
 
@@ -172,7 +233,7 @@ const ThreadRow = memo(({ thread, brand, similarPool, bestPool, targeted }: Thre
                                 to={threadHref(best.thread)}
                                 className="swatch-group"
                                 onClick={event => event.stopPropagation()}
-                                title={`${thread.code} | ${getBrand(best.thread.brandId)?.shortName} ${best.thread.code} — ${best.thread.name}`}
+                                title={`${thread.code} | ${describeThread(best.thread)}`}
                             >
                                 <Swatch thread={thread} width={26} height={26} />
                                 <Swatch thread={best.thread} width={26} height={26} />
@@ -189,7 +250,7 @@ const ThreadRow = memo(({ thread, brand, similarPool, bestPool, targeted }: Thre
                                 key={match.thread.key}
                                 to={threadHref(match.thread)}
                                 onClick={event => event.stopPropagation()}
-                                title={`${getBrand(match.thread.brandId)?.shortName} ${match.thread.code} — ${match.thread.name} (Δ${match.deltaE.toFixed(1)})`}
+                                title={`${describeThread(match.thread)} (Δ${match.deltaE.toFixed(1)})`}
                             >
                                 <Swatch thread={match.thread} width={26} height={26} />
                             </Link>
@@ -215,14 +276,22 @@ const ThreadDetail = ({ thread, brand }: { thread: Thread; brand: Brand }) => {
     const catalog = useCatalog();
     const { matchScope } = useSettings();
     const stashThreads = useStashThreads();
+    const { detailBrandIds, addDetailBrand, removeDetailBrand } = useBrandPrefs(brand.id);
 
     const groups: MatchGroup[] = [
-        ...(matchScope === 'stash' ? [{ title: 'Your stash', matches: nearestInPool(thread, stashThreads, MATCH_COUNT), empty: 'Stash is empty', showBrand: true }] : []),
-        { title: `Similar ${brand.shortName}`, matches: nearestInPool(thread, catalog.threadsByBrand[brand.id], MATCH_COUNT) },
-        ...BRANDS.filter(other => other.id !== brand.id).map(other => ({
-            title: other.shortName,
-            matches: nearestInPool(thread, catalog.threadsByBrand[other.id], MATCH_COUNT),
-        })),
+        ...(matchScope === 'stash'
+            ? [{ id: 'stash', title: 'Your stash', matches: nearestInPool(thread, stashThreads, MATCH_COUNT), empty: 'Stash is empty', showBrand: true }]
+            : []),
+        { id: brand.id, title: `Similar ${brand.shortName}`, matches: nearestInPool(thread, catalog.threadsByBrand[brand.id], MATCH_COUNT) },
+        ...detailBrandIds.map(id => {
+            const other = getBrand(id)!;
+            return {
+                id,
+                title: other.shortName,
+                matches: nearestInPool(thread, catalog.threadsByBrand[id], MATCH_COUNT),
+                onRemove: () => removeDetailBrand(id),
+            };
+        }),
     ];
 
     return (
@@ -230,10 +299,12 @@ const ThreadDetail = ({ thread, brand }: { thread: Thread; brand: Brand }) => {
             <ThreadMatrix
                 thread={thread}
                 groups={groups}
+                onAdd={addDetailBrand}
+                excludeFromAdd={[brand.id, ...detailBrandIds]}
                 details={(
                     <>
                         <span className="thread-matrix-code code">{thread.code}</span>
-                        <span className="thread-matrix-name">{thread.name}</span>
+                        {thread.name && <span className="thread-matrix-name">{thread.name}</span>}
                         <span className="thread-matrix-meta">{brand.name}{thread.type !== 'solid' ? ` · ${thread.type}` : ''}</span>
                         <span className="thread-matrix-meta mono">#{thread.hex}</span>
                         <span className="thread-matrix-actions"><ThreadActions thread={thread} /></span>
