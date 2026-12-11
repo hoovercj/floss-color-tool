@@ -678,21 +678,38 @@ tbody.targeted .thread-row td {
 .col-similar { width: 1%; white-space: nowrap; }
 .col-actions { width: 1%; white-space: nowrap; text-align: right; }
 
-.similar-strip {
-    display: flex;
+/* Swatches joined edge to edge with one outline around the whole group, so colors can be
+   compared side by side without borders in between. */
+.swatch-group {
+    position: relative;
+    display: inline-flex;
+    flex: none;
     border-radius: var(--radius-sm);
     overflow: hidden;
+    vertical-align: middle;
 }
 
-.similar-strip a {
+.swatch-group::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px var(--swatch-ring);
+    pointer-events: none;
+}
+
+.swatch-group a {
     display: block;
 }
 
-.similar-strip .swatch {
+.swatch-group .swatch {
     display: block;
-    width: 30px !important;
     border-radius: 0;
     box-shadow: none;
+}
+
+.col-similar .swatch-group .swatch {
+    width: 30px !important;
 }
 
 .row-actions {

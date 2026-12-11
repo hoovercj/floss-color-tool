@@ -181,13 +181,22 @@ const ThreadRow = memo(({ thread, brand, similarPool, bestPool, targeted }: Thre
                 <td className="col-best">
                     {best && (
                         <span className="row-gap" style={{ flexWrap: 'nowrap' }}>
-                            <ThreadRef thread={best.thread} showBrand={best.thread.brandId !== brand.id} />
+                            <Link
+                                to={threadHref(best.thread)}
+                                className="swatch-group"
+                                onClick={event => event.stopPropagation()}
+                                title={`${thread.code} | ${getBrand(best.thread.brandId)?.shortName} ${best.thread.code} — ${best.thread.name}`}
+                            >
+                                <Swatch thread={thread} width={26} height={26} />
+                                <Swatch thread={best.thread} width={26} height={26} />
+                            </Link>
+                            <ThreadRef thread={best.thread} showBrand={best.thread.brandId !== brand.id} swatch={false} />
                             <DeltaChip deltaE={best.deltaE} compact />
                         </span>
                     )}
                 </td>
                 <td className="col-similar">
-                    <span className="similar-strip">
+                    <span className="swatch-group">
                         {similar.map(match => (
                             <Link
                                 key={match.thread.key}
