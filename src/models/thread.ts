@@ -22,6 +22,8 @@ export interface DataSource {
     license: string;
 }
 
+export type BrandGroup = 'Stranded cotton' | 'Hand-dyed' | 'Specialty';
+
 export interface Brand {
     /** URL-safe id; also used in routes (e.g. `/dmc`). */
     id: string;
@@ -29,7 +31,10 @@ export interface Brand {
     /** Short label used in dense UI, e.g. "DMC LE". */
     shortName: string;
     manufacturer: string;
+    group: BrandGroup;
     defaultType: ThreadType;
+    /** Extra names accepted when pasting palettes, e.g. "WDW". */
+    aliases?: string[];
     source: DataSource;
 }
 

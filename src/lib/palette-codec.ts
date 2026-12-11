@@ -10,15 +10,19 @@ export interface ParsedPalette {
     unknown: string[];
 }
 
+const aliasKey = (text: string): string => text.toLowerCase().replace(/[\s&_-]+/g, '');
+
 const brandAliases = new Map<string, string>();
 for (const brand of BRANDS) {
-    for (const alias of [brand.id, brand.name, brand.shortName]) {
-        brandAliases.set(alias.toLowerCase().replace(/\s+/g, ''), brand.id);
-        brandAliases.set(alias.toLowerCase().replace(/\s+/g, '-'), brand.id);
+    for (const alias of [brand.id, brand.name, brand.shortName, ...(brand.aliases ?? [])]) {
+        brandAliases.set(aliasKey(alias), brand.id);
     }
 }
 
-const resolveBrand = (token: string): string | undefined => brandAliases.get(token.toLowerCase());
+const resolveBrand = (token: string): string | undefined => brandAliases.get(aliasKey(token.replace(/:$/, '')));
+
+// Spaces in codes (e.g. Classic Colorworks "Almost Auburn") are written as "_" so a code stays one token.
+const encodeCode = (code: string): string => code.replace(/ /g, '_');
 
 // e.g. "310", "310x2", "310*2", "310(2)", "dmc:310*2"
 const ITEM_PATTERN = /^(?:([a-z][\w-]*):)?([^\s*(:]+?)(?:[x*](\d+)|\((\d+)\))?$/i;
@@ -32,10 +36,14 @@ export const parsePaletteText = (text: string, defaultBrandId: string, lookup: T
     const quantities = new Map<string, number>();
     const unknown: string[] = [];
 
-    for (const token of text.split(/[\s,;]+/).filter(Boolean)) {
-        const brandSwitch = resolveBrand(token.replace(/:$/, ''));
-        if (brandSwitch) {
-            brandId = brandSwitch;
+    const tokens = text.split(/[\s,;]+/).filter(Boolean);
+    for (let index = 0; index < tokens.length; index++) {
+        const token = tokens[index];
+        // Brand names can span several words ("Weeks Dye Works", "DMC Light Effects").
+        const brandWords = [3, 2, 1].find(words => index + words <= tokens.length && resolveBrand(tokens.slice(index, index + words).join(' ')));
+        if (brandWords) {
+            brandId = resolveBrand(tokens.slice(index, index + brandWords).join(' '))!;
+            index += brandWords - 1;
             continue;
         }
 
@@ -67,13 +75,8 @@ export const parsePaletteText = (text: string, defaultBrandId: string, lookup: T
     return { items: [...quantities].map(([key, qty]) => ({ key, qty })), unknown };
 };
 
-const lookupCode = (lookup: ThreadLookup, brandId: string, rawCode: string): Thread | undefined => {
-    const code = rawCode.toUpperCase();
-    return lookup(brandId, code)
-        // Accept "01" for "1" and vice versa.
-        ?? lookup(brandId, code.replace(/^0+(?=\d)/, ''))
-        ?? (/^\d$/.test(code) ? lookup(brandId, '0' + code) : undefined);
-};
+const lookupCode = (lookup: ThreadLookup, brandId: string, rawCode: string): Thread | undefined =>
+    lookup(brandId, rawCode) ?? (rawCode.includes('_') ? lookup(brandId, rawCode.replace(/_/g, ' ')) : undefined);
 
 /** Compact, human-readable encoding used in share links. */
 export const encodePalette = (items: PaletteItem[]): string => {
@@ -84,7 +87,7 @@ export const encodePalette = (items: PaletteItem[]): string => {
         const code = key.slice(index + 1);
         const prefix = brandId !== currentBrand ? `${brandId}:` : '';
         currentBrand = brandId;
-        return `${prefix}${code}${qty > 1 ? `*${qty}` : ''}`;
+        return `${prefix}${encodeCode(code)}${qty > 1 ? `*${qty}` : ''}`;
     }).join(',');
 };
 
@@ -95,8 +98,8 @@ export const formatPaletteText = (items: PaletteItem[]): string => {
         const index = key.indexOf(':');
         const brandId = key.slice(0, index);
         const code = key.slice(index + 1);
-        const brandName = BRANDS.find(brand => brand.id === brandId)?.name.replace(/\s+/g, '') ?? brandId;
-        lines.set(brandName, [...(lines.get(brandName) ?? []), `${code}${qty > 1 ? `x${qty}` : ''}`]);
+        const brandName = BRANDS.find(brand => brand.id === brandId)?.name ?? brandId;
+        lines.set(brandName, [...(lines.get(brandName) ?? []), `${encodeCode(code)}${qty > 1 ? `x${qty}` : ''}`]);
     }
     return [...lines].map(([brand, codes]) => `${brand} ${codes.join(' ')}`).join('\n');
 };

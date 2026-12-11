@@ -10,7 +10,8 @@ describe('thread data', () => {
         const codes = threads.map(thread => thread.code);
         expect(new Set(codes).size).toBe(codes.length);
         for (const thread of threads) {
-            expect(thread.name).not.toBe('');
+            // Names are optional: some brands (e.g. Cosmo) only publish numbers.
+            expect(thread.code).not.toBe('');
             expect(Number.isFinite(thread.lab.L)).toBe(true);
         }
     });

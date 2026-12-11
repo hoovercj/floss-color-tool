@@ -25,6 +25,22 @@ describe('parsePaletteText', () => {
             { key: 'dmc:310', qty: 3 },
             { key: 'dmc:1', qty: 1 },
         ]);
+        expect(parsePaletteText('Madeira 101 Kreinik 1', 'dmc', lookup).items).toEqual([
+            { key: 'madeira:0101', qty: 1 },
+            { key: 'kreinik:001', qty: 1 },
+        ]);
+    });
+
+    it('recognises multi-word brand names and aliases', async () => {
+        const { lookup } = await getCatalog();
+        const result = parsePaletteText('Weeks Dye Works 1083, DMC Light Effects E168; WDW 1086 J&P Coats 0201', 'dmc', lookup);
+        expect(result.items.map(item => item.key)).toEqual([
+            'weeks-dye-works:1083',
+            'dmc-light-effects:E168',
+            'weeks-dye-works:1086',
+            'jp-coats:0201',
+        ]);
+        expect(result.unknown).toEqual([]);
     });
 
     it('round-trips through the share-link encoding and the editable text format', async () => {
@@ -34,9 +50,10 @@ describe('parsePaletteText', () => {
             { key: 'dmc:ECRU', qty: 1 },
             { key: 'anchor:403', qty: 1 },
             { key: 'dmc-light-effects:E168', qty: 1 },
+            { key: 'classic-colorworks:Almost Auburn', qty: 1 },
         ];
         const encoded = encodePalette(items);
-        expect(encoded).toBe('dmc:310*2,ECRU,anchor:403,dmc-light-effects:E168');
+        expect(encoded).toBe('dmc:310*2,ECRU,anchor:403,dmc-light-effects:E168,classic-colorworks:Almost_Auburn');
         expect(parsePaletteText(encoded, 'anchor', lookup).items).toEqual(items);
         expect(parsePaletteText(formatPaletteText(items), 'anchor', lookup).items).toEqual(items);
     });

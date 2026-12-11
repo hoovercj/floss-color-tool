@@ -12,14 +12,22 @@ export interface Catalog {
 
 const CatalogContext = createContext<Catalog | undefined>(undefined);
 
+/** Codes are matched case-insensitively and without leading zeros ("0101" = "101"). */
+const normalizeCode = (code: string): string => code.trim().toUpperCase().replace(/^0+(?=\w)/, '');
+
 export const buildCatalog = (threadsByBrand: Record<string, Thread[]>): Catalog => {
     const byKey = new Map<string, Thread>();
     const byBrandCode = new Map<string, Thread>();
+    const byBrandNormalizedCode = new Map<string, Thread>();
     const all: Thread[] = [];
     for (const brand of BRANDS) {
         for (const thread of threadsByBrand[brand.id] ?? []) {
             byKey.set(thread.key, thread);
             byBrandCode.set(`${thread.brandId}:${thread.code.toUpperCase()}`, thread);
+            const normalizedKey = `${thread.brandId}:${normalizeCode(thread.code)}`;
+            if (!byBrandNormalizedCode.has(normalizedKey)) {
+                byBrandNormalizedCode.set(normalizedKey, thread);
+            }
             all.push(thread);
         }
     }
@@ -27,7 +35,8 @@ export const buildCatalog = (threadsByBrand: Record<string, Thread[]>): Catalog 
         threadsByBrand,
         byKey,
         all,
-        lookup: (brandId, code) => byBrandCode.get(`${brandId}:${code.toUpperCase()}`),
+        lookup: (brandId, code) => byBrandCode.get(`${brandId}:${code.trim().toUpperCase()}`)
+            ?? byBrandNormalizedCode.get(`${brandId}:${normalizeCode(code)}`),
     };
 };
 
