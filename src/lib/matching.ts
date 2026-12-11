@@ -117,7 +117,7 @@ export const MATCH_QUALITY_BANDS: QualityBand[] = [
     { quality: 'virtually-identical', label: 'Virtually identical', below: 1, description: 'You can\'t tell them apart.' },
     { quality: 'very-close', label: 'Very close', below: 2, description: 'Only a careful side-by-side look shows a difference.' },
     { quality: 'close', label: 'Close', below: 3.5, description: 'Visibly different side by side, but an acceptable substitute.' },
-    { quality: 'noticeable', label: 'Noticeably different', below: 6, description: 'A clear difference you would see in the stitched piece.' },
+    { quality: 'noticeable', label: 'Noticeable', below: 6, description: 'A clear difference you would see in the stitched piece.' },
     { quality: 'different', label: 'Different', below: 12, description: 'A different shade or color.' },
     { quality: 'very-different', label: 'Very different', below: Infinity, description: 'Different colors entirely.' },
 ];

@@ -24,7 +24,7 @@ const candidates = [
 ];
 
 describe('matchLabel', () => {
-    it.each([[0, 'Identical'], [0.5, 'Virtually identical'], [1, 'Very close'], [1.99, 'Very close'], [2, 'Close'], [3.5, 'Noticeably different'], [6, 'Different'], [12, 'Very different']])(
+    it.each([[0, 'Identical'], [0.5, 'Virtually identical'], [1, 'Very close'], [1.99, 'Very close'], [2, 'Close'], [3.5, 'Noticeable'], [6, 'Different'], [12, 'Very different']])(
         'ΔE %f is "%s"',
         (deltaE, label) => expect(matchLabel(deltaE)).toBe(label),
     );
