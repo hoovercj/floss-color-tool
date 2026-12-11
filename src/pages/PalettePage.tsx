@@ -240,7 +240,7 @@ export const PalettePage = () => {
                         <div className="page-header">
                             <h2><ShoppingCart size={18} style={{ verticalAlign: '-3px' }} /> Shopping list</h2>
                             <div className="row-gap no-print">
-                                <label className="field" title="Skip colors where you own something very close or virtually identical">
+                                <label className="field" title="Skip colors where you own something very close or near-exact">
                                     <input type="checkbox" checked={countSubstitutes} onChange={event => setCountSubstitutes(event.target.checked)} />
                                     Skip colors I have a very close substitute for
                                 </label>

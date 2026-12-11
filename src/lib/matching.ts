@@ -110,11 +110,11 @@ interface QualityBand {
  * - < 12: ISO 105-A02 grey scale grade 2..1-2 (ΔE*ab 6.8–9.6, ≈ ΔE00 6–8.5).
  * - ≥ 12: grey scale grade 1 (ΔE*ab 13.6). CIEDE2000 is only validated for small differences, so the upper
  *   bands are conventions rather than measured thresholds.
- * Thread colors are screen approximations, so even identical matches should be checked against real skeins.
+ * Thread colors are screen approximations, so even exact matches should be checked against real skeins.
  */
 export const MATCH_QUALITY_BANDS: QualityBand[] = [
-    { quality: 'identical', label: 'Identical', below: 0.05, description: 'The same color.' },
-    { quality: 'virtually-identical', label: 'Virtually identical', below: 1, description: 'You can\'t tell them apart.' },
+    { quality: 'identical', label: 'Exact', below: 0.05, description: 'The same color.' },
+    { quality: 'virtually-identical', label: 'Near-exact', below: 1, description: 'You can\'t tell them apart.' },
     { quality: 'very-close', label: 'Very close', below: 2, description: 'Only a careful side-by-side look shows a difference.' },
     { quality: 'close', label: 'Close', below: 3.5, description: 'Visibly different side by side, but an acceptable substitute.' },
     { quality: 'noticeable', label: 'Noticeable', below: 6, description: 'A clear difference you would see in the stitched piece.' },
