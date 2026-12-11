@@ -15,9 +15,12 @@ export interface BrandPrefs {
     compareBrandId: string;
     /** Brand columns shown in the expanded row (never includes the browsed brand). */
     detailBrandIds: string[];
+    /** True when the user has changed the expanded-row columns from the defaults. */
+    detailBrandsCustomized: boolean;
     setCompareBrand: (brandId: string) => void;
     addDetailBrand: (brandId: string) => void;
     removeDetailBrand: (brandId: string) => void;
+    resetDetailBrands: () => void;
 }
 
 export const useBrandPrefs = (sourceId: string): BrandPrefs => {
@@ -28,12 +31,15 @@ export const useBrandPrefs = (sourceId: string): BrandPrefs => {
     // The saved list may include the browsed brand; it is hidden here but kept for when another brand is browsed.
     const saved = savedList.filter(id => typeof id === 'string' && getBrand(id));
     const detailBrandIds = saved.filter(id => id !== sourceId);
+    const defaults = defaultDetailBrands(sourceId, compareBrandId);
 
     return {
         compareBrandId,
         detailBrandIds,
+        detailBrandsCustomized: detailBrandIds.join() !== defaults.join(),
         setCompareBrand: brandId => updateSettings({ compareBrand: brandId }),
         addDetailBrand: brandId => updateSettings({ detailBrands: [...saved.filter(id => id !== brandId), brandId] }),
         removeDetailBrand: brandId => updateSettings({ detailBrands: saved.filter(id => id !== brandId) }),
+        resetDetailBrands: () => updateSettings({ detailBrands: undefined }),
     };
 };

@@ -59,6 +59,11 @@ describe('App', () => {
         await user.selectOptions(screen.getByRole('combobox', { name: 'Add a brand column' }), 'cosmo');
         expect(screen.getByRole('region', { name: 'Cosmo' })).toBeInTheDocument();
         expect(settingsStore.get().detailBrands).toEqual(['anchor', 'cosmo']);
+
+        await user.click(screen.getByRole('button', { name: 'Reset to the default brand columns' }));
+        expect(screen.getByRole('region', { name: 'Madeira' })).toBeInTheDocument();
+        expect(screen.queryByRole('region', { name: 'Cosmo' })).not.toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Reset to the default brand columns' })).toBeDisabled();
     });
 
     it('expands a row into ranked matches per brand', async () => {

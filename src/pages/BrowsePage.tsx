@@ -276,7 +276,7 @@ const ThreadDetail = ({ thread, brand }: { thread: Thread; brand: Brand }) => {
     const catalog = useCatalog();
     const { matchScope } = useSettings();
     const stashThreads = useStashThreads();
-    const { detailBrandIds, addDetailBrand, removeDetailBrand } = useBrandPrefs(brand.id);
+    const { detailBrandIds, detailBrandsCustomized, addDetailBrand, removeDetailBrand, resetDetailBrands } = useBrandPrefs(brand.id);
 
     const groups: MatchGroup[] = [
         ...(matchScope === 'stash'
@@ -300,6 +300,8 @@ const ThreadDetail = ({ thread, brand }: { thread: Thread; brand: Brand }) => {
                 thread={thread}
                 groups={groups}
                 onAdd={addDetailBrand}
+                onReset={resetDetailBrands}
+                canReset={detailBrandsCustomized}
                 excludeFromAdd={[brand.id, ...detailBrandIds]}
                 details={(
                     <>

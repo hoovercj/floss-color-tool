@@ -736,27 +736,37 @@ tbody.targeted .thread-row td {
 .thread-detail {
     padding: 12px 16px 14px;
     border-left: 3px solid var(--accent);
+    /* Don't let the (horizontally scrolling) matrix widen the table. */
+    contain: inline-size;
 }
 
 /* The detail card is the thread's own color; match columns are inset in it so every
-   match touches the original and its neighbours with no borders in between. */
+   match touches the original and its neighbours with no borders in between.
+   Columns never wrap: when there are more than fit, the card scrolls horizontally. */
+.thread-matrix-scroll {
+    overflow-x: auto;
+    border-radius: var(--radius-lg);
+    overscroll-behavior-x: contain;
+}
+
 .thread-matrix {
     --matrix-pad: 14px;
     display: flex;
-    flex-wrap: wrap;
     gap: 0 var(--matrix-pad);
+    width: max-content;
+    min-width: 100%;
     padding: 0 var(--matrix-pad) var(--matrix-pad);
     border-radius: var(--radius-lg);
     box-shadow: inset 0 0 0 1px var(--swatch-ring);
 }
 
 .thread-matrix-details {
-    flex: 1 1 130px;
+    flex: 1 0 140px;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 2px;
-    min-width: 120px;
+    width: 140px;
     padding-top: 10px;
 }
 
@@ -799,8 +809,8 @@ tbody.targeted .thread-row td {
 }
 
 .thread-matrix-column {
-    flex: 1.4 1 110px;
-    min-width: 0;
+    flex: 1.4 0 var(--matrix-column-min, 120px);
+    min-width: var(--matrix-column-min, 120px);
 }
 
 .thread-matrix-head {
@@ -837,13 +847,38 @@ tbody.targeted .thread-row td {
     opacity: 1;
 }
 
-/* Reserved slot for adding a brand column. */
+/* Reserved slot on the right: reset columns, and add a brand column. */
+.thread-matrix-tools {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    width: 44px;
+}
+
+.thread-matrix-tools-head {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 6px 0 4px;
+}
+
+.thread-matrix .thread-matrix-reset {
+    width: 30px;
+    height: 26px;
+    opacity: 0.7;
+}
+
+.thread-matrix .thread-matrix-reset:disabled {
+    opacity: 0.25;
+    cursor: default;
+    background: none;
+}
+
 .thread-matrix-add {
     position: relative;
-    flex: none;
-    align-self: stretch;
-    width: 44px;
-    margin-top: 38px;
+    flex: 1;
+    min-height: 44px;
     border: 2px dashed currentColor;
     border-radius: var(--radius-sm);
     opacity: 0.45;
@@ -865,14 +900,6 @@ tbody.targeted .thread-row td {
     opacity: 0;
     cursor: pointer;
     font: inherit;
-}
-
-@media (max-width: 600px) {
-    .thread-matrix-add {
-        width: 100%;
-        min-height: 44px;
-        margin-top: 12px;
-    }
 }
 
 /* Two brand pickers with a swap button between them. */
@@ -952,10 +979,10 @@ tbody.targeted .thread-row td {
     font-size: 12px;
 }
 
-@media (max-width: 600px) {
-    .thread-matrix-details {
-        flex-basis: 100%;
-    }
+.thread-matrix-cell .code {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .match-list {

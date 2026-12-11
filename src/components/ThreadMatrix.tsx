@@ -1,4 +1,4 @@
-import { Plus, X } from 'lucide-react';
+import { Plus, RotateCcw, X } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { BRANDS, getBrand } from '../data/brands';
@@ -27,6 +27,9 @@ interface ThreadMatrixProps {
     /** Adds a brand column; brands in `excludeFromAdd` are not offered. */
     onAdd?: (brandId: string) => void;
     excludeFromAdd?: string[];
+    /** Restores the default columns; the button is disabled while `canReset` is false. */
+    onReset?: () => void;
+    canReset?: boolean;
 }
 
 export const describeThread = (thread: Thread) =>
@@ -37,11 +40,13 @@ export const describeThread = (thread: Thread) =>
  * seamless column inset in it, so every match touches the original (left/right) and its neighbours
  * in the ranking (up/down) without borders in between.
  */
-export const ThreadMatrix = ({ thread, groups, details, onAdd, excludeFromAdd = [] }: ThreadMatrixProps) => {
+export const ThreadMatrix = ({ thread, groups, details, onAdd, excludeFromAdd = [], onReset, canReset = false }: ThreadMatrixProps) => {
     const textColor = readableTextColor(thread.hex);
+    const canAdd = Boolean(onAdd) && BRANDS.some(brand => !excludeFromAdd.includes(brand.id));
 
     return (
         <div>
+            <div className="thread-matrix-scroll">
             <div
                 className="thread-matrix"
                 data-on={textColor === '#000000' ? 'light' : 'dark'}
@@ -79,21 +84,40 @@ export const ThreadMatrix = ({ thread, groups, details, onAdd, excludeFromAdd = 
                         </div>
                     </section>
                 ))}
-                {onAdd && BRANDS.some(brand => !excludeFromAdd.includes(brand.id)) && (
-                    <div className="thread-matrix-add">
-                        {/* A transparent native select over the "+" gives an accessible, mobile-friendly picker. */}
-                        <span className="thread-matrix-add-button" aria-hidden><Plus size={18} /></span>
-                        <BrandSelect
-                            className="thread-matrix-add-select"
-                            value=""
-                            placeholder="Add a brand column…"
-                            exclude={excludeFromAdd}
-                            onChange={onAdd}
-                            aria-label="Add a brand column"
-                            title="Add a brand column"
-                        />
+                {(canAdd || onReset) && (
+                    <div className="thread-matrix-tools">
+                        <div className="thread-matrix-tools-head">
+                            {onReset && (
+                                <button
+                                    type="button"
+                                    className="icon-btn thread-matrix-reset"
+                                    onClick={onReset}
+                                    disabled={!canReset}
+                                    aria-label="Reset to the default brand columns"
+                                    title={canReset ? 'Reset to the default brand columns' : 'Showing the default brand columns'}
+                                >
+                                    <RotateCcw size={15} />
+                                </button>
+                            )}
+                        </div>
+                        {canAdd && onAdd && (
+                            <div className="thread-matrix-add">
+                                {/* A transparent native select over the "+" gives an accessible, mobile-friendly picker. */}
+                                <span className="thread-matrix-add-button" aria-hidden><Plus size={18} /></span>
+                                <BrandSelect
+                                    className="thread-matrix-add-select"
+                                    value=""
+                                    placeholder="Add a brand column…"
+                                    exclude={excludeFromAdd}
+                                    onChange={onAdd}
+                                    aria-label="Add a brand column"
+                                    title="Add a brand column"
+                                />
+                            </div>
+                        )}
                     </div>
                 )}
+            </div>
             </div>
             <p className="muted thread-matrix-hint">Columns are ranked closest first. Hover a color for its name; click it to jump there.</p>
         </div>
