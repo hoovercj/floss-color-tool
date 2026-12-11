@@ -1,446 +1,447 @@
 code,name,hex
-292,Golden Brown VY LT,FFE88F
-293,Golden Yellow LT,F8D86C
-295,Golden Yellow Med LT,F6CE42
-305,Topaz VY LT,FDC868
-297,Golden Yellow Med,F1B10A
-298,Golden Yellow DK,F7A613
-288,Lemon LT,FFF472
-289,Lemon Med,FAE555
-290,Lemon DK,FCC318
-291,Canary Yellow Bright,F1B007
-275,Off White,FFF8CE
-386,Yellow Ultra VY LT,FAF4C9
-300,Yellow VY LT,FCE6AB
-301,Burnt Orange VY LT,FFCD7C
-302,Burnt Orange LT,FFB552
-303,Burnt Orange Med,FF9413
-304,Burnt Orange,E58300
-313,Tangerine LT,F79759
-314,Tangerine Med,F68033
-316,Tangerine DK,F27404
-803,Citrus,DE6027
-925,Tangerine vy,F05E03
-323,Orange Spice LT,E87D4F
-328,Peach Med,FB8366
-329,Peach DK,FB7846
-330,Orange,F66F1E
-332,Orange DK,E1520E
-333,Orange VY DK,D44805
-334,Orange Red VY DK,CA3C00
-335,Orange Red,D23918
-891,Old Gold LT,F7C168
-890,Old Gold Med,C38531
-901,Old Gold DK,A05F00
-308,Topaz Med,B25C07
-309,Topaz Med DK,974400
-310,Topaz VY DK,7D3B00
-306,Gold,F39D35
-307,Topaz LT,D68017
-361,Tan VY LT,E7C197
-311,Tangerine VY LT,EAB069
-363,Golden Brown LT,B98347
-365,Golden Brown Med,744817
-372,Tan,C29F6C
-373,Tan Med DK,88623A
-374,Tan DK,6D4213
-375,Hazelnut Brown Med,55330E
-944,Tan VY DK,783A0D
-942,Tan LT,D9AB82
-943,Tan Med,A57148
-362,Tan Med LT,B58E63
-367,Coffee LT,D9B490
-368,Coffee,BB8F6E
-1045,Golden Brown Med LT,A5753C
-1046,Golden Brown Med DK,774A1A
-1002,Golden Brown VY LT,DD7841
-1001,Golden Brown,A75327
-1003,Salmon,B15824
-324,Orange Spice Med,DE6734
-326,Orange Spice DK,B64C1F
-1004,Orange Spice VY DK,863A1A
-340,Mahogany Med DK,9E3812
-276,Coffee Ultra VY LT,E9DEBE
-366,Coffee VY LT,E1C6AD
-369,Coffee Med LT,8B5D3C
-370,Coffee Med,7B471F
-371,Coffee Med DK,633A1B
-881,Cream DK,E3BB92
-347,Chocolate LT,D3A580
-349,Chocolate Med,945731
-355,Chocolate Med DK,713F22
-357,Chocolate DK,5B2C11
-1047,Copper LT,DD9A6E
-1048,Copper Med,AC6735
-1049,Copper Med DK,894A1C
-351,Copper DK,66330E
-352,Copper VY DK,59280E
-1009,Cream,FFE3C7
-933,Dusty Flesh VY LT,E9D6C7
-378,Dusty Flesh Med,A27567
-379,Dusty Flesh DK,92685A
-936,Dusty Flesh VY DK,503329
-358,Coffee DK,62391B
-359,Coffee VY DK,552F14
-360,Black Brown Med,4C270C
-380,Black Brown Med DK,42220A
-381,Black Brown DK,361A06
-382,Black Brown VY DK,301400
-1080,Taupe UL LT,EBC7A3
-1082,Taupe Med LT,CAAE8C
-1084,Taupe,A98966
-1086,Taupe DK,917452
-1088,Taupe VY DK,6D491E
-1011,Peach Flesh VY LT,F0DAC4
-1012,Flesh,F1BBA4
-868,Peach Flesh,D38670
-9575,Terracotta LT,E68E71
-1013,Terracotta,B8674C
-5975,Terracotta DK,8F381A
-1014,Mahogany VY DK,922700
-1010,Copper VY LT,FFDABB
-336,Mahogany Ultra VY LT,F39E7E
-337,Mahogany VY LT,E07B5E
-338,Mahogany LT,CC6144
-339,Mahogany,B44A22
-341,Mahogany DK,8C310F
-778,Flesh VY LT,E0B49D
-882,Antique Mahogany LT,E69E85
-883,Antique Mahogany,C8755A
-884,Antique Mahogany DK,8D4C37
-880,Cream Med,E5C0A4
-4146,Flesh LT,D89D8C
-1008,Flesh Med,B68571
-914,Flesh DK,A36B5B
-1007,Flesh VY DK,784F42
-376,Dusty Flesh LT,E4BDB0
-892,Shell Pink VY LT,F4DBCF
-893,Shell Pink LT,D7AAA8
-894,Shell Pink Med LT,D19291
-895,Shell Pink Med,B97472
-1027,Shell Pink Med DK,914E4C
-896,Shell Pink,6E3335
-1019,Antique Mauve DK,682734
-897,Shell Pink VY DK,5A0200
-1026,Dusty Violet VY LT,F2D2D3
-1021,Dusty Rose VY LT,E3939B
-1022,Dusty Rose LT,E3818B
-1023,Dusty Rose,C1606A
-1024,Dusty Rose Med,AC444D
-1025,Dusty Rose DK,8E2731
-1015,Mahogany Ultra VY DK,961815
-6,Peach VY LT,FFC2B1
-8,Peach LT,FDAC90
-9,Coral VY LT,EC887D
-10,Coral LT,E97C75
-11,Coral Med,D8574F
-13,Coral DK,B60800
-31,Pink Bright LT,EE7C8D
-33,Pink Bright,FA7995
-35,Pink Bright DK,CE4060
-1098,Crimson lt,DF3229
-46,Crimson Red,D32400
-47,Carmine Red,A51C00
-9046,Christmas Red,BE2716
-19,Pink Bright Ultra VY,AE1A3C
-20,Garnet LT,99112E
-22,Garnet,7E0520
-24,Baby Pink LT,FBA8AB
-25,Baby Pink,EC9EAE
-26,Baby Pink Med,F27C88
-27,Baby Pink DK,EB596E
-28,Baby Pink VY DK,DB3E56
-29,Baby Pink Ultra VY D,C31E37
-1006,Dusty Rose VY DK,8F1800
-1005,Christmas Red Ultra,7B0200
-45,Garnet VY DK,6F2531
-23,Baby Pink VY LT,FDC8C9
-36,Pink Bright VY LT,F092A0
-38,Dusty Pink,B64758
-42,Rose VY DK,BB4059
-40,Rose,EF708A
-41,Rose DK,C64E67
-39,Dusty Pink DK,882E3C
-59,Pink Mauve Ultra VY,8D0142
-43,Garnet Med,882639
-44,Garnet DK,822D3C
-48,Pink VY LT,FDBCD1
-49,Pink LT,F4AEC5
-50,Pink,FF9FBC
-52,Pink DK,FC7DA3
-54,Pink VY DK,E1527D
-1094,Beauty Rose vy lt,F2B1CF
-55,Pink Mauve LT,F99CC8
-57,Pink Mauve Med DK,D24A8A
-60,Cerise Ultra VY LT,DD9CB4
-62,Cerise LT,C34C84
-63,Cerise,A32C64
-65,Cerise Ultra VY DK,721944
-271,Baby Pink Ultra VY L,F0CFCF
-73,Plum Ultra VY LT,FFC5D7
-74,Plum VY LT,EFA1BB
-75,Plum LT,E68BA8
-76,Plum Med LT,A34663
-77,Plum Med,97345E
-78,Plum Med DK,80294E
-1028,Dusty Plum DK,5F0137
-1020,Dusty Rose Ultra VY,F2B7BC
-1016,Antique Mauve VY LT,CA97A1
-1017,Antique Mauve Med,A46E79
-1018,Antique Mauve LT,79454F
-968,Dusty Violet LT,F4C0C1
-969,Dusty Violet Med,C18C8D
-970,Dusty Violet DK,834E50
-972,Dusty Violet VY DK,682F35
-1029,Plum DK,611440
-66,Dusty Plum LT,F08BBB
-68,Dusty Plum Med,AC396F
-69,Dusty Plum Med DK,700040
-70,Dusty Plum VY DK,490029
-72,Dusty Plum Ultra VY,36011E
-103,Purple VY LT,F2D7EA
-85,Mauve VY LT,FFACE9
-86,Mauve Med LT,EA7BCE
-87,Mauve,C34B99
-88,Mauve Med,9D2F6E
-89,Mauve DK,7D074D
-95,Violet Ultra VY LT,D9BBDD
-96,Violet VY LT,C98CB8
-92,Purple Med,924C89
-94,Purple DK,700C63
-90,Purple LT,C197B5
-97,Violet LT,A86896
-98,Violet Med LT,975284
-99,Violet Med DK,7C3969
-100,Violet DK,642D55
-101,Violet VY DK,4B143B
-102,Lavender Ultra VY DK,310331
-869,Antique Violet VY LT,B4A2AE
-870,Antique Violet LT,8D6E83
-871,Antique Violet Med,5D4556
-872,Antique Violet Med D,4E3948
-873,Antique Violet DK,422539
-342,Lavender Ultra VY LT,D7B3E0
-108,Lavender VY LT,B58EC3
-109,Lavender LT,9B69AC
-1030,Blue Violet Med,7567A3
-110,Lavender Med,7C4A8D
-111,Lavender DK,5D2C6E
-112,Lavender VY DK,421F4E
-117,Blue Violet VY LT,B6C3E5
-118,Blue Violet LT,8175AD
-119,Blue Violet DK,533872
-941,Cornflower Blue Med,252949
-120,Blue Purple VY LT,BFCFE9
-121,Blue Purple LT,686E8C
-122,Blue Purple Med,3F3D5A
-123,Blue Purple DK,1B183A
-127,Navy Blue VY DK,05002A
-939,Blue Grey,666D7B
-940,Delft DK,373D63
-175,Cornflower Blue LT,8D9EC3
-176,Cornflower Blue Med,635F95
-177,Cornflower Blue DK,3A2D61
-178,Cornflower Blue VY D,2B1D53
-144,Navy Blue Ultra VY L,A6BDD9
-136,Delft Med,7582A8
-137,Delft Med DK,465380
-139,Delft VY DK,253156
-130,Sky Blue,859ABE
-131,Sky Blue Med,535D86
-132,Sky Blue DK,363E67
-133,Sky Blue VY DK,0B1858
-134,Sky Blue Ultra DK,000040
-140,Royal Blue LT,99B4D7
-142,Royal Blue Med,2C4A7C
-143,Royal Blue DK,162C51
-128,Sky Blue VY LT,C2D6F8
-129,Sky Blue LT,9FB4D8
-145,Navy Blue VY LT,7884A4
-146,Navy Blue LT,425580
-147,Navy Blue Med LT,203056
-148,Navy Blue Med,0E204B
-149,Navy Blue Med DK,02024F
-150,Navy Blue DK,09094C
-152,Navy Blue Ultra VY D,080031
-1090,Electric Blue LT,13BFE0
-433,Electric Blue Med,6BADFF
-1089,Electric Blue Med,09A5B4
-410,Electric Blue DK,1D58A0
-1037,Blue Ultra VY LT,D7E5EA
-1096,Slate Blue lt,B9D2D9
-343,Antique Blue LT,B9C0CD
-920,Antique Blue Med LT,808B99
-921,Antique Blue Med,586172
-922,Antique Blue DK,2D313B
-1031,Antique Blue Ultra V,D2E0F0
-1032,Antique Blue VY LT,B6C7D5
-1033,Antique Blue,909AAE
-1034,Antique Blue Med DK,535E73
-1035,Antique Blue VY DK,303546
-1036,Antique Blue Ultra V,1D254C
-975,Blue VY LT,C5CDD6
-976,Blue LT,8897AB
-977,Blue Med,576A83
-978,Blue DK,46576B
-979,Blue VY DK,2D3A4B
-159,Baby Blue LT,B0D4E9
-161,Baby Blue DK,57819C
-162,Baby Blue VY DK,265673
-164,Baby Blue Ultra VY D,12354B
-160,Baby Blue,9FC8E2
-9159,Baby Blue VY LT,C8F1FF
-1038,Baby Blue Med,89B0C8
-1039,Baby Blue Med DK,6493B0
-158,Baby Blue Ultra VY L,D1F3F5
-928,Blue Green VY LT,ACDAE6
-167,Blue Green LT,88BDCA
-168,Blue Green Med,5F858F
-169,Blue Green DK,2D4F59
-170,Blue Green VY DK,163D48
-1060,Teal UL LT,BBE3EA
-1062,Teal LT,88C3CF
-1064,Teal LT,5BA3B2
-1066,Teal Med,216B7A
-1068,Teal,0C5360
-847,Grey Blue Ultra VY L,B8C3C6
-274,Grey Blue VY LT,A7B2B5
-848,Grey Blue LT,9CA29E
-849,Grey Blue Med,7F8381
-850,Grey Blue DK,606D74
-779,Grey Blue VY DK,415268
-851,Grey Blue Ultra VY D,334051
-1092,Sea Green vy lt,B2E6E1
-185,Turquoise VY LT,8ED1C1
-186,Turquoise LT,69B5A3
-187,Turquoise Med,368B78
-188,Turquoise DK,246253
-189,Turquoise VY DK,26443C
-1070,Jade LT,83CFB4
-1072,Jade Med LT,4BAF87
-1074,Jade Med,45A89A
-1076,Jade,2C897B
-1042,Sea Foam Green VY LT,D7F0D6
-875,Sea Foam Green LT,94B4A6
-876,Sea Foam Green Med,587167
-877,Sea Foam Green DK,345B4A
-878,Sea Foam Green VY DK,1B3D30
-879,Sea Foam Green Ultra,193428
-213,Misty Green Ultra VY,C5C7B6
-214,Misty Green VY LT,96B39B
-215,Misty Green LT,537B5A
-216,Misty Green Med,3A5D40
-217,Misty Green DK,2E4C3C
-218,Misty Green VY DK,223D2E
-683,Misty Green Ultra VY,1F2F27
-858,Fern Green VY LT,BCC9B1
-859,Fern Green LT,6F7D63
-860,Fern Green Med,505B47
-861,Fern Green DK,394131
-862,Fern Green VY DK,002A1B
-259,Laurel Green VY LT,E9F8C7
-260,Laurel Green LT,B5C19B
-261,Laurel Green Med,828F67
-262,Laurel Green DK,495136
-263,Loden Green DK,2F3720
-206,Jade VY LT,A0CDB1
-208,Jade LT,669E7C
-210,Jade Med DK,2F583F
-211,Jade DK,234D34
-212,Jade VY DK,1D3F2A
-203,Emerald Green Ultra,8FC095
-204,Emerald Green VY LT,6A996F
-209,Spruce,63AC74
-205,Emerald Green LT,4E7152
-230,Emerald Green,163729
-1043,Pistachio Green VY L,DAF6CA
-240,Pistachio Green LT,A5BF96
-241,Pistachio Green,85AC6E
-242,Pistachio Green Med,6B8D58
-243,Pistachio Green Med,5A734A
-244,Pistachio Green Med,475C3B
-246,Pistachio Green VY D,223915
-1044,Pistachio Green Ultr,112E00
-225,Christmas Green VY L,79A45E
-226,Christmas Green LT,5B8542
-227,Christmas Green,3A742D
-228,Christmas Green Med,2C5D22
-923,Christmas Green VY D,0A3C01
-229,Christmas Green DK,204F16
-238,Chartreuse,6D9A3B
-239,Chartreuse VY DK,4A8626
-245,Grass Green dk,2A7331
-264,Avocado Green Ultra,ADBB85
-265,Avocado Green VY LT,8C9E47
-266,Avocado Green LT,718036
-267,Avocado Green Med,525E27
-268,Avocado Green DK,414C1B
-269,Avocado Green VY DK,282E0F
-886,Yellow Beige LT,D3C3A7
-945,Yellow Green VY LT,A4975E
-887,Yellow Beige Med,BCAE84
-888,Hazelnut Brown LT,886940
-889,Drab Brown VY DK,5C3A18
-831,Drab Brown LT,A69380
-832,Drab Brown Med,705741
-898,Drab Brown DK,5C4736
-874,Gold VY LT,B39360
-907,Gold Med,7E5B27
-277,Gold DK,4E3008
-906,Hazelnut Brown DK,422C14
-253,Forest Green Ultra V,B4BB8E
-254,Forest Green VY LT,9EA668
-255,Forest Green LT,748505
-256,Forest Green Med,637201
-257,Forest Green DK,576301
-258,Forest Green VY DK,454F01
-278,Lime Green LT,D7CF6D
-279,Lime Green,AB9B47
-280,Yellow Green,807138
-281,Yellow Green DK,4C4416
-924,Yellow Green VY DK,493F0D
-842,Khaki Green LT,C4BE9C
-843,Khaki Green Med LT,7D754C
-844,Khaki Green Med,5E5837
-845,Khaki Green Med DK,443E24
-846,Khaki Green DK,2E2B1A
-681,Green Grey,37361F
-852,Avocado Ultra VY LT,CCC2A5
-853,Avocado VY LT,91886B
-854,Avocado LT,7B7052
-855,Avocado Med,70633E
-856,Yellow Green Med,484020
 1,White Bright,FFFFFF
 2,White,FAFAFA
-926,Beige Brown Ultra VY,F3ECDF
-387,Beige Brown VY LT,DAD2C1
-388,Beige Brown LT,C3B1A7
-390,Beige Grey LT,DBD6C9
-391,Beige Grey Med,AA9E92
-392,Beige Grey DK,806E5D
-393,Beige Grey Ultra VY,55493D
-885,Yellow Beige VY LT,EFE4C7
-956,Yellow Green Ultra V,C4BC96
-830,Drab Brown VY LT,CCC3BC
-899,Brown Grey LT,938375
-903,Brown Grey LT,614F40
-904,Brown Grey Med,4D3927
-905,Brown Grey DK,35271B
-1050,Mocha Brown DK,361F0C
-900,Beaver Grey LT,807E79
-1040,Beaver Grey DK,45423F
-8581,Beaver Grey Med,403E3A
-273,Beaver Grey VY DK,302D28
-1041,Beaver Grey Ultra DK,2A2824
-231,Shell Grey LT,BDAAA7
-232,Shell Grey Med,8E807F
-233,Shell Grey DK,6D615E
-234,Pearl Grey VY LT,C1BFC4
-235,Pewter Grey,484848
-236,Pewter Grey VY DK,1F1F1F
-397,Pearl Grey Ultra VY,D5D4C9
-398,Pearl Grey,89888A
-399,Steel Grey LT,646263
-400,Pewter Grey DK,3A3A3A
-401,Shell Grey VY DK,352C2A
-403,Black,000000
+6,Peach Very Light,F7D1C4
+8,Peach Light,F8AEA7
+9,Coral Very Light,F4948E
+10,Coral Light,E66764
+11,Coral Medium,E8545A
+13,Coral Dark,C42D32
+19,Pink Bright Ultra Very,B2242C
+20,Garnet Light,86191D
+22,Garnet,5C1317
+23,Baby Pink Very Light,F8C5C2
+24,Baby Pink Light,F5B6BC
+25,Baby Pink,F7A7B5
+26,Baby Pink Medium,F790A0
+27,Baby Pink Dark,F5788F
+28,Baby Pink Very Dark,EC4858
+29,Baby Pink Ultra Very Dark,D92E41
+31,Pink Bright Light,F58491
+33,Pink Bright,F46F71
+35,Pink Bright Dark,EA474C
+36,Pink Bright Very Light,F3A1A8
+38,Dusty Pink,E74B5E
+39,Dusty Pink Dark,BB3542
+40,Rose,F26681
+41,Rose Dark,E54065
+42,Rose Very Dark,BE283B
+43,Garnet Medium,8D1D2B
+44,Garnet Dark,6D1318
+45,Garnet Very Dark,5C1419
+46,Christmas Red Light,D1252B
+47,Christmas Red,BD2228
+48,Pink Very Light,F6D2D3
+49,Pink Light,EEB4BD
+50,Pink,F6A5B3
+52,Pink Dark,F6889F
+54,Pink Very Dark,EC4966
+55,Pink Mauve Light,F593AD
+57,Pink Mauve Medium Dark,DC4867
+59,Pink Mauve Ultra Very Dark,B0283A
+60,Cerise Ultra Very Light,E99EB3
+62,Cerise Light,E46286
+63,Cerise,D94275
+65,Cerise Ultra Very Dark,A11F34
+66,Dusty Plum Light,E594AC
+68,Dusty Plum Medium,C44461
+69,Dusty Plum Medium Dark,A3283B
+70,Dusty Plum Very Dark,5C1322
+72,Dusty Plum Ultra Very Dark,4A141E
+73,Plum Ultra Very Light,F2BFC3
+74,Plum Very Light,E795A5
+75,Plum Light,F39AAC
+76,Plum Medium Light,DD6882
+77,Plum Medium,C3405E
+78,Plum Medium Dark,B92E4C
+85,Mauve Very Light,EDB1D0
+86,Mauve Medium Light,DA87B6
+87,Mauve,C3558F
+88,Mauve Medium,B93F7A
+89,Mauve Dark,AA295D
+90,Purple Light,D9A2BE
+92,Purple Medium,A54F8D
+94,Purple Dark,7C2C6A
+95,Violet Ultra Very Light,E3B7D1
+96,Violet Very Light,D796BE
+97,Violet Light,C47FB2
+98,Violet Medium Light,AC69A3
+99,Violet Medium Dark,7E3C7E
+100,Violet Dark,813B79
+101,Violet Very Dark,5F2760
+102,Lavender Ultra Very Dark,37184A
+103,Purple Very Light,ECCDDC
+108,Lavender Very Light,C7AED3
+109,Lavender Light,A185B5
+110,Lavender Medium,8C70AD
+111,Lavender Dark,614388
+112,Lavender Very Dark,4A3077
+117,Blue Violet Very Light,AAB2D6
+118,Blue Violet Light,8D8EC4
+119,Blue Violet Dark,403B80
+120,Blue Purple Very Light,BDCEE4
+121,Blue Purple Light,8EA0C9
+122,Blue Purple Medium,5B608F
+123,Blue Purple Dark,363A6B
+127,Navy Blue Very Dark,19162A
+128,Sky Blue Very Light,C5D6E3
+129,Sky Blue Light,A5BFDF
+130,Sky Blue,98B4D9
+131,Sky Blue Medium,6582BC
+132,Sky Blue Dark,324F94
+133,Sky Blue Very Dark,2F4084
+134,Sky Blue Ultra Dark,2A2F6C
+136,Delft Medium,6684B2
+137,Delft Medium Dark,46649C
+139,Delft Very Dark,2C3A78
+140,Royal Blue Light,8FAED8
+142,Royal Blue Medium,4772B0
+143,Royal Blue Dark,304C8B
+144,Navy Blue Ultra Very Light,A6BFDA
+145,Navy Blue Very Light,85A4CC
+146,Navy Blue Light,6180BA
+147,Navy Blue Medium Light,354D8F
+148,Navy Blue Medium,294273
+149,Navy Blue Medium Dark,1E2A56
+150,Navy Blue Dark,15203F
+152,Navy Blue Ultra Very Dark,171521
+158,Baby Blue Ultra Very Light,CDE0E0
+159,Baby Blue Light,B5CFE4
+160,Baby Blue,A9CAE0
+161,Baby Blue Dark,77A6C7
+162,Baby Blue Very Dark,376C9D
+164,Baby Blue Ultra Very Dark,244376
+167,Blue Green Light,A0CBD4
+168,Blue Green Medium,72A9BB
+169,Blue Green Dark,3B749D
+170,Blue Green Very Dark,1F4C77
+175,Cornflower Blue Light,8FA8D0
+176,Cornflower Blue Medium,7484B3
+177,Cornflower Blue Dark,485091
+178,Cornflower Blue Very D,34346C
+185,Turquoise Very Light,94D4D0
+186,Turquoise Light,7CC9C3
+187,Turquoise Medium,58BBB8
+188,Turquoise Dark,31968F
+189,Turquoise Very Dark,238683
+203,Emerald Green Ultra Very Light,9ECAA8
+204,Emerald Green Very Light,85BA9A
+205,Emerald Green Light,5EA481
+206,Jade Very Light,B5D4BD
+208,Jade Light,83B298
+209,Jade Medium,6DAD8A
+210,Jade Medium Dark,507F5F
+211,Jade Dark,386B4F
+212,Jade Very Dark,2B5542
+213,Misty Green Ultra Very Light,C8CAB4
+214,Misty Green Very Light,ADBBA1
+215,Misty Green Light,79937D
+216,Misty Green Medium,66826D
+217,Misty Green Dark,3B614B
+218,Misty Green Very Dark,284536
+225,Christmas Green Very Light,83BF80
+226,Christmas Green Light,6AA766
+227,Christmas Green,429156
+228,Christmas Green Medium,2C8352
+229,Christmas Green Dark,237545
+230,Emerald Green,207755
+231,Shell Grey Light,C9B5B1
+232,Shell Grey Medium,B8A3A2
+233,Shell Grey Dark,917A7B
+234,Pearl Grey Very Light,CEC7C5
+235,Pewter Grey,8E8A8C
+236,Pewter Grey Very Dark,3F383E
+238,Chartreuse,64A757
+239,Chartreuse Very Dark,5B9E4C
+240,Pistachio Green Light,B5CC98
+241,Pistachio Green,9DC48D
+242,Pistachio Green Medium,85B27E
+243,Pistachio Green Medium Dark,69A16E
+244,Pistachio Green Medium,538855
+245,Pistachio Green Dark,346E3B
+246,Pistachio Green Very Dark,28512D
+253,Forest Green Ultra Very Light,D3DA8A
+254,Forest Green Very Light,C7D27B
+255,Forest Green Light,99AE42
+256,Forest Green Medium,799D40
+257,Forest Green Dark,688D4A
+258,Forest Green Very Dark,537F43
+259,Laurel Green Very Light,E0DEB0
+260,Laurel Green Light,C9C99D
+261,Laurel Green Medium,A5B087
+262,Laurel Green Dark,5D6747
+263,Loden Green Dark,374026
+264,Avocado Green Ultra Very Light,C3CB9B
+265,Avocado Green Very Light,A9B87C
+266,Avocado Green Light,93A062
+267,Avocado Green Medium,717E45
+268,Avocado Green Dark,4F5A30
+269,Avocado Green Very Dark,42462A
+271,Baby Pink Ultra Very L,F4DBD4
+273,Beaver Grey Very Dark,52473F
+274,Grey Blue Very Light,C9CECA
+275,Off White,EEE1C8
+276,Coffee Ultra Very Light,EDD6C0
+277,Gold Dark,834A1E
+278,Lime Green Light,DDD270
+279,Lime Green,D2B84C
+280,Yellow Green,B4A44B
+281,Yellow Green Dark,77662C
+288,Lemon Light,F4E076
+289,Lemon Medium,F2DE6C
+290,Lemon Dark,F3D33C
+291,Canary Yellow Bright,F9C525
+292,Golden Brown Very Light,EFE0B2
+293,Golden Yellow Light,F0D077
+295,Golden Yellow Medium Light,F4D675
+297,Golden Yellow Medium,F6BB39
+298,Golden Yellow Dark,F6C12D
+300,Yellow Very Light,F3DFB3
+301,Burnt Orange Very Light,F5D68F
+302,Burnt Orange Light,F9BC4F
+303,Burnt Orange Medium,F9A327
+304,Burnt Orange,F18118
+305,Topaz Very Light,F6CF72
+306,Gold,EEA83B
+307,Topaz Light,DE8822
+308,Topaz Medium,C36419
+309,Topaz Medium Dark,A94F1B
+310,Topaz Very Dark,94411C
+311,Tangerine Very Light,F4C179
+313,Tangerine Light,F7AD57
+314,Tangerine Medium,F98C20
+316,Tangerine Dark,EF6915
+323,Orange Spice Light,FC945C
+324,Orange Spice Medium,F47330
+326,Orange Spice Dark,D03B1A
+328,Peach Medium,F9815D
+329,Peach Dark,FB6E3A
+330,Orange,F95D28
+332,Orange Dark,F45423
+333,Orange Very Dark,E83B2B
+334,Orange Red Very Dark,E22D23
+335,Orange Red,E02D2B
+336,Mahogany Ultra Very Light,F1AD8D
+337,Mahogany Very Light,E18060
+338,Mahogany Light,DB644C
+339,Mahogany,C24433
+340,Mahogany Medium Dark,AF2E29
+341,Mahogany Dark,AA2C26
+342,Lavender Ultra Very Light,DBC7DA
+343,Antique Blue Light,A4B3BF
+347,Chocolate Light,DD9F74
+349,Chocolate Medium,AE502D
+351,Copper Dark,842C1D
+352,Copper Very Dark,652017
+355,Chocolate Medium Dark,964228
+357,Chocolate Dark,772E1B
+358,Coffee Dark,733524
+359,Coffee Very Dark,5E2C1D
+360,Black Brown Medium,4B241B
+361,Tan Very Light,ECC69D
+362,Tan Medium Light,DEA673
+363,Golden Brown Light,E49F5D
+365,Golden Brown Medium,B76531
+366,Coffee Very Light,E6CAA9
+367,Coffee Light,E2B694
+368,Coffee,CF9B71
+369,Coffee Medium Light,C77F59
+370,Coffee Medium,913E24
+371,Coffee Medium Dark,863A23
+372,Tan,D0AA83
+373,Tan Medium Dark,B4855C
+374,Tan Dark,AA7148
+375,Hazelnut Brown Medium,905731
+376,Dusty Flesh Light,D4AE9C
+378,Dusty Flesh Medium,B18470
+379,Dusty Flesh Dark,9E6B57
+380,Black Brown Medium Dark,381A16
+381,Black Brown Dark,2E1613
+382,Black Brown Very Dark,301D1A
+386,Yellow Ultra Very Light,E0D0B1
+387,Beige Brown Very Light,E7D7C0
+388,Beige Brown Light,D2B8A3
+390,Beige Grey Light,E0CFB8
+391,Beige Grey Medium,D4C1A9
+392,Beige Grey Dark,AA9680
+393,Beige Grey Ultra Very Dark,867062
+397,Pearl Grey Ultra Very Light,D4CEC7
+398,Pearl Grey,BCBAB8
+399,Steel Grey Light,A9A0A1
+400,Pewter Grey Dark,655B64
+401,Shell Grey Very Dark,3B333C
+403,Black,151415
+410,Electric Blue Dark,388ACA
+433,Electric Blue Medium,59B4E0
+681,Green Grey,595439
+683,Misty Green Ultra Very Dark,283832
+778,Flesh Very Light,EECDB5
+779,Grey Blue Very Dark,6A8B96
+830,Drab Brown Very Light,D4C7AD
+831,Drab Brown Light,CFBFA2
+832,Drab Brown Medium,9B7E63
+842,Khaki Green Light,C8C398
+843,Khaki Green Medium Light,9B935C
+844,Khaki Green Medium,837946
+845,Khaki Green Medium Dark,665C33
+846,Khaki Green Dark,3D3B22
+847,Grey Blue Ultra Very Light,D2D6D0
+848,Grey Blue Light,BDBFBD
+849,Grey Blue Medium,A2AAAC
+850,Grey Blue Dark,859D9E
+851,Grey Blue Ultra Very Dark,3A596A
+852,Avocado Ultra Very Light,DDCEAC
+853,Avocado Very Light,BEAE89
+854,Avocado Light,B19F75
+855,Avocado Medium,998052
+856,Yellow Green Medium,806E47
+858,Fern Green Very Light,AFB499
+859,Fern Green Light,919375
+860,Fern Green Medium,7B7E63
+861,Fern Green Dark,52563E
+862,Fern Green Very Dark,2D3224
+868,Peach Flesh,EAAC97
+869,Antique Violet Very Light,CFB3BD
+870,Antique Violet Light,BA9FB0
+871,Antique Violet Medium,946E84
+872,Antique Violet Medium Dark,80566F
+873,Antique Violet Dark,512C3C
+874,Gold Very Light,DCB771
+875,Sea Foam Green Light,ACBCAC
+876,Sea Foam Green Medium,769585
+877,Sea Foam Green Dark,517465
+878,Sea Foam Green Very Dark,3C584A
+879,Sea Foam Green Ultra Very Dark,224036
+880,Cream Medium,E5C6AC
+881,Cream Dark,E6C7AD
+882,Antique Mahogany Light,E09F85
+883,Antique Mahogany,C9795E
+884,Antique Mahogany Dark,B64C37
+885,Yellow Beige Very Light,D0BFA3
+886,Yellow Beige Light,DDC296
+887,Yellow Beige Medium,D4B585
+888,Hazelnut Brown Light,B08550
+889,Drab Brown Very Dark,6E4529
+890,Old Gold Medium,D59A54
+891,Old Gold Light,E8B679
+892,Shell Pink Very Light,EBD1C1
+893,Shell Pink Light,E9BAB4
+894,Shell Pink Medium Light,E29A9A
+895,Shell Pink Medium,D87E81
+896,Shell Pink,9D3741
+897,Shell Pink Very Dark,6C1C21
+898,Drab Brown Dark,91714E
+899,Brown Grey Light,BBA894
+900,Beaver Grey Light,C0BEB2
+901,Old Gold Dark,BF7B3F
+903,Brown Grey Medium,896C51
+904,Brown Grey Medium,5B4936
+905,Brown Grey Dark,443224
+906,Hazelnut Brown Dark,5D341C
+907,Gold Medium,C08741
+914,Flesh Dark,CA846C
+920,Antique Blue Medium Light,89A2B2
+921,Antique Blue Medium,738797
+922,Antique Blue Dark,5F6777
+923,Christmas Green Very Dark,1A583D
+924,Yellow Green Very Dark,675D2F
+925,Yellow Green Very Dark,F06428
+926,Beige Brown Ultra Very Light,DBCEBB
+928,Blue Green Very Light,B2D8E2
+933,Dusty Flesh Very Light,E6D5C0
+936,Dusty Flesh Very Dark,7D3B2D
+939,Blue Grey,8690B0
+940,Delft Dark,40558F
+941,Cornflower Blue Medium,444680
+942,Tan Light,E9C49A
+943,Tan Medium,C69764
+944,Tan Very Dark,834729
+945,Yellow Green Very Light,CFAC75
+956,Yellow Green Ultra Very Light,D4BF9A
+968,Dusty Violet Light,ECC2BF
+969,Dusty Violet Medium,D69097
+970,Dusty Violet Dark,AD5567
+972,Dusty Violet Very Dark,982D47
+975,Blue Very Light,BECCD0
+976,Blue Light,A1B7C4
+977,Blue Medium,7FA3C6
+978,Blue Dark,59799D
+979,Blue Very Dark,3F5B85
+1001,Golden Brown,DB7C3D
+1002,Golden Brown Very Light,EA9B52
+1003,Salmon,E67640
+1004,Orange Spice Very Dark,C0442E
+1005,Christmas Red Ultra Very Dark,971C23
+1006,Dusty Rose Very Dark,A51F26
+1007,Flesh Very Dark,B06755
+1008,Flesh Medium,DCA28E
+1009,Cream,F5DCC1
+1010,Copper Very Light,F3D5B5
+1011,Peach Flesh Very Light,E4CAB7
+1012,Flesh,F7D6C2
+1013,Terracotta,D57663
+1014,Mahogany Very Dark,A52526
+1015,Mahogany Ultra Very Dark,931C1F
+1016,Antique Mauve Very Light,DC9EA7
+1017,Antique Mauve Medium,C6868D
+1018,Antique Mauve Light,A95E68
+1019,Antique Mauve Dark,84353D
+1020,Dusty Rose Ultra Very Light,F5CDCB
+1021,Dusty Rose Very Light,F1BCBB
+1022,Dusty Rose Light,EC9792
+1023,Dusty Rose,E07377
+1024,Dusty Rose Medium,D95960
+1025,Dusty Rose Dark,BF2B34
+1026,Dusty Violet Very Light,EDCFCA
+1027,Shell Pink Medium Dark,BD565E
+1028,Dusty Plum Dark,74182C
+1029,Plum Dark,761730
+1030,Blue Violet Medium,8674B2
+1031,Antique Blue Ultra Very Light,D5E0E5
+1032,Antique Blue Very Light,C3D3DC
+1033,Antique Blue,AFC0CF
+1034,Antique Blue Medium Dark,798EA4
+1035,Antique Blue Very Dark,455166
+1036,Antique Blue Ultra Very Dark,31405D
+1037,Blue Ultra Very Light,DEE1DF
+1038,Baby Blue Medium,91BDD3
+1039,Baby Blue Medium Dark,73A8C7
+1040,Beaver Grey Dark,9D998E
+1041,Beaver Grey Ultra Dark,3D3B37
+1042,Sea Foam Green Very Light,CED7C4
+1043,Pistachio Green Very Light,CEDCAF
+1044,Pistachio Green Ultra Very Dark,2F3F25
+1045,Golden Brown Medium Light,D09057
+1046,Golden Brown Medium Dark,BF6C37
+1047,Copper Light,EEA467
+1048,Copper Medium,D36D40
+1049,Copper Medium Dark,C15D36
+1050,Mocha Brown Dark,60392A
+1060,Teal Ultra Light,C5D7DB
+1062,Teal Light,91B6C0
+1064,Teal Medium Light,749EAD
+1066,Teal Medium,3A687D
+1068,Teal,2C586A
+1070,Jade Light,81C6BF
+1072,Jade Medium Light,73B9AD
+1074,Jade Medium,58A097
+1076,Jade,3D867E
+1080,Taupe Ultra Light,D8BBA3
+1082,Taupe Medium Light,B79782
+1084,Taupe,A07864
+1085,Taupe Dark,917452
+1086,Taupe Medium Dark,694B3A
+1088,Taupe Very Dark,3E251E
+1089,Electric Blue Medium,3EA9DD
+1090,Electric Blue Light,79C5EC
+4146,Flesh Light,E9BCA8
+5975,Terracotta Dark,C4483C
+8581,Beaver Grey Medium,7A7964
+9046,Christmas Red Bright,D0242A
+9159,Baby Blue Very Light,A5C2CF
+9575,Terracotta Light,EA9C80
+1092,Teal Light,C2E1DF
+1094,Pink Medium Light,F3ADC0
+1096,Blue Grey Light,C2CCD1
+1098,Red,E13033
+1201,Desert Sand Light,F4A9B7
