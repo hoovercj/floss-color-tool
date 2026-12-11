@@ -577,10 +577,11 @@ p {
 }
 
 .delta-chip[data-quality="identical"],
-.delta-chip[data-quality="indistinguishable"] { color: var(--q-identical); }
+.delta-chip[data-quality="virtually-identical"] { color: var(--q-identical); }
 .delta-chip[data-quality="very-close"] { color: var(--q-very-close); }
 .delta-chip[data-quality="close"] { color: var(--q-close); }
 .delta-chip[data-quality="noticeable"] { color: var(--q-similar); }
+.delta-chip[data-quality="different"],
 .delta-chip[data-quality="very-different"] { color: var(--q-distant); }
 
 .badge {
