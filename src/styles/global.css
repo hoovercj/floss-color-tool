@@ -256,31 +256,69 @@ p {
 
 .header-actions {
     display: flex;
+    flex: none;
     align-items: center;
     gap: 4px;
+    margin-left: auto;
+}
+
+/* Layout is chosen in Header (see chooseLayout) from measured widths; it never scrolls. */
+.app-header-inner {
+    flex-wrap: wrap;
+}
+
+.app-header .main-nav {
+    overflow: visible;
+}
+
+.app-header[data-layout^="wrap"] .app-header-inner {
+    row-gap: 0;
+    padding-top: 4px;
+}
+
+.app-header[data-layout^="wrap"] .main-nav {
+    order: 3;
+    flex: 0 0 100%;
+    padding-bottom: 6px;
+}
+
+.app-header[data-layout^="inline"] .main-nav {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+/* Icon-only menu: labels stay available to screen readers and as tooltips. */
+.main-nav[data-labels="hidden"] .nav-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+.main-nav[data-labels="hidden"] a {
+    padding: 6px 8px;
+}
+
+/* Hidden copies used to measure natural widths. */
+.header-measure {
+    position: absolute;
+    top: 0;
+    left: 0;
+    visibility: hidden;
+    pointer-events: none;
+    height: 0;
+    overflow: hidden;
+}
+
+.header-measure > * {
+    position: absolute;
+    width: max-content;
+    white-space: nowrap;
 }
 
 @media (max-width: 720px) {
-    .app-header-inner {
-        flex-wrap: wrap;
-        gap: 4px 12px;
-        padding-top: 6px;
-    }
-
-    .main-nav {
-        order: 3;
-        flex-basis: 100%;
-        padding-bottom: 6px;
-    }
-
-    .main-nav .nav-label {
-        display: none;
-    }
-
-    .main-nav a.active .nav-label {
-        display: inline;
-    }
-
     .toolbar {
         position: static;
     }
@@ -1640,14 +1678,4 @@ tbody.targeted .thread-row td {
     min-height: 32px;
     font-size: 13px;
     padding: 0 12px 0 10px;
-}
-
-@media (max-width: 720px) {
-    .kofi-button-compact .kofi-text {
-        display: none;
-    }
-
-    .kofi-button-compact {
-        padding: 0 8px;
-    }
 }
