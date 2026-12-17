@@ -86,6 +86,33 @@ describe('App', () => {
         expect(screen.getByRole('columnheader', { name: 'Closest you own' })).toBeInTheDocument();
     });
 
+    it('adds colors to compare by searching, filters by brand, and removes them', async () => {
+        const user = userEvent.setup();
+        renderAt('/compare');
+        const search = await screen.findByRole('combobox', { name: /Add a color/ });
+
+        await user.type(search, 'yellow');
+        const options = await screen.findAllByRole('option');
+        expect(options.length).toBeGreaterThan(5);
+        await user.keyboard('{Enter}');
+        expect(compareStore.get()).toHaveLength(1);
+        expect(screen.getAllByRole('option')[0]).toHaveAttribute('aria-selected', 'true');
+
+        await user.click(screen.getByRole('button', { name: /Search in brands: All brands/ }));
+        await user.click(screen.getByRole('button', { name: 'Only Anchor' }));
+        expect(screen.getByRole('button', { name: /Search in brands: Anchor/ })).toBeInTheDocument();
+        await user.click(search);
+        const anchorOptions = await screen.findAllByRole('option');
+        expect(anchorOptions.every(option => option.textContent?.startsWith('Anchor'))).toBe(true);
+        await user.click(anchorOptions[0]);
+        expect(compareStore.get()).toHaveLength(2);
+
+        const [first] = compareStore.get();
+        const removeButtons = screen.getAllByRole('button', { name: /^Remove / });
+        await user.click(removeButtons[0]);
+        expect(compareStore.get()).not.toContain(first);
+    });
+
     it('builds a shopping list from a shared palette, excluding owned colors', async () => {
         stashStore.set({ 'dmc:310': { qty: 1 } });
         renderAt('/palette?c=dmc:310,321*2');

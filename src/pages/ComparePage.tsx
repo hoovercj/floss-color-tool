@@ -1,28 +1,27 @@
-import { Link2, Plus, Trash2, X } from 'lucide-react';
-import { useMemo, useState, type FormEvent } from 'react';
+import { Link2, Trash2, X } from 'lucide-react';
+import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
-import { BrandSelect } from '../components/BrandSelect';
-import { BuyLinks } from '../components/BuyLinks';
+import { ALL_BRAND_IDS, BrandMultiSelect } from '../components/BrandMultiSelect';
 import { DeltaChip } from '../components/DeltaChip';
 import { useCopyFeedback } from '../components/hooks';
 import { Swatch, swatchBackground } from '../components/Swatch';
-import { ThreadActions } from '../components/ThreadActions';
-import { ThreadRef } from '../components/ThreadRef';
+import { threadHref } from '../components/ThreadRef';
+import { ThreadSearchBox } from '../components/ThreadSearchBox';
 import { BRANDS, getBrand } from '../data/brands';
 import { useCatalog } from '../data/catalog-context';
-import { deltaE2000 } from '../lib/color';
+import { deltaE2000, readableTextColor } from '../lib/color';
 import { encodePalette, parsePaletteText } from '../lib/palette-codec';
 import type { Thread } from '../models/thread';
 import { MAX_COMPARE, setCompare, toggleCompare, useCompare } from '../state/user-data';
+
+const shortLabel = (thread: Thread) => `${getBrand(thread.brandId)?.shortName} ${thread.code}`;
 
 export const ComparePage = () => {
     const catalog = useCatalog();
     const tray = useCompare();
     const [searchParams, setSearchParams] = useSearchParams();
     const shared = searchParams.get('c');
-    const [input, setInput] = useState('');
-    const [inputBrand, setInputBrand] = useState(BRANDS[0].id);
-    const [unknown, setUnknown] = useState<string[]>([]);
+    const [brandFilter, setBrandFilter] = useState<string[]>(ALL_BRAND_IDS);
     const { copied, copy } = useCopyFeedback();
 
     const sharedKeys = useMemo(
@@ -31,16 +30,12 @@ export const ComparePage = () => {
     );
     const keys = sharedKeys ?? tray;
     const threads = keys.map(key => catalog.byKey.get(key)).filter((thread): thread is Thread => Boolean(thread));
+    const editable = !sharedKeys;
 
-    const addColors = (event: FormEvent) => {
-        event.preventDefault();
-        const parsed = parsePaletteText(input, inputBrand, catalog.lookup);
-        setUnknown(parsed.unknown);
-        if (parsed.items.length) {
-            setCompare([...tray.filter(key => !parsed.items.some(item => item.key === key)), ...parsed.items.map(item => item.key)].slice(-MAX_COMPARE));
-            setInput('');
-        }
-    };
+    const candidates = useMemo(() => {
+        const brands = new Set(brandFilter);
+        return catalog.all.filter(thread => brands.has(thread.brandId));
+    }, [catalog, brandFilter]);
 
     const shareUrl = `${window.location.origin}${import.meta.env.BASE_URL}compare?c=${encodePalette(threads.map(thread => ({ key: thread.key, qty: 1 })))}`;
 
@@ -49,9 +44,9 @@ export const ComparePage = () => {
             <div className="page-header">
                 <div>
                     <h1>Compare colors</h1>
-                    <p className="muted">Put up to {MAX_COMPARE} threads side by side, from any brand. Add colors here or with the compare button on any row.</p>
+                    <p className="muted">Put up to {MAX_COMPARE} threads from any brand side by side.</p>
                 </div>
-                {threads.length > 0 && !sharedKeys && (
+                {threads.length > 0 && editable && (
                     <div className="row-gap">
                         <button type="button" className="btn" onClick={() => copy(shareUrl)}><Link2 size={16} /> {copied ? 'Link copied!' : 'Copy share link'}</button>
                         <button type="button" className="btn btn-ghost" onClick={() => setCompare([])}><Trash2 size={16} /> Clear</button>
@@ -67,73 +62,78 @@ export const ComparePage = () => {
                 </div>
             )}
 
-            {!sharedKeys && (
-                <form className="row-gap" onSubmit={addColors} style={{ marginBottom: 16 }}>
-                    <BrandSelect value={inputBrand} onChange={setInputBrand} aria-label="Brand" />
-                    <input
-                        className="input"
-                        style={{ flex: '1 1 220px', maxWidth: 360 }}
-                        placeholder="e.g. 310 321 or Anchor 403"
-                        aria-label="Colors to add"
-                        value={input}
-                        onChange={event => setInput(event.target.value)}
+            {editable && (
+                <div className="row-gap compare-search">
+                    <BrandMultiSelect value={brandFilter} onChange={setBrandFilter} label="Search in brands" />
+                    <ThreadSearchBox
+                        candidates={candidates}
+                        selectedKeys={tray}
+                        onToggle={thread => toggleCompare(thread.key)}
+                        placeholder='Add a color: try "yellow", "321", "christmas red" or "#C8102E"'
                     />
-                    <button type="submit" className="btn btn-primary"><Plus size={16} /> Add</button>
-                    {unknown.length > 0 && <span className="muted">Not found: {unknown.join(', ')}</span>}
-                </form>
+                </div>
             )}
 
             {threads.length === 0 ? (
                 <div className="empty-state">
-                    Nothing to compare yet. <Link to="/">Browse colors</Link> and use the compare button, or add codes above.
+                    Nothing to compare yet. Search above, or use the compare button on any row while <Link to="/">browsing</Link>.
                 </div>
             ) : (
                 <div className="stack">
                     <div className="compare-strip" aria-label="Selected colors side by side">
-                        {threads.map(thread => <div key={thread.key} style={{ background: swatchBackground(thread) }} title={`${getBrand(thread.brandId)?.name} ${thread.code}`} />)}
-                    </div>
-
-                    <div className="compare-grid">
                         {threads.map(thread => (
-                            <article key={thread.key} className="compare-card">
-                                <Swatch thread={thread} width="100%" height={140} />
-                                {!sharedKeys && (
-                                    <button type="button" className="icon-btn remove" aria-label={`Remove ${thread.code}`} onClick={() => toggleCompare(thread.key)}>
+                            <div key={thread.key} className="compare-swatch" style={{ background: swatchBackground(thread), color: readableTextColor(thread.hex) }}>
+                                <div className="compare-swatch-info">
+                                    <Link to={threadHref(thread)} className="compare-swatch-code">
+                                        <span className="compare-swatch-brand">{getBrand(thread.brandId)?.shortName}</span> <span className="code">{thread.code}</span>
+                                    </Link>
+                                    {thread.name && thread.name !== thread.code && <span>{thread.name}</span>}
+                                    <span className="mono compare-swatch-hex">#{thread.hex}</span>
+                                </div>
+                                {editable && (
+                                    <button type="button" className="icon-btn compare-swatch-remove" aria-label={`Remove ${shortLabel(thread)}`} title="Remove" onClick={() => toggleCompare(thread.key)}>
                                         <X size={16} />
                                     </button>
                                 )}
-                                <div className="compare-card-body stack" style={{ gap: 6 }}>
-                                    <div>
-                                        <ThreadRef thread={thread} swatch={false} />
-                                        <div className="muted">{thread.name}</div>
-                                        <div className="mono muted" style={{ fontSize: 12 }}>#{thread.hex}</div>
-                                    </div>
-                                    <ThreadActions thread={thread} />
-                                    <BuyLinks thread={thread} placement="compare" compact />
-                                </div>
-                            </article>
+                            </div>
                         ))}
                     </div>
 
                     {threads.length > 1 && (
                         <section className="card">
-                            <h2>Color difference</h2>
-                            <p className="muted">How different each pair looks on screen.</p>
+                            <h2>How different they look</h2>
                             <div style={{ overflowX: 'auto' }}>
                                 <table className="matrix">
                                     <thead>
                                         <tr>
                                             <th />
-                                            {threads.map(thread => <th key={thread.key}><ThreadRef thread={thread} /></th>)}
+                                            {threads.map(thread => (
+                                                <th key={thread.key} scope="col">
+                                                    <span className="matrix-thread">
+                                                        <Swatch thread={thread} width={18} height={18} />
+                                                        <Link to={threadHref(thread)}>{shortLabel(thread)}</Link>
+                                                        {editable && (
+                                                            <button type="button" className="icon-btn matrix-remove" aria-label={`Remove ${shortLabel(thread)}`} title="Remove" onClick={() => toggleCompare(thread.key)}>
+                                                                <X size={13} />
+                                                            </button>
+                                                        )}
+                                                    </span>
+                                                </th>
+                                            ))}
                                         </tr>
                                     </thead>
                                     <tbody>
                                         {threads.map(row => (
                                             <tr key={row.key}>
-                                                <th><ThreadRef thread={row} /></th>
+                                                <th scope="row">
+                                                    <span className="matrix-thread">
+                                                        <Swatch thread={row} width={18} height={18} />
+                                                        <Link to={threadHref(row)}>{shortLabel(row)}</Link>
+                                                    </span>
+                                                </th>
                                                 {threads.map(column => (
                                                     <td key={column.key}>
-                                                        {row.key === column.key ? '—' : <DeltaChip deltaE={deltaE2000(row.lab, column.lab)} />}
+                                                        {row.key === column.key ? <span className="muted">—</span> : <DeltaChip deltaE={deltaE2000(row.lab, column.lab)} />}
                                                     </td>
                                                 ))}
                                             </tr>

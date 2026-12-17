@@ -1069,48 +1069,84 @@ tbody.targeted .thread-row td {
 }
 
 /* ---------- Compare ---------- */
-.compare-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 12px;
+.compare-search {
+    margin-bottom: 16px;
+    align-items: stretch;
 }
 
-.compare-card {
+/* Selected colors edge to edge, so each one is seen right next to the others. */
+.compare-strip {
+    display: flex;
+    height: 160px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.compare-swatch {
     position: relative;
+    flex: 1 0 112px;
+    min-width: 112px;
+}
+
+.compare-swatch-info {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
     display: flex;
     flex-direction: column;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    box-shadow: var(--shadow);
+    gap: 1px;
+    padding: 8px 10px;
+    font-size: 12px;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
 }
 
-.compare-card .swatch {
-    border-radius: 0;
+.compare-swatch-code {
+    color: inherit;
+    text-decoration: none;
+    font-size: 14px;
 }
 
-.compare-card-body {
-    padding: 10px 12px;
+.compare-swatch-code:hover .code {
+    text-decoration: underline;
 }
 
-.compare-card .remove {
+.compare-swatch-brand,
+.compare-swatch-hex {
+    font-size: 11px;
+    opacity: 0.8;
+}
+
+.compare-swatch .compare-swatch-remove {
     position: absolute;
     top: 6px;
     right: 6px;
-    background: color-mix(in srgb, var(--surface) 85%, transparent);
+    color: inherit;
+    background: color-mix(in srgb, currentColor 14%, transparent);
 }
 
-.compare-strip {
-    display: flex;
-    height: 120px;
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    box-shadow: inset 0 0 0 1px var(--swatch-ring);
+/* Details and the remove button appear on hover or keyboard focus; touch screens always show them. */
+.compare-swatch-info,
+.compare-swatch .compare-swatch-remove {
+    opacity: 0;
+    transition: opacity 0.12s ease;
 }
 
-.compare-strip > div {
-    flex: 1;
+.compare-swatch:hover .compare-swatch-info,
+.compare-swatch:focus-within .compare-swatch-info,
+.compare-swatch:hover .compare-swatch-remove,
+.compare-swatch:focus-within .compare-swatch-remove {
+    opacity: 1;
+}
+
+@media (hover: none) {
+    .compare-swatch-info,
+    .compare-swatch .compare-swatch-remove {
+        opacity: 1;
+    }
 }
 
 .matrix {
@@ -1122,6 +1158,203 @@ tbody.targeted .thread-row td {
     padding: 4px 8px;
     border: 1px solid var(--border);
     text-align: center;
+}
+
+.matrix-thread {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.matrix-thread a {
+    color: inherit;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.matrix-thread a:hover {
+    text-decoration: underline;
+}
+
+.matrix .matrix-remove {
+    width: 22px;
+    height: 22px;
+}
+
+/* ---------- Search combobox ---------- */
+.combo {
+    position: relative;
+    flex: 1 1 320px;
+    max-width: 560px;
+}
+
+.combo-icon {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    pointer-events: none;
+}
+
+.combo-input {
+    width: 100%;
+    height: 100%;
+    padding-left: 32px;
+}
+
+.combo-popup {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    z-index: 40;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.combo-list {
+    max-height: 360px;
+    overflow-y: auto;
+    margin: 0;
+    padding: 4px;
+    list-style: none;
+}
+
+.combo-option {
+    display: grid;
+    grid-template-columns: 26px 70px auto minmax(0, 1fr) 18px;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.combo-option.active {
+    background: var(--surface-hover);
+}
+
+.combo-brand {
+    color: var(--text-muted);
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.combo-name {
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.combo-check {
+    color: var(--accent);
+    display: flex;
+}
+
+.combo-footer {
+    padding: 6px 12px;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+/* ---------- Brand multi-select ---------- */
+.multi-select {
+    position: relative;
+}
+
+.multi-select-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 150px;
+    height: 100%;
+    cursor: pointer;
+    text-align: left;
+}
+
+.multi-select-panel {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    z-index: 41;
+    width: 260px;
+    max-height: 440px;
+    overflow-y: auto;
+    padding: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.multi-select-group {
+    border-top: 1px solid var(--border);
+    margin-top: 4px;
+    padding-top: 4px;
+}
+
+.multi-select-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 2px 4px 2px 8px;
+    border-radius: 6px;
+}
+
+.multi-select-row:hover,
+.multi-select-row:focus-within {
+    background: var(--surface-2);
+}
+
+.multi-select-row label {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 8px;
+    min-height: 28px;
+    cursor: pointer;
+}
+
+.multi-select-row-strong label {
+    font-weight: 600;
+}
+
+.multi-select-only {
+    padding: 2px 8px;
+    border: none;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    visibility: hidden;
+}
+
+.multi-select-row:hover .multi-select-only,
+.multi-select-row:focus-within .multi-select-only {
+    visibility: visible;
+}
+
+@media (hover: none) {
+    .multi-select-only {
+        visibility: visible;
+    }
+}
+
+.multi-select-reset {
+    width: 100%;
+    margin-top: 6px;
 }
 
 /* ---------- Palette / lists ---------- */

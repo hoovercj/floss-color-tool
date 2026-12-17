@@ -19,7 +19,8 @@ for (const brand of BRANDS) {
     }
 }
 
-const resolveBrand = (token: string): string | undefined => brandAliases.get(aliasKey(token.replace(/:$/, '')));
+/** Resolves a brand name, short name, id or alias (e.g. "WDW") to a brand id. */
+export const resolveBrand = (token: string): string | undefined => brandAliases.get(aliasKey(token.replace(/:$/, '')));
 
 // Spaces in codes (e.g. Classic Colorworks "Almost Auburn") are written as "_" so a code stays one token.
 const encodeCode = (code: string): string => code.replace(/ /g, '_');
