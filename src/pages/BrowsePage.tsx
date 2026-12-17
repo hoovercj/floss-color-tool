@@ -146,18 +146,24 @@ const BrowsePage = ({ brand }: { brand: Brand }) => {
                 </p>
             </div>
 
-            {scope === 'stash' && stashThreads.length === 0 && (
-                <p className="notice" role="status">
-                    <span>
-                        Your stash is empty, so there's nothing to match against yet. Add colors you own with the package button on any row, or paste a list on the <Link to="/stash">My stash</Link> page.
-                    </span>
-                </p>
-            )}
-            {scope === 'favorites' && favoriteThreads.length === 0 && (
-                <p className="notice" role="status">
-                    <span>You have no favorites yet, so there's nothing to match against. Add some with the star button on any row.</span>
-                </p>
-            )}
+            {(['stash', 'favorites'] as const).map(list => {
+                const shown = rowFilter === (list === 'stash' ? 'owned' : 'favorites');
+                const matched = scope === list;
+                const empty = (list === 'stash' ? stashThreads : favoriteThreads).length === 0;
+                if (!empty || (!shown && !matched)) {
+                    return null;
+                }
+                const purpose = shown && matched ? 'show or match against' : shown ? 'show' : 'match against';
+                return (
+                    <p key={list} className="notice" role="status">
+                        <span>
+                            {list === 'stash'
+                                ? <>Your stash is empty, so there's nothing to {purpose} yet. Add colors you own with the package button on any row, or paste a list on the <Link to="/stash">My stash</Link> page.</>
+                                : <>You have no favorites yet, so there's nothing to {purpose}. Add some with the star button on any row.</>}
+                        </span>
+                    </p>
+                );
+            })}
 
             <table className="thread-table" aria-busy={switching} data-switching={switching || undefined}>
                 <caption className="visually-hidden">{brand.name} colors with their closest matches</caption>
@@ -175,7 +181,13 @@ const BrowsePage = ({ brand }: { brand: Brand }) => {
                 {/* Keyed per brand so progressive rendering starts over instead of rendering every row at once. */}
                 <ThreadRows key={brand.id} rows={rows} brand={brand} similarPool={similarPool} bestPool={bestPool} targetCode={targetCode} />
             </table>
-            {rows.length === 0 && <p className="page-message">No {brand.name} colors match “{query}”.</p>}
+            {rows.length === 0 && (deferredQuery
+                ? <p className="page-message">No {brand.name} colors match “{query}”.</p>
+                : rowFilter === 'owned' && stashThreads.length > 0
+                    ? <p className="page-message">None of the colors you own are {brand.name} colors.</p>
+                    : rowFilter === 'favorites' && favoriteThreads.length > 0
+                        ? <p className="page-message">None of your favorites are {brand.name} colors.</p>
+                        : null)}
         </div>
     );
 };

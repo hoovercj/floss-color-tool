@@ -134,11 +134,18 @@ describe('App', () => {
 
     it('reads the browse view options as a sentence and can match from favorites', async () => {
         const user = userEvent.setup();
-        favoritesStore.set(['anchor:403']);
         renderAt('/dmc');
-        expect(await screen.findByRole('combobox', { name: 'Show' })).toHaveValue('all');
+        const show = await screen.findByRole('combobox', { name: 'Show' });
+        await user.selectOptions(show, 'favorite');
+        expect(screen.getByRole('status')).toHaveTextContent("You have no favorites yet, so there's nothing to show.");
         await user.selectOptions(screen.getByRole('combobox', { name: 'Match from' }), 'favorite');
-        expect(screen.getByRole('columnheader', { name: 'Closest favorite' })).toBeInTheDocument();
+        expect(screen.getByRole('status')).toHaveTextContent("nothing to show or match against");
+        await user.selectOptions(show, 'all');
+        expect(screen.getByRole('status')).toHaveTextContent("nothing to match against");
+
+        favoritesStore.set(['anchor:403']);
+        expect(await screen.findByRole('columnheader', { name: 'Closest favorite' })).toBeInTheDocument();
+        expect(screen.queryByRole('status')).not.toBeInTheDocument();
         const row = screen.getByText('Black', { selector: 'td' }).closest('tr')!;
         expect(within(row).getByText('403')).toBeInTheDocument();
     });
