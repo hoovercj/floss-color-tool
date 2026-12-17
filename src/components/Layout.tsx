@@ -3,7 +3,7 @@ import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
 import { SITE_CONFIG } from '../config';
 import { BRANDS } from '../data/brands';
-import { updateSettings, useCompare, useSettings, useStash, type ThemePreference } from '../state/user-data';
+import { updateSettings, useCompare, useSettings, type ThemePreference } from '../state/user-data';
 
 const THEME_ORDER: ThemePreference[] = ['system', 'light', 'dark'];
 const THEME_ICONS = { system: Monitor, light: Sun, dark: Moon };
@@ -36,7 +36,6 @@ const NavItem = ({ to, icon, label, badge, end }: { to: string; icon: ReactNode;
 
 export const Header = () => {
     const theme = useApplyTheme();
-    const stash = useStash();
     const compare = useCompare();
     const { pathname } = useLocation();
     const headerRef = useRef<HTMLElement>(null);
@@ -66,7 +65,7 @@ export const Header = () => {
                         <LayoutList size={16} /><span className="nav-label">Browse</span>
                     </NavLink>
                     <NavItem to="/palette" icon={<Palette size={16} />} label="Palette" />
-                    <NavItem to="/stash" icon={<Package size={16} />} label="My stash" badge={Object.keys(stash).length} />
+                    <NavItem to="/stash" icon={<Package size={16} />} label="My stash" />
                     <NavItem to="/compare" icon={<Scale size={16} />} label="Compare" badge={compare.length} />
                     <NavItem to="/image" icon={<Image size={16} />} label="From image" />
                     <NavItem to="/about" icon={<Info size={16} />} label="About" />
