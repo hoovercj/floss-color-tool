@@ -24,8 +24,6 @@
     --accent-soft: #f9e6ee;
     --accent-contrast: #ffffff;
     --focus: #2f6fdb;
-    --warning-bg: #fff6e0;
-    --warning-text: #6b4b00;
     --shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 4px 16px rgb(0 0 0 / 0.06);
     --swatch-ring: rgb(0 0 0 / 0.14);
 
@@ -51,8 +49,6 @@
         --accent-soft: #3a2230;
         --accent-contrast: #1a0f14;
         --focus: #7aa7ff;
-        --warning-bg: #3a2f12;
-        --warning-text: #f3d68a;
         --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 16px rgb(0 0 0 / 0.3);
         --swatch-ring: rgb(255 255 255 / 0.16);
 
@@ -78,8 +74,6 @@
     --accent-soft: #3a2230;
     --accent-contrast: #1a0f14;
     --focus: #7aa7ff;
-    --warning-bg: #3a2f12;
-    --warning-text: #f3d68a;
     --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 16px rgb(0 0 0 / 0.3);
     --swatch-ring: rgb(255 255 255 / 0.16);
     --q-identical: #5fd38f;
@@ -533,9 +527,10 @@ p {
     gap: 8px;
     align-items: flex-start;
     padding: 10px 12px;
-    border-radius: var(--radius);
-    background: var(--warning-bg);
-    color: var(--warning-text);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    background: var(--accent-soft);
+    color: var(--text);
     font-size: 13px;
 }
 

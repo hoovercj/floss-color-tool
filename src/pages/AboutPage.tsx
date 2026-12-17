@@ -26,6 +26,17 @@ export const AboutPage = () => {
                 keep track of the floss you own, and work out what to buy for a pattern.
             </p>
 
+            <h2 id="contact">Reach out and say hi!</h2>
+            <p>
+                I'm a real person behind this tool! Like you, I have too many projects, too large of a stash, and too little time for it all.
+                But I always have time for people! Reach out to tell me how the tool has helped you in the past or how it could help you in
+                the future, let me know if I have a color wrong, or just to say hi.
+            </p>
+            <p>
+                {SITE_CONFIG.contactEmail && <>You can <a href={`mailto:${SITE_CONFIG.contactEmail}`}>email me</a> or, if you're a techy type, </>}
+                <a href={`${SITE_CONFIG.repoUrl}/issues`} target="_blank" rel="noopener noreferrer">{SITE_CONFIG.contactEmail ? 'report an issue' : 'Report an issue'}</a>.
+            </p>
+
             <h2>How matching works</h2>
             <p>
                 Every thread has an approximate on-screen color. Matches are ranked by how different two colors look to the
@@ -38,11 +49,6 @@ export const AboutPage = () => {
             </ul>
             <p className="notice">
                 Screen colors are approximations. Monitors, dye lots, sheen and lighting all change how floss looks, so check real skeins before committing to a large project.
-            </p>
-            <p>
-                Spotted a wrong color?{' '}
-                {SITE_CONFIG.contactEmail && <><a href={`mailto:${SITE_CONFIG.contactEmail}`}>Email me</a> or </>}
-                <a href={`${SITE_CONFIG.repoUrl}/issues`} target="_blank" rel="noopener noreferrer">{SITE_CONFIG.contactEmail ? 'open an issue' : 'Open an issue'}</a>.
             </p>
 
             <h2 id="privacy">Privacy</h2>
