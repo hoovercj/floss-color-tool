@@ -50,27 +50,34 @@ export const AboutPage = () => {
                 <li>No ads, no tracking, no analytics, no cookies, no accounts.</li>
                 <li>Your stash, favorites, palettes and settings are stored only in your browser (localStorage). They're never sent anywhere. Use <em>Back up</em> on the stash page to keep a copy.</li>
                 <li>Images used in <em>From image</em> are processed on your device and never uploaded.</li>
-                <li>
-                    If you click a shop link, you leave this site. That shop (and, for affiliate links, the affiliate network) may set its own cookies under its own privacy policy.
-                    Shop links only identify the product you clicked. Nothing about you, your stash or your palettes is included, with one exception: <em>Add to Amazon cart</em> on a
-                    shopping list sends those items and quantities to Amazon, because that's how the cart gets filled.
-                </li>
+                {hasAffiliatePrograms() && (
+                    <li>
+                        If you click a shop link, you leave this site. That shop (and, for affiliate links, the affiliate network) may set its own cookies under its own privacy policy.
+                        Shop links only identify the product you clicked. Nothing about you, your stash or your palettes is included
+                        {hasAmazonProgram()
+                            ? <>, with one exception: <em>Add to Amazon cart</em> on a shopping list sends those items and quantities to Amazon, because that's how the cart gets filled.</>
+                            : '.'}
+                    </li>
+                )}
             </ul>
 
-            <h2 id="disclosures">Affiliate disclosure</h2>
-            <p>
-                Links marked <em>Affiliate links*</em> are affiliate links: if you buy something after clicking one, this site may earn a small commission at no extra cost to you.
-                {hasAmazonProgram() && ' As an Amazon Associate I earn from qualifying purchases.'}
-                {' '}Matches are never influenced by affiliate relationships; colors are ranked the same way whether or not a shop link exists.
-            </p>
-            <p lang="de"><em>Werbung: Mit * gekennzeichnete Links sind Affiliate-Links. Bei einem Kauf erhalte ich ggf. eine Provision; für dich entstehen keine Mehrkosten.</em></p>
-            {!hasAffiliatePrograms() && <p className="muted">No affiliate programs are active at the moment, so no shop links are shown.</p>}
+            {hasAffiliatePrograms() && (
+                <>
+                    <h2 id="disclosures">Affiliate disclosure</h2>
+                    <p>
+                        Links marked <em>Affiliate links*</em> are affiliate links: if you buy something after clicking one, this site may earn a small commission at no extra cost to you.
+                        {hasAmazonProgram() && ' As an Amazon Associate I earn from qualifying purchases.'}
+                        {' '}Matches are never influenced by affiliate relationships; colors are ranked the same way whether or not a shop link exists.
+                    </p>
+                    <p lang="de"><em>Werbung: Mit * gekennzeichnete Links sind Affiliate-Links. Bei einem Kauf erhalte ich ggf. eine Provision; für dich entstehen keine Mehrkosten.</em></p>
 
-            <h3>Shopping region</h3>
-            <p>Shop links point to stores in your region. This is guessed from your browser language and stored only on this device.</p>
-            <select className="select" value={region} onChange={event => updateSettings({ region: event.target.value as RegionId })} aria-label="Shopping region">
-                {(Object.keys(REGIONS) as RegionId[]).map(id => <option key={id} value={id}>{REGIONS[id].label}</option>)}
-            </select>
+                    <h3>Shopping region</h3>
+                    <p>Shop links point to stores in your region. This is guessed from your browser language and stored only on this device.</p>
+                    <select className="select" value={region} onChange={event => updateSettings({ region: event.target.value as RegionId })} aria-label="Shopping region">
+                        {(Object.keys(REGIONS) as RegionId[]).map(id => <option key={id} value={id}>{REGIONS[id].label}</option>)}
+                    </select>
+                </>
+            )}
 
             {(kofiUrl || githubSponsorsUrl) && (
                 <>

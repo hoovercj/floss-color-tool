@@ -46,6 +46,6 @@ Everything is opt-in in `src/config.ts`:
 - `support.kofiUrl` / `support.githubSponsorsUrl`: tip-jar links in the footer and About page.
 - `affiliates.amazon.<region>`: Amazon Associates tracking IDs for US, CA, UK and DE. Use a different ID per placement (`row`, `compare`, `palette`, `shopping-list`) to measure what converts, without on-site analytics.
 - `affiliates.awin`: Awin publisher ID and DMC US merchant ID for DMC.com links. The program is for US-based affiliates only.
-- `src/data/retail/amazon-asins.json`: optional `thread key → ASIN` map per region. Mapped items link straight to the product and can be added to an Amazon cart in one click from the shopping list; unmapped items fall back to an Amazon search.
+- `src/data/retail/amazon-asins.json`: `thread key → ASIN` map per region. Mapped items link straight to the product and can be added to an Amazon cart in one click from the shopping list; unmapped items fall back to an Amazon search. It currently covers most DMC stranded colors (and some Light Effects) in each store, collected from single-skein Amazon listings in December 2026. Listings change, so spot-check it from time to time.
 
 Links are plain `<a rel="sponsored">` links with inline "Affiliate links*" labels, and the About page has the disclosures. No affiliate scripts are loaded, so the site still sets no cookies.

@@ -30,7 +30,11 @@ describe('retail links', () => {
         const url = new URL(link.url);
         expect(url.hostname).toBe('www.amazon.co.uk');
         expect(url.searchParams.get('tag')).toBe('site-row-21');
-        expect(url.searchParams.get('k')).toBe('DMC 310 embroidery floss');
+        expect(url.pathname).toMatch(/^\/dp\/B0/);
+
+        const unmapped: Thread = { ...thread, key: 'dmc:NOT-ON-AMAZON', code: 'NOT-ON-AMAZON' };
+        const [search] = getBuyLinks(unmapped, dmc, 'uk', 'row', config);
+        expect(new URL(search.url).searchParams.get('k')).toBe('DMC NOT-ON-AMAZON embroidery floss');
         expect(getBuyLinks(thread, dmc, 'us', 'row', config)).toEqual([]);
     });
 

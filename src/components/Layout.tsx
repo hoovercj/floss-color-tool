@@ -2,6 +2,7 @@ import { Scale, Image, Info, LayoutList, Monitor, Moon, Package, Palette, Sun } 
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
 import { SITE_CONFIG } from '../config';
+import { hasAffiliatePrograms } from '../lib/retail';
 import { KofiButton } from './KofiButton';
 import { BRANDS } from '../data/brands';
 import { updateSettings, useCompare, useSettings, type ThemePreference } from '../state/user-data';
@@ -177,7 +178,7 @@ export const Footer = () => {
                 <nav className="footer-links" aria-label="Footer">
                     <Link to="/about">About</Link>
                     <Link to="/about#privacy">Privacy</Link>
-                    <Link to="/about#disclosures">Disclosures</Link>
+                    {hasAffiliatePrograms() && <Link to="/about#disclosures">Disclosures</Link>}
                     {kofiUrl && <a href={kofiUrl} target="_blank" rel="noopener noreferrer">☕ Support on Ko-fi</a>}
                     {githubSponsorsUrl && <a href={githubSponsorsUrl} target="_blank" rel="noopener noreferrer">GitHub Sponsors</a>}
                     <a href={SITE_CONFIG.repoUrl} target="_blank" rel="noopener noreferrer">Source</a>
