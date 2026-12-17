@@ -1339,6 +1339,12 @@ tbody.targeted .thread-row td {
     padding-top: 4px;
 }
 
+.multi-select-extras {
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 4px;
+    padding-bottom: 4px;
+}
+
 .multi-select-row {
     display: flex;
     align-items: center;
@@ -1517,4 +1523,18 @@ tbody.targeted .thread-row td {
         border: none;
         padding: 0;
     }
+}
+
+/* ---------- Form validation ---------- */
+.input[aria-invalid="true"],
+.textarea[aria-invalid="true"] {
+    border-color: var(--q-distant);
+    box-shadow: 0 0 0 1px var(--q-distant);
+}
+
+.field-error {
+    margin: 0;
+    color: var(--q-distant);
+    font-size: 13px;
+    font-weight: 600;
 }

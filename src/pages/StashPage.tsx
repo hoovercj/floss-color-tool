@@ -128,7 +128,7 @@ export const StashPage = () => {
                 <form className="card stack" onSubmit={add}>
                     <h2>Add colors you own</h2>
                     <p className="muted" style={{ margin: 0 }}>
-                        Paste or type numbers separated by spaces, commas or new lines. Add quantities with <span className="mono">x2</span>, and switch brands mid-list by typing a brand name, e.g. <span className="mono">310 321x2 Anchor 403</span>.
+                        Paste or type numbers separated by spaces, commas or new lines. Add quantities after the code using <span className="mono">x2</span>, for example <span className="mono">ECRUx2</span>. Switch brands mid-list by typing a brand name, e.g. <span className="mono">310 321x2 Anchor 403</span>.
                     </p>
                     <div className="row-gap">
                         <BrandSelect value={inputBrand} onChange={setInputBrand} aria-label="Brand" />

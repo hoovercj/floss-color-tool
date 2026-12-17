@@ -4,34 +4,45 @@ import { BRAND_GROUPS, BRANDS } from '../data/brands';
 
 export const ALL_BRAND_IDS = BRANDS.map(brand => brand.id);
 
-interface BrandMultiSelectProps {
-    value: string[];
-    onChange: (brandIds: string[]) => void;
-    label?: string;
+export interface ExtraOption {
+    id: string;
+    label: string;
 }
 
-const summarize = (value: string[]): string => {
-    if (value.length === BRANDS.length) {
-        return 'All brands';
-    }
-    if (value.length === 0) {
-        return 'No brands';
-    }
-    const names = BRANDS.filter(brand => value.includes(brand.id)).map(brand => brand.shortName);
-    return names.length <= 2 ? names.join(', ') : `${names.length} brands`;
-};
+interface BrandMultiSelectProps {
+    value: string[];
+    onChange: (ids: string[]) => void;
+    label?: string;
+    /** Options listed above the brands, e.g. "My stash". */
+    extraOptions?: ExtraOption[];
+}
 
 /**
  * Brand filter with checkboxes. Every row has an "only" shortcut, so picking a single brand
  * takes one click, and ticking more boxes keeps several selected.
  */
-export const BrandMultiSelect = ({ value, onChange, label = 'Brands' }: BrandMultiSelectProps) => {
+export const BrandMultiSelect = ({ value, onChange, label = 'Brands', extraOptions = [] }: BrandMultiSelectProps) => {
     const [open, setOpen] = useState(false);
     const rootRef = useRef<HTMLDivElement>(null);
     const buttonRef = useRef<HTMLButtonElement>(null);
     const panelId = useId();
     const selected = new Set(value);
-    const allSelected = selected.size === BRANDS.length;
+    const allIds = [...extraOptions.map(option => option.id), ...ALL_BRAND_IDS];
+    const allBrandsSelected = ALL_BRAND_IDS.every(id => selected.has(id));
+
+    const nameOf = (id: string) => extraOptions.find(option => option.id === id)?.label ?? BRANDS.find(brand => brand.id === id)?.shortName ?? id;
+    const summary = (() => {
+        const extras = extraOptions.filter(option => selected.has(option.id)).map(option => option.label);
+        const brandIds = ALL_BRAND_IDS.filter(id => selected.has(id));
+        if (brandIds.length === ALL_BRAND_IDS.length) {
+            return ['All brands', ...extras].join(' + ');
+        }
+        const names = [...extras, ...brandIds.map(nameOf)];
+        if (names.length === 0) {
+            return 'None selected';
+        }
+        return names.length <= 2 ? names.join(', ') : `${names.length} selected`;
+    })();
 
     useEffect(() => {
         if (!open) {
@@ -49,7 +60,7 @@ export const BrandMultiSelect = ({ value, onChange, label = 'Brands' }: BrandMul
     const toggle = (ids: string[], include: boolean) => {
         const next = new Set(selected);
         ids.forEach(id => (include ? next.add(id) : next.delete(id)));
-        onChange(ALL_BRAND_IDS.filter(id => next.has(id)));
+        onChange(allIds.filter(id => next.has(id)));
     };
 
     const checkbox = (ids: string[], text: string, emphasis = false) => {
@@ -70,8 +81,8 @@ export const BrandMultiSelect = ({ value, onChange, label = 'Brands' }: BrandMul
                     />
                     {text}
                 </label>
-                {ids.length < BRANDS.length && (
-                    <button type="button" className="multi-select-only" onClick={() => onChange(ALL_BRAND_IDS.filter(id => ids.includes(id)))} aria-label={`Only ${text}`}>
+                {ids.length < allIds.length && (
+                    <button type="button" className="multi-select-only" onClick={() => onChange(allIds.filter(id => ids.includes(id)))} aria-label={`Only ${text}`}>
                         only
                     </button>
                 )}
@@ -98,14 +109,19 @@ export const BrandMultiSelect = ({ value, onChange, label = 'Brands' }: BrandMul
                 aria-haspopup="true"
                 aria-expanded={open}
                 aria-controls={panelId}
-                aria-label={`${label}: ${summarize(value)}`}
+                aria-label={`${label}: ${summary}`}
                 onClick={() => setOpen(current => !current)}
             >
-                <span>{summarize(value)}</span>
+                <span>{summary}</span>
                 <ChevronDown size={14} aria-hidden />
             </button>
             {open && (
                 <div className="multi-select-panel" id={panelId} role="group" aria-label={label}>
+                    {extraOptions.length > 0 && (
+                        <div className="multi-select-extras">
+                            {extraOptions.map(option => checkbox([option.id], option.label, true))}
+                        </div>
+                    )}
                     {checkbox(ALL_BRAND_IDS, 'All brands', true)}
                     {BRAND_GROUPS.map(group => {
                         const brands = BRANDS.filter(brand => brand.group === group);
@@ -116,9 +132,9 @@ export const BrandMultiSelect = ({ value, onChange, label = 'Brands' }: BrandMul
                             </div>
                         );
                     })}
-                    {!allSelected && (
-                        <button type="button" className="btn btn-ghost btn-sm multi-select-reset" onClick={() => onChange(ALL_BRAND_IDS)}>
-                            Select all
+                    {!allBrandsSelected && (
+                        <button type="button" className="btn btn-ghost btn-sm multi-select-reset" onClick={() => toggle(ALL_BRAND_IDS, true)}>
+                            Select all brands
                         </button>
                     )}
                 </div>

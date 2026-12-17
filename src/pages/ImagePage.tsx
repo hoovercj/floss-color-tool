@@ -1,13 +1,12 @@
 import { ImagePlus, Lock, Palette } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type ClipboardEvent, type DragEvent } from 'react';
 import { useNavigate } from 'react-router';
-import { BrandSelect } from '../components/BrandSelect';
+import { BrandMultiSelect } from '../components/BrandMultiSelect';
 import { DeltaChip } from '../components/DeltaChip';
-import { useStashThreads } from '../components/hooks';
+import { STASH_OPTION_ID, useStashThreads, useThreadPool } from '../components/hooks';
 import { Swatch } from '../components/Swatch';
 import { ThreadRef } from '../components/ThreadRef';
 import { BRANDS } from '../data/brands';
-import { useCatalog } from '../data/catalog-context';
 import { labToHex, rgbToLab } from '../lib/color';
 import type { Cluster } from '../lib/kmeans';
 import type { ClusterRequest, ClusterResponse } from '../lib/kmeans.worker';
@@ -16,7 +15,6 @@ import { encodePalette } from '../lib/palette-codec';
 import type { Thread } from '../models/thread';
 
 const MAX_SIDE = 160;
-const STASH_POOL = 'stash';
 
 /** Downscales the image and returns its opaque pixels as packed Lab values. */
 const imageToLabPixels = (image: HTMLImageElement): Float32Array => {
@@ -52,12 +50,12 @@ interface PaletteEntry {
 }
 
 export const ImagePage = () => {
-    const catalog = useCatalog();
     const stashThreads = useStashThreads();
     const navigate = useNavigate();
     const [imageUrl, setImageUrl] = useState<string>();
     const [colorCount, setColorCount] = useState(12);
-    const [pool, setPool] = useState(BRANDS[0].id);
+    const [pool, setPool] = useState<string[]>([BRANDS[0].id]);
+    const candidates = useThreadPool(pool);
     const [clusters, setClusters] = useState<Cluster[]>();
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState<string>();
@@ -121,7 +119,6 @@ export const ImagePage = () => {
         setImageUrl(URL.createObjectURL(file));
     };
 
-    const candidates = pool === STASH_POOL ? stashThreads : catalog.threadsByBrand[pool];
 
     const palette = useMemo<PaletteEntry[]>(() => {
         if (!clusters || !candidates?.length) {
@@ -210,17 +207,21 @@ export const ImagePage = () => {
                             <input type="range" min={2} max={30} value={colorCount} onChange={event => setColorCount(Number(event.target.value))} aria-label="Number of colors" />
                             <span className="mono" style={{ minWidth: 20 }}>{colorCount}</span>
                         </label>
-                        <label className="field">
+                        <div className="field">
                             Match to
-                            <BrandSelect value={pool} onChange={setPool}>
-                                <option value={STASH_POOL}>My stash ({stashThreads.length})</option>
-                            </BrandSelect>
-                        </label>
+                            <BrandMultiSelect
+                                value={pool}
+                                onChange={setPool}
+                                label="Match to"
+                                extraOptions={[{ id: STASH_OPTION_ID, label: `My stash (${stashThreads.length})` }]}
+                            />
+                        </div>
                     </div>
 
                     {!imageUrl && <p className="muted">Your palette will appear here.</p>}
                     {busy && <p className="muted" role="status">Finding colors…</p>}
-                    {pool === STASH_POOL && stashThreads.length === 0 && <p className="muted">Your stash is empty.</p>}
+                    {pool.length === 0 && <p className="muted">Choose at least one brand to match against.</p>}
+                    {pool.length === 1 && pool[0] === STASH_OPTION_ID && stashThreads.length === 0 && <p className="muted">Your stash is empty.</p>}
 
                     {palette.length > 0 && (
                         <>

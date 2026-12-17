@@ -122,16 +122,22 @@ const BrowsePage = ({ brand }: { brand: Brand }) => {
                         onChange={event => setQuery(event.target.value)}
                     />
                 </label>
-                <div className="segmented" role="group" aria-label="Show">
-                    {(['all', 'owned', 'favorites'] as RowFilter[]).map(value => (
-                        <button key={value} type="button" aria-pressed={rowFilter === value} onClick={() => setRowFilter(value)}>
-                            {value === 'all' ? 'All' : value === 'owned' ? 'Owned' : 'Favorites'}
-                        </button>
-                    ))}
+                <div className="field">
+                    <span id="show-label">Show</span>
+                    <div className="segmented" role="group" aria-labelledby="show-label">
+                        {(['all', 'owned', 'favorites'] as RowFilter[]).map(value => (
+                            <button key={value} type="button" aria-pressed={rowFilter === value} onClick={() => setRowFilter(value)}>
+                                {value === 'all' ? 'All' : value === 'owned' ? 'Owned' : 'Favorites'}
+                            </button>
+                        ))}
+                    </div>
                 </div>
-                <div className="segmented" role="group" aria-label="Find matches in">
-                    <button type="button" aria-pressed={scope === 'all'} onClick={() => setScope('all')} title="Match against every color">All colors</button>
-                    <button type="button" aria-pressed={scope === 'stash'} onClick={() => setScope('stash')} title="Only suggest colors you own">My stash</button>
+                <div className="field">
+                    <span id="match-from-label">Match from</span>
+                    <div className="segmented" role="group" aria-labelledby="match-from-label">
+                        <button type="button" aria-pressed={scope === 'all'} onClick={() => setScope('all')} title="Suggest matches from every color">All colors</button>
+                        <button type="button" aria-pressed={scope === 'stash'} onClick={() => setScope('stash')} title="Only suggest colors you own">My stash</button>
+                    </div>
                 </div>
             </div>
 

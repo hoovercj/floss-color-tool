@@ -114,6 +114,28 @@ describe('App', () => {
         expect(compareStore.get()).not.toContain(first);
     });
 
+    it('flags unrecognised palette codes only after the user pauses typing', async () => {
+        const user = userEvent.setup();
+        renderAt('/palette');
+        const input = await screen.findByRole('textbox', { name: 'Palette colors' });
+
+        await user.type(input, '310 x 2');
+        expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+        expect(input).toHaveAttribute('aria-invalid', 'false');
+
+        expect(await screen.findByRole('alert', {}, { timeout: 3000 })).toHaveTextContent('Not recognised: x');
+        expect(input).toHaveAttribute('aria-invalid', 'true');
+
+        await user.clear(input);
+        await user.type(input, '310x2');
+        expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    });
+
+    it('labels the row filter and the match source on the browse toolbar', async () => {
+        renderAt('/dmc');
+        expect(await screen.findByRole('group', { name: 'Show' })).toBeInTheDocument();
+        expect(screen.getByRole('group', { name: 'Match from' })).toBeInTheDocument();
+    });
     it('builds a shopping list from a shared palette, excluding owned colors', async () => {
         stashStore.set({ 'dmc:310': { qty: 1 } });
         renderAt('/palette?c=dmc:310,321*2');

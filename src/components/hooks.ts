@@ -102,3 +102,31 @@ export const useCopyFeedback = () => {
     };
     return { copied, copy };
 };
+
+export const STASH_OPTION_ID = 'stash';
+
+/** All threads from the selected brands, plus the stash when `STASH_OPTION_ID` is selected (no duplicates). */
+export const useThreadPool = (selection: string[]): Thread[] => {
+    const { threadsByBrand } = useCatalog();
+    const stashThreads = useStashThreads();
+    const key = selection.join();
+    return useMemo(() => {
+        const ids = key.split(',');
+        const pool = ids.flatMap(id => threadsByBrand[id] ?? []);
+        if (ids.includes(STASH_OPTION_ID)) {
+            const inPool = new Set(pool.map(thread => thread.key));
+            pool.push(...stashThreads.filter(thread => !inPool.has(thread.key)));
+        }
+        return pool;
+    }, [key, threadsByBrand, stashThreads]);
+};
+
+/** Returns `value` once it has stopped changing for `delayMs`. */
+export const useDebouncedValue = <T,>(value: T, delayMs: number): T => {
+    const [debounced, setDebounced] = useState(value);
+    useEffect(() => {
+        const timer = window.setTimeout(() => setDebounced(value), delayMs);
+        return () => window.clearTimeout(timer);
+    }, [value, delayMs]);
+    return debounced;
+};

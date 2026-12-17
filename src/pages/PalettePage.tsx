@@ -1,10 +1,11 @@
 import { ClipboardCopy, Link2, PackagePlus, Printer, Save, ShoppingCart, Trash2, Wand2 } from 'lucide-react';
-import { useDeferredValue, useEffect, useMemo, useState } from 'react';
+import { useDeferredValue, useEffect, useId, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
+import { BrandMultiSelect } from '../components/BrandMultiSelect';
 import { BrandSelect } from '../components/BrandSelect';
 import { AffiliateLabel, BuyLinks } from '../components/BuyLinks';
 import { DeltaChip } from '../components/DeltaChip';
-import { useCopyFeedback, useStashThreads } from '../components/hooks';
+import { STASH_OPTION_ID, useCopyFeedback, useDebouncedValue, useStashThreads, useThreadPool } from '../components/hooks';
 import { Swatch } from '../components/Swatch';
 import { describeThread } from '../components/ThreadMatrix';
 import { ThreadRef } from '../components/ThreadRef';
@@ -19,7 +20,6 @@ import { addToStash, deletePalette, savePalette, usePalettes, useSettings, useSt
 
 const DUPLICATE_THRESHOLD = 3;
 const OWNED_SUBSTITUTE_THRESHOLD = 2;
-const STASH_TARGET = 'stash';
 
 interface ResolvedItem {
     thread: Thread;
@@ -39,7 +39,7 @@ export const PalettePage = () => {
     const [text, setText] = useState(() => (shared ? formatPaletteText(parsePaletteText(shared, BRANDS[0].id, catalog.lookup).items) : ''));
     const [name, setName] = useState(searchParams.get('name') ?? '');
     const [savedId, setSavedId] = useState<string>();
-    const [target, setTarget] = useState('anchor');
+    const [target, setTarget] = useState<string[]>(['anchor']);
     const [countSubstitutes, setCountSubstitutes] = useState(false);
     const shareFeedback = useCopyFeedback();
     const listFeedback = useCopyFeedback();
@@ -55,15 +55,27 @@ export const PalettePage = () => {
 
     const deferredText = useDeferredValue(text);
     const parsed = useMemo(() => parsePaletteText(deferredText, defaultBrand, catalog.lookup), [deferredText, defaultBrand, catalog]);
+
+    // Report unrecognised codes only once the user pauses typing (or leaves the field), so half-typed
+    // codes aren't flagged; errors that get fixed disappear immediately.
+    const [editing, setEditing] = useState(false);
+    const debouncedText = useDebouncedValue(text, 1000);
+    const settled = !editing || debouncedText === text;
+    const debouncedUnknown = useMemo(
+        () => parsePaletteText(debouncedText, defaultBrand, catalog.lookup).unknown,
+        [debouncedText, defaultBrand, catalog],
+    );
+    const unknownToShow = settled ? parsed.unknown : debouncedUnknown.filter(token => parsed.unknown.includes(token));
+    const errorId = useId();
     const items: ResolvedItem[] = useMemo(
         () => parsed.items.map(item => ({ thread: catalog.byKey.get(item.key)!, qty: item.qty })),
         [parsed, catalog],
     );
 
-    const targetPool = target === STASH_TARGET ? stashThreads : catalog.threadsByBrand[target];
+    const targetPool = useThreadPool(target);
     const conversions = useMemo(
-        () => items.map(item => (item.thread.brandId === target ? { thread: item.thread, deltaE: 0 } : findClosest(item.thread.lab, targetPool ?? []))),
-        [items, target, targetPool],
+        () => items.map(item => findClosest(item.thread.lab, targetPool)),
+        [items, targetPool],
     );
 
     const duplicates = useMemo(() => {
@@ -135,13 +147,23 @@ export const PalettePage = () => {
                         className="textarea"
                         style={{ minHeight: 140 }}
                         value={text}
-                        onChange={event => setText(event.target.value)}
+                        onChange={event => {
+                            setText(event.target.value);
+                            setEditing(true);
+                        }}
+                        onBlur={() => setEditing(false)}
                         aria-label="Palette colors"
+                        aria-invalid={unknownToShow.length > 0}
+                        aria-describedby={unknownToShow.length > 0 ? errorId : undefined}
                         placeholder={'310 321x2 3865 B5200\nAnchor 403 1'}
                     />
+                    {unknownToShow.length > 0 && (
+                        <p className="field-error" id={errorId} role="alert">
+                            Not recognised: {unknownToShow.join(', ')}
+                        </p>
+                    )}
                     <p className="muted" style={{ margin: 0, fontSize: 13 }}>
-                        Separate numbers with spaces, commas or new lines. Add quantities with <span className="mono">x2</span>. Type a brand name to switch brands.
-                        {parsed.unknown.length > 0 && <> <strong style={{ color: 'var(--q-distant)' }}>Not recognised: {parsed.unknown.join(', ')}</strong></>}
+                        Separate codes with spaces, commas or new lines. Add quantities after the code using <span className="mono">x2</span>, for example <span className="mono">ECRUx2</span>. Type a brand name to switch brands.
                     </p>
                     <div className="row-gap">
                         <button type="button" className="btn btn-primary" onClick={save} disabled={items.length === 0}><Save size={16} /> {savedId ? 'Update saved palette' : 'Save palette'}</button>
@@ -209,20 +231,24 @@ export const PalettePage = () => {
                         <div className="page-header">
                             <h2>Convert</h2>
                             <div className="row-gap">
-                                <label className="field">
+                                <div className="field">
                                     Convert to
-                                    <BrandSelect value={target} onChange={setTarget}>
-                                        <option value={STASH_TARGET}>My stash ({stashThreads.length})</option>
-                                    </BrandSelect>
-                                </label>
+                                    <BrandMultiSelect
+                                        value={target}
+                                        onChange={setTarget}
+                                        label="Convert to"
+                                        extraOptions={[{ id: STASH_OPTION_ID, label: `My stash (${stashThreads.length})` }]}
+                                    />
+                                </div>
                                 <button type="button" className="btn btn-sm" onClick={useConverted} disabled={conversions.every(match => !match)}>
                                     <Wand2 size={14} /> Use converted colors
                                 </button>
                             </div>
                         </div>
-                        {target === STASH_TARGET && stashThreads.length === 0 && (
+                        {target.length === 1 && target[0] === STASH_OPTION_ID && stashThreads.length === 0 && (
                             <p className="muted">Add colors to <Link to="/stash">your stash</Link> to see the closest thing you already own.</p>
                         )}
+                        {target.length === 0 && <p className="muted">Choose at least one brand to convert to.</p>}
                         <div style={{ overflowX: 'auto' }}>
                             <table className="list-table">
                                 <thead>
@@ -299,6 +325,6 @@ const ConversionRow = ({ item, owned, match }: { item: ResolvedItem; owned: numb
         <td>{item.qty}</td>
         <td>{owned > 0 ? owned : <span className="muted">—</span>}</td>
         <td>{match ? <ThreadRef thread={match.thread} /> : <span className="muted">—</span>}</td>
-        <td>{!match ? null : match.thread.key === item.thread.key ? <span className="muted">same</span> : <DeltaChip deltaE={match.deltaE} />}</td>
+        <td>{!match ? null : match.thread.key === item.thread.key ? <span className="muted">Already in this brand</span> : <DeltaChip deltaE={match.deltaE} />}</td>
     </tr>
 );
