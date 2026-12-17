@@ -2,6 +2,7 @@ import { Scale, Image, Info, LayoutList, Monitor, Moon, Package, Palette, Sun } 
 import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
 import { SITE_CONFIG } from '../config';
+import { KofiButton } from './KofiButton';
 import { BRANDS } from '../data/brands';
 import { updateSettings, useCompare, useSettings, type ThemePreference } from '../state/user-data';
 
@@ -71,6 +72,7 @@ export const Header = () => {
                     <NavItem to="/about" icon={<Info size={16} />} label="About" />
                 </nav>
                 <div className="header-actions">
+                    <KofiButton compact />
                     <button
                         type="button"
                         className="icon-btn"

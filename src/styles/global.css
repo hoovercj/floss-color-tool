@@ -1589,3 +1589,65 @@ tbody.targeted .thread-row td {
 .select-inline:hover {
     background-color: var(--accent-soft);
 }
+
+/* ---------- Ko-fi button (local copy of Ko-fi's widget style) ---------- */
+.kofi-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 36px;
+    padding: 0 14px 0 12px;
+    border-radius: 9px;
+    background: var(--kofi-bg, #4a4c9e);
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: -0.15px;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 1px 1px 0 rgb(0 0 0 / 0.2);
+    transition: filter 0.15s ease;
+}
+
+.kofi-button:hover,
+.kofi-button:focus-visible {
+    color: #fff;
+    filter: brightness(1.12);
+}
+
+.kofi-cup {
+    width: 22px;
+    height: 18px;
+    flex: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .kofi-button:hover .kofi-cup {
+    width: 22px;
+    height: 18px;
+    flex: none;
+}
+}
+
+@keyframes kofi-wiggle {
+    0%, 100% { transform: rotate(0) scale(1); }
+    25% { transform: rotate(-10deg) scale(1.1); }
+    50% { transform: rotate(10deg) scale(1.1); }
+    75% { transform: rotate(-6deg) scale(1.05); }
+}
+
+.kofi-button-compact {
+    min-height: 32px;
+    font-size: 13px;
+    padding: 0 12px 0 10px;
+}
+
+@media (max-width: 720px) {
+    .kofi-button-compact .kofi-text {
+        display: none;
+    }
+
+    .kofi-button-compact {
+        padding: 0 8px;
+    }
+}

@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router';
 import { DeltaChip } from '../components/DeltaChip';
+import { KofiButton } from '../components/KofiButton';
 import { SITE_CONFIG } from '../config';
 import { MATCH_QUALITY_BANDS } from '../lib/matching';
 import { hasAffiliatePrograms, hasAmazonProgram, REGIONS } from '../lib/retail';
@@ -76,7 +77,7 @@ export const AboutPage = () => {
                     <h2 id="support">Support the tool</h2>
                     <p>This site is free and ad-free. If it saved you time, you can chip in to keep it running:</p>
                     <p className="row-gap">
-                        {kofiUrl && <a className="btn btn-primary" href={kofiUrl} target="_blank" rel="noopener noreferrer">☕ Buy me a coffee on Ko-fi</a>}
+                        {kofiUrl && <KofiButton />}
                         {githubSponsorsUrl && <a className="btn" href={githubSponsorsUrl} target="_blank" rel="noopener noreferrer">Sponsor on GitHub</a>}
                     </p>
                 </>
