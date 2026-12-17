@@ -262,7 +262,7 @@ export const PalettePage = () => {
                                 </table>
                                 <div className="row-gap no-print" style={{ marginTop: 12 }}>
                                     {cartLink && (
-                                        <a className="btn btn-primary" href={cartLink.url} target="_blank" rel="sponsored noopener noreferrer">
+                                        <a className="btn btn-accent" href={cartLink.url} target="_blank" rel="sponsored noopener noreferrer">
                                             <ShoppingCart size={16} /> Add {shopping.length - cartLink.missing.length} to Amazon cart
                                         </a>
                                     )}

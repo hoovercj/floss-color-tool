@@ -11,19 +11,25 @@
     --header-height: 52px;
     --toolbar-height: 0px;
 
-    --bg: #f7f6f4;
+    --bg: #f7f7f9;
     --surface: #ffffff;
-    --surface-2: #f1efec;
-    --surface-hover: #f6eef1;
-    --border: #e3dfda;
-    --border-strong: #cfc9c2;
-    --text: #1d1b19;
-    --text-muted: #6b645d;
-    --accent: #b0285f;
-    --accent-hover: #942050;
-    --accent-soft: #f9e6ee;
+    --surface-2: #f0eff4;
+    --surface-hover: #f6eef4;
+    --border: #e3e1ea;
+    --border-strong: #cecbd8;
+    --text: #1b1a21;
+    --text-muted: #66637a;
+    /* Primary (pink): brand, navigation state, actions and selection. */
+    --primary: #b0285f;
+    --primary-hover: #942050;
+    --primary-soft: #f9e6ee;
+    --primary-contrast: #ffffff;
+    /* Accent (indigo), used sparingly: support, shop links, notices, focus and count badges. */
+    --accent: #4f4fb8;
+    --accent-hover: #3f3fa0;
+    --accent-soft: #ececfa;
     --accent-contrast: #ffffff;
-    --focus: #2f6fdb;
+    --focus: var(--accent);
     --shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 4px 16px rgb(0 0 0 / 0.06);
     --swatch-ring: rgb(0 0 0 / 0.14);
 
@@ -36,19 +42,23 @@
 
 @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-        --bg: #151413;
-        --surface: #1e1c1b;
-        --surface-2: #272524;
-        --surface-hover: #2e2529;
-        --border: #34302e;
-        --border-strong: #4a4542;
-        --text: #f1eeeb;
-        --text-muted: #a8a19a;
-        --accent: #f0719f;
-        --accent-hover: #f58db3;
-        --accent-soft: #3a2230;
-        --accent-contrast: #1a0f14;
-        --focus: #7aa7ff;
+        --bg: #131218;
+        --surface: #1b1a21;
+        --surface-2: #24222b;
+        --surface-hover: #2c2430;
+        --border: #322f3c;
+        --border-strong: #46424f;
+        --text: #f1f0f5;
+        --text-muted: #a19eb2;
+        --primary: #f0719f;
+        --primary-hover: #f58db3;
+        --primary-soft: #3a2230;
+        --primary-contrast: #1a0f14;
+        --accent: #9d9cf5;
+        --accent-hover: #b3b2f8;
+        --accent-soft: #24243f;
+        --accent-contrast: #14142a;
+        --focus: var(--accent);
         --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 16px rgb(0 0 0 / 0.3);
         --swatch-ring: rgb(255 255 255 / 0.16);
 
@@ -61,19 +71,23 @@
 }
 
 :root[data-theme="dark"] {
-    --bg: #151413;
-    --surface: #1e1c1b;
-    --surface-2: #272524;
-    --surface-hover: #2e2529;
-    --border: #34302e;
-    --border-strong: #4a4542;
-    --text: #f1eeeb;
-    --text-muted: #a8a19a;
-    --accent: #f0719f;
-    --accent-hover: #f58db3;
-    --accent-soft: #3a2230;
-    --accent-contrast: #1a0f14;
-    --focus: #7aa7ff;
+    --bg: #131218;
+    --surface: #1b1a21;
+    --surface-2: #24222b;
+    --surface-hover: #2c2430;
+    --border: #322f3c;
+    --border-strong: #46424f;
+    --text: #f1f0f5;
+    --text-muted: #a19eb2;
+    --primary: #f0719f;
+    --primary-hover: #f58db3;
+    --primary-soft: #3a2230;
+    --primary-contrast: #1a0f14;
+    --accent: #9d9cf5;
+    --accent-hover: #b3b2f8;
+    --accent-soft: #24243f;
+    --accent-contrast: #14142a;
+    --focus: var(--accent);
     --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 16px rgb(0 0 0 / 0.3);
     --swatch-ring: rgb(255 255 255 / 0.16);
     --q-identical: #5fd38f;
@@ -110,13 +124,13 @@ body {
 }
 
 a {
-    color: var(--accent);
+    color: var(--primary);
     text-decoration-thickness: 1px;
     text-underline-offset: 2px;
 }
 
 a:hover {
-    color: var(--accent-hover);
+    color: var(--primary-hover);
 }
 
 h1, h2, h3 {
@@ -204,7 +218,7 @@ p {
 }
 
 .logo-mark {
-    color: var(--accent);
+    color: var(--primary);
 }
 
 .main-nav {
@@ -233,8 +247,8 @@ p {
 }
 
 .main-nav a.active {
-    color: var(--accent);
-    background: var(--accent-soft);
+    color: var(--primary);
+    background: var(--primary-soft);
 }
 
 .nav-badge {
@@ -375,15 +389,38 @@ p {
 }
 
 .btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--primary-contrast);
+}
+
+.btn-primary:hover {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+    color: var(--primary-contrast);
+}
+
+/* Support and shopping actions use the accent so they read as separate from the tool's own actions. */
+.btn-accent {
     background: var(--accent);
     border-color: var(--accent);
     color: var(--accent-contrast);
 }
 
-.btn-primary:hover {
+.btn-accent:hover {
     background: var(--accent-hover);
     border-color: var(--accent-hover);
     color: var(--accent-contrast);
+}
+
+.buy-links .btn {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.buy-links .btn:hover {
+    background: var(--accent-soft);
+    color: var(--accent);
 }
 
 .btn-ghost {
@@ -417,7 +454,7 @@ p {
 }
 
 .icon-btn[aria-pressed="true"] {
-    color: var(--accent);
+    color: var(--primary);
 }
 
 .icon-btn.expand svg {
@@ -615,7 +652,7 @@ p {
 }
 
 .thread-ref a:hover .code {
-    color: var(--accent);
+    color: var(--primary);
     text-decoration: underline;
 }
 
@@ -686,7 +723,7 @@ p {
 
 tbody.expanded .thread-row td,
 tbody.targeted .thread-row td {
-    background: var(--accent-soft);
+    background: var(--primary-soft);
 }
 
 .col-expand { width: 36px; padding-right: 0 !important; }
@@ -743,7 +780,7 @@ tbody.targeted .thread-row td {
 
 .thread-detail {
     padding: 12px 16px 14px;
-    border-left: 3px solid var(--accent);
+    border-left: 3px solid var(--primary);
     /* Don't let the (horizontally scrolling) matrix widen the table. */
     contain: inline-size;
 }
@@ -1297,7 +1334,7 @@ tbody.targeted .thread-row td {
 }
 
 .combo-check {
-    color: var(--accent);
+    color: var(--primary);
     display: flex;
 }
 
@@ -1381,8 +1418,8 @@ tbody.targeted .thread-row td {
     padding: 2px 8px;
     border: none;
     border-radius: 999px;
-    background: var(--accent-soft);
-    color: var(--accent);
+    background: var(--primary-soft);
+    color: var(--primary);
     font: inherit;
     font-size: 12px;
     cursor: pointer;
@@ -1491,14 +1528,14 @@ tbody.targeted .thread-row td {
 }
 
 .dropzone.dragging {
-    border-color: var(--accent);
-    background: var(--accent-soft);
+    border-color: var(--primary);
+    background: var(--primary-soft);
 }
 
 .coverage-bar {
     height: 6px;
     border-radius: 3px;
-    background: var(--accent);
+    background: var(--primary);
 }
 
 /* ---------- Prose ---------- */
@@ -1584,7 +1621,7 @@ tbody.targeted .thread-row td {
     min-height: 28px;
     padding: 0 22px 0 6px;
     border: none;
-    border-bottom: 2px solid var(--accent);
+    border-bottom: 2px solid var(--primary);
     border-radius: 0;
     background-color: transparent;
     color: var(--text);
@@ -1593,7 +1630,7 @@ tbody.targeted .thread-row td {
 }
 
 .select-inline:hover {
-    background-color: var(--accent-soft);
+    background-color: var(--primary-soft);
 }
 
 /* ---------- Ko-fi button (local copy of Ko-fi's widget style) ---------- */
@@ -1604,21 +1641,21 @@ tbody.targeted .thread-row td {
     min-height: 36px;
     padding: 0 14px 0 12px;
     border-radius: 9px;
-    background: var(--kofi-bg, #4a4c9e);
-    color: #fff;
+    background: var(--accent);
+    color: var(--accent-contrast);
     font-weight: 700;
     font-size: 14px;
     letter-spacing: -0.15px;
     text-decoration: none;
     white-space: nowrap;
     box-shadow: 1px 1px 0 rgb(0 0 0 / 0.2);
-    transition: filter 0.15s ease;
+    transition: background-color 0.15s ease;
 }
 
 .kofi-button:hover,
 .kofi-button:focus-visible {
-    color: #fff;
-    filter: brightness(1.12);
+    background: var(--accent-hover);
+    color: var(--accent-contrast);
 }
 
 .kofi-cup {
