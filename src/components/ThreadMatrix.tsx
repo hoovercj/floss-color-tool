@@ -120,7 +120,6 @@ export const ThreadMatrix = ({ thread, groups, details, onAdd, excludeFromAdd = 
                 )}
             </div>
             </div>
-            <p className="muted thread-matrix-hint">Columns are ranked closest first. Hover a color for its name; click it to jump there.</p>
         </div>
     );
 };

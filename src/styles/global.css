@@ -976,10 +976,6 @@ tbody.targeted .thread-row td {
     font-variant-numeric: tabular-nums;
 }
 
-.thread-matrix-hint {
-    margin: 6px 0 0;
-    font-size: 12px;
-}
 
 .thread-matrix-cell .code {
     white-space: nowrap;
