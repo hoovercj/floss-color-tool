@@ -1,4 +1,4 @@
-import { Scale, Image, Info, LayoutList, Monitor, Moon, Package, Palette, Sun } from 'lucide-react';
+import { Scale, Image, Info, LayoutList, Moon, Package, Palette, Sun, SunMoon } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
 import { KofiButton } from './KofiButton';
@@ -6,7 +6,7 @@ import { BRANDS } from '../data/brands';
 import { updateSettings, useCompare, useSettings, type ThemePreference } from '../state/user-data';
 
 const THEME_ORDER: ThemePreference[] = ['system', 'light', 'dark'];
-const THEME_ICONS = { system: Monitor, light: Sun, dark: Moon };
+const THEME_ICONS = { system: SunMoon, light: Sun, dark: Moon };
 
 const useApplyTheme = () => {
     const { theme } = useSettings();
