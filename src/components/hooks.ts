@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject }
 import { useLocation } from 'react-router';
 import { findNearest, type Match } from '../lib/matching';
 import type { Thread } from '../models/thread';
-import { useStash } from '../state/user-data';
+import { useFavorites, useStash } from '../state/user-data';
 import { useCatalog } from '../data/catalog-context';
 
 const nearestCache = new WeakMap<readonly Thread[], Map<string, Match[]>>();
@@ -129,4 +129,14 @@ export const useDebouncedValue = <T,>(value: T, delayMs: number): T => {
         return () => window.clearTimeout(timer);
     }, [value, delayMs]);
     return debounced;
+};
+
+/** Threads the user has marked as favorites, as a stable array. */
+export const useFavoriteThreads = (): Thread[] => {
+    const favorites = useFavorites();
+    const { byKey } = useCatalog();
+    return useMemo(
+        () => favorites.map(key => byKey.get(key)).filter((thread): thread is Thread => Boolean(thread)),
+        [favorites, byKey],
+    );
 };

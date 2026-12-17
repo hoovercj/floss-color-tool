@@ -5,6 +5,7 @@ import { BrandMultiSelect } from '../components/BrandMultiSelect';
 import { DeltaChip } from '../components/DeltaChip';
 import { STASH_OPTION_ID, useStashThreads, useThreadPool } from '../components/hooks';
 import { Swatch } from '../components/Swatch';
+import { describeThread } from '../components/ThreadMatrix';
 import { ThreadRef } from '../components/ThreadRef';
 import { BRANDS } from '../data/brands';
 import { labToHex, rgbToLab } from '../lib/color';
@@ -229,12 +230,19 @@ export const ImagePage = () => {
                                 {palette.map(entry => <Swatch key={entry.thread.key} thread={entry.thread} />)}
                             </div>
                             <table className="list-table">
-                                <thead><tr><th>Image</th><th>Floss</th><th>Name</th><th>Coverage</th><th>Match</th></tr></thead>
+                                <thead><tr><th>Image → floss</th><th>Floss</th><th>Name</th><th>Coverage</th><th>Match</th></tr></thead>
                                 <tbody>
                                     {palette.map(entry => (
                                         <tr key={entry.thread.key}>
-                                            <td><span className="pair-swatch">{entry.sources.slice(0, 3).map(hex => <Swatch key={hex} hex={hex} width={16} height={22} />)}</span></td>
-                                            <td><ThreadRef thread={entry.thread} /></td>
+                                            <td>
+                                                <span className="swatch-group image-pair" title={`Image colors | ${describeThread(entry.thread)}`}>
+                                                    <span className="image-pair-sources">
+                                                        {entry.sources.slice(0, 3).map(hex => <span key={hex} style={{ background: `#${hex}` }} />)}
+                                                    </span>
+                                                    <Swatch thread={entry.thread} width={36} height={28} />
+                                                </span>
+                                            </td>
+                                            <td><ThreadRef thread={entry.thread} swatch={false} /></td>
                                             <td className="muted">{entry.thread.name}</td>
                                             <td style={{ minWidth: 80 }}>
                                                 <div className="coverage-bar" style={{ width: `${Math.max(4, entry.share * 100)}%` }} />

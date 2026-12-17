@@ -1,10 +1,10 @@
 import { Download, PackagePlus, ShieldCheck, ShieldAlert, Trash2, Upload } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { Link } from 'react-router';
-import { BrandSelect } from '../components/BrandSelect';
+import { ThreadListInput } from '../components/ThreadListInput';
 import { Swatch } from '../components/Swatch';
 import { ThreadRef } from '../components/ThreadRef';
-import { BRANDS } from '../data/brands';
+import { BRANDS, getBrand } from '../data/brands';
 import { useCatalog } from '../data/catalog-context';
 import { parsePaletteText } from '../lib/palette-codec';
 import type { Thread } from '../models/thread';
@@ -49,17 +49,20 @@ export const StashPage = () => {
         threads: catalog.threadsByBrand[brand.id].filter(thread => stash[thread.key]),
     })).filter(group => group.threads.length > 0), [catalog, stash]);
 
+    const pending = useMemo(() => parsePaletteText(input, inputBrand, catalog.lookup), [input, inputBrand, catalog]);
+
     const add = (event: FormEvent) => {
         event.preventDefault();
-        const parsed = parsePaletteText(input, inputBrand, catalog.lookup);
-        addToStash(parsed.items);
-        setAddMessage([
-            parsed.items.length ? `Added ${parsed.items.length} color${parsed.items.length === 1 ? '' : 's'}.` : '',
-            parsed.unknown.length ? `Not found: ${parsed.unknown.join(', ')}` : '',
-        ].filter(Boolean).join(' '));
-        if (parsed.items.length) {
-            setInput('');
-        }
+        addToStash(pending.items);
+        const added = `Added ${pending.items.length} color${pending.items.length === 1 ? '' : 's'}.`;
+        // Keep unrecognised codes in the box (with their brand) so they can be corrected.
+        setAddMessage(pending.unknown.length ? `${added} Fix the unrecognised codes below to add them too.` : added);
+        let currentBrand = inputBrand;
+        setInput(pending.unknownTokens.map(({ token, brandId }) => {
+            const prefix = brandId !== currentBrand ? `${getBrand(brandId)?.name ?? brandId} ` : '';
+            currentBrand = brandId;
+            return prefix + token;
+        }).join(' '));
     };
 
     const exportBackup = () => downloadFile(
@@ -127,15 +130,18 @@ export const StashPage = () => {
             <div className="stack">
                 <form className="card stack" onSubmit={add}>
                     <h2>Add colors you own</h2>
-                    <p className="muted" style={{ margin: 0 }}>
-                        Paste or type numbers separated by spaces, commas or new lines. Add quantities after the code using <span className="mono">x2</span>, for example <span className="mono">ECRUx2</span>. Switch brands mid-list by typing a brand name, e.g. <span className="mono">310 321x2 Anchor 403</span>.
-                    </p>
+                    <ThreadListInput
+                        text={input}
+                        onTextChange={setInput}
+                        defaultBrand={inputBrand}
+                        onDefaultBrandChange={setInputBrand}
+                        label="Colors to add"
+                        minHeight={96}
+                    />
                     <div className="row-gap">
-                        <BrandSelect value={inputBrand} onChange={setInputBrand} aria-label="Brand" />
-                    </div>
-                    <textarea className="textarea" value={input} onChange={event => setInput(event.target.value)} aria-label="Colors to add" placeholder="310 321 3865 B5200 …" />
-                    <div className="row-gap">
-                        <button type="submit" className="btn btn-primary" disabled={!input.trim()}><PackagePlus size={16} /> Add to stash</button>
+                        <button type="submit" className="btn btn-primary" disabled={pending.items.length === 0}>
+                            <PackagePlus size={16} /> {pending.items.length > 1 ? `Add ${pending.items.length} colors to stash` : 'Add to stash'}
+                        </button>
                         {addMessage && <span role="status" className="muted">{addMessage}</span>}
                     </div>
                 </form>

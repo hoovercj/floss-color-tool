@@ -1,11 +1,11 @@
 import { ClipboardCopy, Link2, PackagePlus, Printer, Save, ShoppingCart, Trash2, Wand2 } from 'lucide-react';
-import { useDeferredValue, useEffect, useId, useMemo, useState } from 'react';
+import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { BrandMultiSelect } from '../components/BrandMultiSelect';
-import { BrandSelect } from '../components/BrandSelect';
+import { ThreadListInput } from '../components/ThreadListInput';
 import { AffiliateLabel, BuyLinks } from '../components/BuyLinks';
 import { DeltaChip } from '../components/DeltaChip';
-import { STASH_OPTION_ID, useCopyFeedback, useDebouncedValue, useStashThreads, useThreadPool } from '../components/hooks';
+import { STASH_OPTION_ID, useCopyFeedback, useStashThreads, useThreadPool } from '../components/hooks';
 import { Swatch } from '../components/Swatch';
 import { describeThread } from '../components/ThreadMatrix';
 import { ThreadRef } from '../components/ThreadRef';
@@ -55,18 +55,6 @@ export const PalettePage = () => {
 
     const deferredText = useDeferredValue(text);
     const parsed = useMemo(() => parsePaletteText(deferredText, defaultBrand, catalog.lookup), [deferredText, defaultBrand, catalog]);
-
-    // Report unrecognised codes only once the user pauses typing (or leaves the field), so half-typed
-    // codes aren't flagged; errors that get fixed disappear immediately.
-    const [editing, setEditing] = useState(false);
-    const debouncedText = useDebouncedValue(text, 1000);
-    const settled = !editing || debouncedText === text;
-    const debouncedUnknown = useMemo(
-        () => parsePaletteText(debouncedText, defaultBrand, catalog.lookup).unknown,
-        [debouncedText, defaultBrand, catalog],
-    );
-    const unknownToShow = settled ? parsed.unknown : debouncedUnknown.filter(token => parsed.unknown.includes(token));
-    const errorId = useId();
     const items: ResolvedItem[] = useMemo(
         () => parsed.items.map(item => ({ thread: catalog.byKey.get(item.key)!, qty: item.qty })),
         [parsed, catalog],
@@ -136,35 +124,14 @@ export const PalettePage = () => {
 
             <div className="two-col">
                 <section className="card stack">
-                    <div className="row-gap">
-                        <input className="input" style={{ flex: 1 }} placeholder="Palette name (optional)" aria-label="Palette name" value={name} onChange={event => setName(event.target.value)} />
-                        <label className="field">
-                            Default brand
-                            <BrandSelect value={defaultBrand} onChange={setDefaultBrand} />
-                        </label>
-                    </div>
-                    <textarea
-                        className="textarea"
-                        style={{ minHeight: 140 }}
-                        value={text}
-                        onChange={event => {
-                            setText(event.target.value);
-                            setEditing(true);
-                        }}
-                        onBlur={() => setEditing(false)}
-                        aria-label="Palette colors"
-                        aria-invalid={unknownToShow.length > 0}
-                        aria-describedby={unknownToShow.length > 0 ? errorId : undefined}
-                        placeholder={'310 321x2 3865 B5200\nAnchor 403 1'}
+                    <ThreadListInput
+                        text={text}
+                        onTextChange={setText}
+                        defaultBrand={defaultBrand}
+                        onDefaultBrandChange={setDefaultBrand}
+                        label="Palette colors"
+                        leading={<input className="input" style={{ flex: 1 }} placeholder="Palette name (optional)" aria-label="Palette name" value={name} onChange={event => setName(event.target.value)} />}
                     />
-                    {unknownToShow.length > 0 && (
-                        <p className="field-error" id={errorId} role="alert">
-                            Not recognised: {unknownToShow.join(', ')}
-                        </p>
-                    )}
-                    <p className="muted" style={{ margin: 0, fontSize: 13 }}>
-                        Separate codes with spaces, commas or new lines. Add quantities after the code using <span className="mono">x2</span>, for example <span className="mono">ECRUx2</span>. Type a brand name to switch brands.
-                    </p>
                     <div className="row-gap">
                         <button type="button" className="btn btn-primary" onClick={save} disabled={items.length === 0}><Save size={16} /> {savedId ? 'Update saved palette' : 'Save palette'}</button>
                         <button type="button" className="btn" onClick={() => shareFeedback.copy(shareUrl)} disabled={items.length === 0}>

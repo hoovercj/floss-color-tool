@@ -20,7 +20,8 @@ export interface SavedPalette {
 }
 
 export type RegionId = 'us' | 'ca' | 'uk' | 'de';
-export type MatchScope = 'all' | 'stash';
+/** Where suggested matches come from: every color, the stash (\"owned\") or favorites. */
+export type MatchScope = 'all' | 'stash' | 'favorites';
 export type ThemePreference = 'system' | 'light' | 'dark';
 
 export interface Settings {

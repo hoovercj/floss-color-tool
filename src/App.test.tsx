@@ -1,7 +1,7 @@
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from './App';
-import { compareStore, settingsStore, stashStore } from './state/user-data';
+import { compareStore, favoritesStore, settingsStore, stashStore } from './state/user-data';
 
 const renderAt = (path: string) => {
     window.history.pushState({}, '', `/floss-color-tool${path}`);
@@ -12,6 +12,7 @@ beforeEach(() => {
     stashStore.reset();
     compareStore.reset();
     settingsStore.reset();
+    favoritesStore.reset();
 });
 
 describe('App', () => {
@@ -82,7 +83,7 @@ describe('App', () => {
         await user.click(await screen.findByRole('button', { name: /Add 321 .* to my stash/ }));
         expect(stashStore.get()['dmc:321']).toEqual({ qty: 1 });
 
-        await user.click(screen.getByRole('button', { name: 'My stash' }));
+        await user.selectOptions(screen.getByRole('combobox', { name: 'Match from' }), 'owned');
         expect(screen.getByRole('columnheader', { name: 'Closest you own' })).toBeInTheDocument();
     });
 
@@ -131,10 +132,27 @@ describe('App', () => {
         expect(screen.queryByRole('alert')).not.toBeInTheDocument();
     });
 
-    it('labels the row filter and the match source on the browse toolbar', async () => {
+    it('reads the browse view options as a sentence and can match from favorites', async () => {
+        const user = userEvent.setup();
+        favoritesStore.set(['anchor:403']);
         renderAt('/dmc');
-        expect(await screen.findByRole('group', { name: 'Show' })).toBeInTheDocument();
-        expect(screen.getByRole('group', { name: 'Match from' })).toBeInTheDocument();
+        expect(await screen.findByRole('combobox', { name: 'Show' })).toHaveValue('all');
+        await user.selectOptions(screen.getByRole('combobox', { name: 'Match from' }), 'favorite');
+        expect(screen.getByRole('columnheader', { name: 'Closest favorite' })).toBeInTheDocument();
+        const row = screen.getByText('Black', { selector: 'td' }).closest('tr')!;
+        expect(within(row).getByText('403')).toBeInTheDocument();
+    });
+
+    it('adds to the stash from the shared list input and keeps unrecognised codes for fixing', async () => {
+        const user = userEvent.setup();
+        renderAt('/stash');
+        const input = await screen.findByRole('textbox', { name: 'Colors to add' });
+        expect(screen.getByRole('combobox', { name: 'Default brand' })).toHaveValue('dmc');
+        await user.type(input, '310 Anchor 403 99999');
+        await user.click(screen.getByRole('button', { name: /Add 2 colors to stash/ }));
+        expect(Object.keys(stashStore.get()).sort()).toEqual(['anchor:403', 'dmc:310']);
+        expect(input).toHaveValue('Anchor 99999');
+        expect(await screen.findByRole('alert')).toHaveTextContent('Not recognised: 99999');
     });
     it('builds a shopping list from a shared palette, excluding owned colors', async () => {
         stashStore.set({ 'dmc:310': { qty: 1 } });

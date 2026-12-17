@@ -4,7 +4,7 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { BrandSelect } from '../components/BrandSelect';
 import { BuyLinks } from '../components/BuyLinks';
 import { DeltaChip } from '../components/DeltaChip';
-import { nearestInPool, useProgressiveCount, useScrollToHash, useStashThreads, useToolbarHeight } from '../components/hooks';
+import { nearestInPool, useFavoriteThreads, useProgressiveCount, useScrollToHash, useStashThreads, useToolbarHeight } from '../components/hooks';
 import { Swatch } from '../components/Swatch';
 import { ThreadActions } from '../components/ThreadActions';
 import { describeThread, ThreadMatrix, type MatchGroup } from '../components/ThreadMatrix';
@@ -31,6 +31,7 @@ const BrowsePage = ({ brand }: { brand: Brand }) => {
     const stash = useStash();
     const favorites = useFavorites();
     const stashThreads = useStashThreads();
+    const favoriteThreads = useFavoriteThreads();
     const { hash } = useLocation();
     const navigate = useNavigate();
     const { compareBrandId, setCompareBrand } = useBrandPrefs(brand.id);
@@ -75,8 +76,9 @@ const BrowsePage = ({ brand }: { brand: Brand }) => {
     });
 
     const threads = catalog.threadsByBrand[brand.id];
-    const similarPool = scope === 'stash' ? stashThreads : threads;
-    const bestPool = scope === 'stash' ? stashThreads : catalog.threadsByBrand[compareBrand.id];
+    const personalPool = scope === 'stash' ? stashThreads : scope === 'favorites' ? favoriteThreads : undefined;
+    const similarPool = personalPool ?? threads;
+    const bestPool = personalPool ?? catalog.threadsByBrand[compareBrand.id];
 
     const rows = useMemo(() => threads.filter(thread => {
         if (rowFilter === 'owned' && !stash[thread.key]) {
@@ -122,23 +124,26 @@ const BrowsePage = ({ brand }: { brand: Brand }) => {
                         onChange={event => setQuery(event.target.value)}
                     />
                 </label>
-                <div className="field">
-                    <span id="show-label">Show</span>
-                    <div className="segmented" role="group" aria-labelledby="show-label">
-                        {(['all', 'owned', 'favorites'] as RowFilter[]).map(value => (
-                            <button key={value} type="button" aria-pressed={rowFilter === value} onClick={() => setRowFilter(value)}>
-                                {value === 'all' ? 'All' : value === 'owned' ? 'Owned' : 'Favorites'}
-                            </button>
-                        ))}
-                    </div>
-                </div>
-                <div className="field">
-                    <span id="match-from-label">Match from</span>
-                    <div className="segmented" role="group" aria-labelledby="match-from-label">
-                        <button type="button" aria-pressed={scope === 'all'} onClick={() => setScope('all')} title="Suggest matches from every color">All colors</button>
-                        <button type="button" aria-pressed={scope === 'stash'} onClick={() => setScope('stash')} title="Only suggest colors you own">My stash</button>
-                    </div>
-                </div>
+                <p className="view-sentence">
+                    <span className="view-clause">
+                        <label htmlFor="row-filter">Show</label>
+                        <select id="row-filter" className="select select-inline" value={rowFilter} onChange={event => setRowFilter(event.target.value as RowFilter)}>
+                            <option value="all">all</option>
+                            <option value="owned">owned</option>
+                            <option value="favorites">favorite</option>
+                        </select>
+                        <span>colors.</span>
+                    </span>
+                    <span className="view-clause">
+                        <label htmlFor="match-scope">Match from</label>
+                        <select id="match-scope" className="select select-inline" value={scope} onChange={event => setScope(event.target.value as MatchScope)}>
+                            <option value="all">all</option>
+                            <option value="stash">owned</option>
+                            <option value="favorites">favorite</option>
+                        </select>
+                        <span>colors.</span>
+                    </span>
+                </p>
             </div>
 
             {scope === 'stash' && stashThreads.length === 0 && (
@@ -146,6 +151,11 @@ const BrowsePage = ({ brand }: { brand: Brand }) => {
                     <span>
                         Your stash is empty, so there's nothing to match against yet. Add colors you own with the package button on any row, or paste a list on the <Link to="/stash">My stash</Link> page.
                     </span>
+                </p>
+            )}
+            {scope === 'favorites' && favoriteThreads.length === 0 && (
+                <p className="notice" role="status">
+                    <span>You have no favorites yet, so there's nothing to match against. Add some with the star button on any row.</span>
                 </p>
             )}
 
@@ -157,8 +167,8 @@ const BrowsePage = ({ brand }: { brand: Brand }) => {
                         {/* Spans swatch, number and name; on narrow screens the name column is hidden, so it spans two. */}
                         <th colSpan={3} className="th-wide">{brand.name} color</th>
                         <th colSpan={2} className="th-narrow">{brand.name} color</th>
-                        <th className="col-best">{scope === 'stash' ? 'Closest you own' : `Closest ${compareBrand.name}`}</th>
-                        <th className="col-similar">{scope === 'stash' ? 'Also in your stash' : `Similar ${brand.name}`}</th>
+                        <th className="col-best">{scope === 'stash' ? 'Closest you own' : scope === 'favorites' ? 'Closest favorite' : `Closest ${compareBrand.name}`}</th>
+                        <th className="col-similar">{scope === 'stash' ? 'Also in your stash' : scope === 'favorites' ? 'Also in your favorites' : `Similar ${brand.name}`}</th>
                         <th className="col-actions"><span className="visually-hidden">Actions</span></th>
                     </tr>
                 </thead>
@@ -283,12 +293,15 @@ const ThreadDetail = ({ thread, brand }: { thread: Thread; brand: Brand }) => {
     const catalog = useCatalog();
     const { matchScope } = useSettings();
     const stashThreads = useStashThreads();
+    const favoriteThreads = useFavoriteThreads();
     const { detailBrandIds, detailBrandsCustomized, addDetailBrand, removeDetailBrand, resetDetailBrands } = useBrandPrefs(brand.id);
 
     const groups: MatchGroup[] = [
         ...(matchScope === 'stash'
             ? [{ id: 'stash', title: 'Your stash', matches: nearestInPool(thread, stashThreads, MATCH_COUNT), empty: 'Stash is empty', showBrand: true }]
-            : []),
+            : matchScope === 'favorites'
+                ? [{ id: 'favorites', title: 'Your favorites', matches: nearestInPool(thread, favoriteThreads, MATCH_COUNT), empty: 'No favorites yet', showBrand: true }]
+                : []),
         { id: brand.id, title: `Similar ${brand.shortName}`, matches: nearestInPool(thread, catalog.threadsByBrand[brand.id], MATCH_COUNT) },
         ...detailBrandIds.map(id => {
             const other = getBrand(id)!;

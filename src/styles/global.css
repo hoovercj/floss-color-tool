@@ -1538,3 +1538,54 @@ tbody.targeted .thread-row td {
     font-size: 13px;
     font-weight: 600;
 }
+
+.thread-list-help {
+    margin: 0;
+    font-size: 13px;
+}
+
+/* Image colors (stacked when several merged into one floss) joined to the matching floss. */
+.image-pair-sources {
+    display: flex;
+    flex-direction: column;
+    width: 36px;
+    height: 28px;
+}
+
+.image-pair-sources > span {
+    flex: 1;
+}
+
+/* Toolbar view options phrased as a sentence: "Show [all] colors. Match from [all] colors." */
+.view-sentence {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 14px;
+    margin: 0;
+    color: var(--text-muted);
+}
+
+.view-clause {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+
+.select-inline {
+    min-height: 28px;
+    padding: 0 22px 0 6px;
+    border: none;
+    border-bottom: 2px solid var(--accent);
+    border-radius: 0;
+    background-color: transparent;
+    color: var(--text);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.select-inline:hover {
+    background-color: var(--accent-soft);
+}

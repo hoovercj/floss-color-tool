@@ -8,6 +8,8 @@ export interface ParsedPalette {
     items: PaletteItem[];
     /** Tokens that could not be matched to a thread, as typed. */
     unknown: string[];
+    /** Each unrecognised token with the brand that was in effect for it. */
+    unknownTokens: { token: string; brandId: string }[];
 }
 
 const aliasKey = (text: string): string => text.toLowerCase().replace(/[\s&_-]+/g, '');
@@ -35,7 +37,7 @@ const ITEM_PATTERN = /^(?:([a-z][\w-]*):)?([^\s*(:]+?)(?:[x*](\d+)|\((\d+)\))?$/
 export const parsePaletteText = (text: string, defaultBrandId: string, lookup: ThreadLookup): ParsedPalette => {
     let brandId = defaultBrandId;
     const quantities = new Map<string, number>();
-    const unknown: string[] = [];
+    const unknownTokens: { token: string; brandId: string }[] = [];
 
     const tokens = text.split(/[\s,;]+/).filter(Boolean);
     for (let index = 0; index < tokens.length; index++) {
@@ -50,7 +52,7 @@ export const parsePaletteText = (text: string, defaultBrandId: string, lookup: T
 
         const match = ITEM_PATTERN.exec(token);
         if (!match) {
-            unknown.push(token);
+            unknownTokens.push({ token, brandId });
             continue;
         }
         const [, brandPrefix, rawCode, suffixQty, parenQty] = match;
@@ -58,7 +60,7 @@ export const parsePaletteText = (text: string, defaultBrandId: string, lookup: T
         if (brandPrefix) {
             const prefixed = resolveBrand(brandPrefix);
             if (!prefixed) {
-                unknown.push(token);
+                unknownTokens.push({ token, brandId });
                 continue;
             }
             brandId = prefixed;
@@ -66,14 +68,14 @@ export const parsePaletteText = (text: string, defaultBrandId: string, lookup: T
 
         const thread = lookupCode(lookup, brandId, rawCode);
         if (!thread) {
-            unknown.push(token);
+            unknownTokens.push({ token, brandId });
             continue;
         }
         const qty = rawQty ? Math.max(1, parseInt(rawQty, 10)) : 1;
         quantities.set(thread.key, (quantities.get(thread.key) ?? 0) + qty);
     }
 
-    return { items: [...quantities].map(([key, qty]) => ({ key, qty })), unknown };
+    return { items: [...quantities].map(([key, qty]) => ({ key, qty })), unknown: unknownTokens.map(entry => entry.token), unknownTokens };
 };
 
 const lookupCode = (lookup: ThreadLookup, brandId: string, rawCode: string): Thread | undefined =>
