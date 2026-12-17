@@ -6,8 +6,8 @@ import type { RegionId } from './state/user-data';
  */
 export const SITE_CONFIG = {
     repoUrl: 'https://github.com/hoovercj/floss-color-tool',
-    /** Shown on the About page for data corrections and takedown requests. */
-    contactEmail: '',
+    /** Shown on the About page for color corrections, requests and takedown requests. */
+    contactEmail: 'floss@codyhoover.com',
 
     support: {
         /** e.g. 'https://ko-fi.com/yourname' — use Ko-fi's "Free" plan (0% fee on tips). */

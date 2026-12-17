@@ -40,9 +40,9 @@ export const AboutPage = () => {
                 Screen colors are approximations. Monitors, dye lots, sheen and lighting all change how floss looks, so check real skeins before committing to a large project.
             </p>
             <p>
-                {SITE_CONFIG.contactEmail
-                    ? <>Spotted a wrong color, or have a request? Email <a href={`mailto:${SITE_CONFIG.contactEmail}`}>{SITE_CONFIG.contactEmail}</a>.</>
-                    : <>Spotted a wrong color? <a href={`${SITE_CONFIG.repoUrl}/issues`} target="_blank" rel="noopener noreferrer">Open an issue</a>.</>}
+                Spotted a wrong color?{' '}
+                {SITE_CONFIG.contactEmail && <><a href={`mailto:${SITE_CONFIG.contactEmail}`}>Email me</a> or </>}
+                <a href={`${SITE_CONFIG.repoUrl}/issues`} target="_blank" rel="noopener noreferrer">{SITE_CONFIG.contactEmail ? 'open an issue' : 'Open an issue'}</a>.
             </p>
 
             <h2 id="privacy">Privacy</h2>
@@ -89,6 +89,13 @@ export const AboutPage = () => {
                     </p>
                 </>
             )}
+
+            <h2 id="source">Source</h2>
+            <p>
+                Floss Color Tool is open source. The code and color data are on{' '}
+                <a href={SITE_CONFIG.repoUrl} target="_blank" rel="noopener noreferrer">GitHub</a>.
+            </p>
+            <p className="muted">Brand names are trademarks of their owners. This site is not affiliated with any manufacturer.</p>
         </div>
     );
 };

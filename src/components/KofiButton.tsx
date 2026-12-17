@@ -18,7 +18,7 @@ export const KofiButton = ({ compact = false }: { compact?: boolean }) => {
             title="Support Floss Color Tool on Ko-fi"
         >
             <img className="kofi-cup" src={`${import.meta.env.BASE_URL}ko-fi-cup.png`} alt="" width={22} height={18} />
-            <span className="kofi-text">Buy me some floss</span>
+            <span className="kofi-text">Buy me a coffee</span>
         </a>
     );
 };

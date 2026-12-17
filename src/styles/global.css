@@ -272,7 +272,7 @@ p {
 }
 
 .app-header[data-layout^="wrap"] .app-header-inner {
-    row-gap: 0;
+    row-gap: 8px;
     padding-top: 4px;
 }
 
@@ -349,33 +349,6 @@ p {
 
 .page-header p {
     margin: 0;
-}
-
-.app-footer {
-    border-top: 1px solid var(--border);
-    margin-top: 32px;
-    padding: 20px 16px 32px;
-    color: var(--text-muted);
-    font-size: 13px;
-}
-
-.app-footer-inner {
-    max-width: 1280px;
-    margin: 0 auto;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 24px;
-    justify-content: space-between;
-}
-
-.footer-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 16px;
-}
-
-.footer-links a {
-    color: var(--text-muted);
 }
 
 /* ---------- Controls ---------- */
@@ -1547,7 +1520,7 @@ tbody.targeted .thread-row td {
 }
 
 @media print {
-    .app-header, .app-footer, .toolbar, .no-print {
+    .app-header, .toolbar, .no-print {
         display: none !important;
     }
 

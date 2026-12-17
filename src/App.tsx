@@ -1,6 +1,6 @@
 import { BrowserRouter, Route, Routes } from 'react-router';
 import { ErrorBoundary } from './components/ErrorBoundary';
-import { Footer, Header } from './components/Layout';
+import { Header } from './components/Layout';
 import { CatalogProvider } from './data/catalog-context';
 import { AboutPage } from './pages/AboutPage';
 import { BrowseRoute } from './pages/BrowsePage';
@@ -28,7 +28,6 @@ const App = () => (
                 </CatalogProvider>
             </ErrorBoundary>
         </main>
-        <Footer />
     </BrowserRouter>
 );
 
