@@ -11,7 +11,7 @@ export const SITE_CONFIG = {
 
     support: {
         /** e.g. 'https://ko-fi.com/yourname' — use Ko-fi's "Free" plan (0% fee on tips). */
-        kofiUrl: '',
+        kofiUrl: 'https://ko-fi.com/codyh',
         /** e.g. 'https://github.com/sponsors/yourname' */
         githubSponsorsUrl: '',
     },
