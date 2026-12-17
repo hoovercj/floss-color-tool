@@ -10,3 +10,6 @@ globalThis.ResizeObserver ??= class {
     unobserve() {}
     disconnect() {}
 };
+
+// jsdom doesn't implement scrollIntoView.
+Element.prototype.scrollIntoView ??= function scrollIntoView() {};

@@ -98,13 +98,14 @@ describe('App', () => {
         expect(compareStore.get()).toHaveLength(1);
         expect(screen.getAllByRole('option')[0]).toHaveAttribute('aria-selected', 'true');
 
-        await user.click(screen.getByRole('button', { name: /Search in brands: All brands/ }));
+        await user.click(screen.getByRole('button', { name: /Search in brands: DMC, Anchor/ }));
         await user.click(screen.getByRole('button', { name: 'Only Anchor' }));
         expect(screen.getByRole('button', { name: /Search in brands: Anchor/ })).toBeInTheDocument();
+        expect(settingsStore.get().compareSearchBrands).toEqual(['anchor']);
         await user.click(search);
         const anchorOptions = await screen.findAllByRole('option');
         expect(anchorOptions.every(option => option.textContent?.startsWith('Anchor'))).toBe(true);
-        await user.click(anchorOptions[0]);
+        await user.click(anchorOptions.find(option => option.getAttribute('aria-selected') === 'false')!);
         expect(compareStore.get()).toHaveLength(2);
 
         const [first] = compareStore.get();

@@ -6,6 +6,7 @@ import { AffiliateLabel, BuyLinks } from '../components/BuyLinks';
 import { DeltaChip } from '../components/DeltaChip';
 import { useCopyFeedback, useStashThreads } from '../components/hooks';
 import { Swatch } from '../components/Swatch';
+import { describeThread } from '../components/ThreadMatrix';
 import { ThreadRef } from '../components/ThreadRef';
 import { BRANDS, getBrand } from '../data/brands';
 import { useCatalog } from '../data/catalog-context';
@@ -110,7 +111,7 @@ export const PalettePage = () => {
         setName(saved.name);
     };
 
-    const shoppingText = shopping.map(({ thread, qty }) => `${getBrand(thread.brandId)?.name} ${thread.code} ${thread.name} × ${qty}`).join('\n');
+    const shoppingText = shopping.map(({ thread, qty }) => [getBrand(thread.brandId)?.name, thread.code, thread.name].filter(Boolean).join(' ') + ` × ${qty}`).join('\n');
 
     return (
         <div className="page">
@@ -155,7 +156,7 @@ export const PalettePage = () => {
                     </div>
                     {items.length > 0 && (
                         <div className="palette-strip" aria-label="Palette preview">
-                            {items.map(item => <Swatch key={item.thread.key} thread={item.thread} title={`${getBrand(item.thread.brandId)?.shortName} ${item.thread.code} ${item.thread.name}`} />)}
+                            {items.map(item => <Swatch key={item.thread.key} thread={item.thread} title={describeThread(item.thread)} />)}
                         </div>
                     )}
                 </section>

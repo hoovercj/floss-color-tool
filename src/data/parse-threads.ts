@@ -57,11 +57,14 @@ export const parseThreadCsv = (csv: string, brand: Brand): Thread[] => {
 
         // Multi-color threads are compared using their perceptual (Lab) average.
         const lab = stops.length > 1 ? averageLab(stops.map(hexToLab)) : hexToLab(stops[0]);
+        const name = values[nameIndex] ?? '';
         return {
             key: threadKey(brand.id, code),
             brandId: brand.id,
             code,
-            name: values[nameIndex],
+            // Some brands use the color name as the code (Classic Colorworks "Almost Auburn");
+            // don't repeat it as a separate name.
+            name: name.toLowerCase() === code.toLowerCase() ? '' : name,
             hex: stops.length > 1 ? labToHex(lab) : stops[0],
             stops: stops.length > 1 ? stops : undefined,
             type,

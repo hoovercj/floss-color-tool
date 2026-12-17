@@ -35,4 +35,10 @@ describe('parseThreadCsv', () => {
     it('rejects rows with invalid colors', () => {
         expect(() => parseThreadCsv('code,name,hex\n1,Oops,XYZ', brand)).toThrow(/line 2/);
     });
+
+    it('drops names that only repeat the code', () => {
+        const [thread] = parseThreadCsv('code,name,hex\nAlmost Auburn,Almost Auburn,8A453D', brand);
+        expect(thread.code).toBe('Almost Auburn');
+        expect(thread.name).toBe('');
+    });
 });

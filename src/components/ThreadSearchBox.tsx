@@ -115,7 +115,7 @@ export const ThreadSearchBox = ({ candidates, selectedKeys, onToggle, placeholde
                                     <Swatch thread={thread} width={26} height={22} />
                                     <span className="combo-brand">{brand?.shortName}</span>
                                     <span className="code">{thread.code}</span>
-                                    <span className="combo-name">{thread.name !== thread.code ? thread.name : ''}</span>
+                                    <span className="combo-name">{thread.name}</span>
                                     <span className="combo-check" aria-hidden>{selected && <Check size={15} />}</span>
                                 </li>
                             );

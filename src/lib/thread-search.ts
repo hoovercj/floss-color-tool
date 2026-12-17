@@ -72,7 +72,9 @@ export const searchThreads = (query: string, candidates: readonly Thread[], limi
 
     const scored: { thread: Thread; group: number; order: number }[] = [];
     pool.forEach((thread, index) => {
-        if (!wordPatterns.every(pattern => pattern.test(thread.name))) {
+        // Codes made of words (Classic Colorworks "Almost Auburn") are searched like names.
+        const searchable = /[a-z]{3}/i.test(thread.code) ? `${thread.name} ${thread.code}` : thread.name;
+        if (!wordPatterns.every(pattern => pattern.test(searchable))) {
             // Plain number searches ("321", "45") match codes instead of names.
             const code = thread.code.toLowerCase();
             if (colorFamily || words.length !== 1 || !code.startsWith(words[0])) {
@@ -82,7 +84,7 @@ export const searchThreads = (query: string, candidates: readonly Thread[], limi
             return;
         }
         if (colorFamily) {
-            const namedIt = familyNamePattern?.test(thread.name) ?? false;
+            const namedIt = familyNamePattern?.test(searchable) ?? false;
             if (!namedIt && !inColorFamily(thread.lab, colorFamily)) {
                 return;
             }

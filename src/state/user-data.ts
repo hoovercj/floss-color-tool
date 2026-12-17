@@ -31,6 +31,8 @@ export interface Settings {
     compareBrand?: string;
     /** Brand columns in the expanded row (besides "Similar …"); a computed default is used when unset. */
     detailBrands?: string[];
+    /** Brands searched on the Compare page; defaults to DMC and Anchor when unset. */
+    compareSearchBrands?: string[];
 }
 
 export const MAX_COMPARE = 8;

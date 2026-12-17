@@ -46,4 +46,9 @@ describe('searchThreads', () => {
     it('returns nothing for an empty query', async () => {
         expect(searchThreads('  ', await getAll()).results).toEqual([]);
     });
+
+    it('searches codes that are words, like Classic Colorworks names', async () => {
+        const { results } = searchThreads('auburn', await getAll());
+        expect(results.map(thread => thread.key)).toContain('classic-colorworks:Almost Auburn');
+    });
 });

@@ -224,7 +224,7 @@ const ThreadRow = memo(({ thread, brand, similarPool, bestPool, targeted }: Thre
                         <ChevronRight size={16} />
                     </button>
                 </td>
-                <td className="col-swatch"><Swatch thread={thread} width="100%" height={26} title={`${thread.name} (#${thread.hex})`} /></td>
+                <td className="col-swatch"><Swatch thread={thread} width="100%" height={26} title={`${thread.name || thread.code} (#${thread.hex})`} /></td>
                 <td className="col-code"><span className="code">{thread.code}</span><span className="mobile-name">{thread.name}</span></td>
                 <td className="col-name">{thread.name}</td>
                 <td className="col-best">

@@ -1,5 +1,5 @@
 import { Link2, Trash2, X } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { ALL_BRAND_IDS, BrandMultiSelect } from '../components/BrandMultiSelect';
 import { DeltaChip } from '../components/DeltaChip';
@@ -12,7 +12,9 @@ import { useCatalog } from '../data/catalog-context';
 import { deltaE2000, readableTextColor } from '../lib/color';
 import { encodePalette, parsePaletteText } from '../lib/palette-codec';
 import type { Thread } from '../models/thread';
-import { MAX_COMPARE, setCompare, toggleCompare, useCompare } from '../state/user-data';
+import { MAX_COMPARE, setCompare, toggleCompare, updateSettings, useCompare, useSettings } from '../state/user-data';
+
+const DEFAULT_SEARCH_BRANDS = ['dmc', 'anchor'];
 
 const shortLabel = (thread: Thread) => `${getBrand(thread.brandId)?.shortName} ${thread.code}`;
 
@@ -21,7 +23,12 @@ export const ComparePage = () => {
     const tray = useCompare();
     const [searchParams, setSearchParams] = useSearchParams();
     const shared = searchParams.get('c');
-    const [brandFilter, setBrandFilter] = useState<string[]>(ALL_BRAND_IDS);
+    const { compareSearchBrands } = useSettings();
+    // Saved settings may come from an older version of the site, so validate their shape.
+    const brandFilter = Array.isArray(compareSearchBrands)
+        ? ALL_BRAND_IDS.filter(id => compareSearchBrands.includes(id))
+        : DEFAULT_SEARCH_BRANDS;
+    const setBrandFilter = (brandIds: string[]) => updateSettings({ compareSearchBrands: brandIds });
     const { copied, copy } = useCopyFeedback();
 
     const sharedKeys = useMemo(
@@ -32,10 +39,11 @@ export const ComparePage = () => {
     const threads = keys.map(key => catalog.byKey.get(key)).filter((thread): thread is Thread => Boolean(thread));
     const editable = !sharedKeys;
 
+    const brandKey = brandFilter.join();
     const candidates = useMemo(() => {
-        const brands = new Set(brandFilter);
+        const brands = new Set(brandKey.split(','));
         return catalog.all.filter(thread => brands.has(thread.brandId));
-    }, [catalog, brandFilter]);
+    }, [catalog, brandKey]);
 
     const shareUrl = `${window.location.origin}${import.meta.env.BASE_URL}compare?c=${encodePalette(threads.map(thread => ({ key: thread.key, qty: 1 })))}`;
 
@@ -87,7 +95,7 @@ export const ComparePage = () => {
                                     <Link to={threadHref(thread)} className="compare-swatch-code">
                                         <span className="compare-swatch-brand">{getBrand(thread.brandId)?.shortName}</span> <span className="code">{thread.code}</span>
                                     </Link>
-                                    {thread.name && thread.name !== thread.code && <span>{thread.name}</span>}
+                                    {thread.name && <span>{thread.name}</span>}
                                     <span className="mono compare-swatch-hex">#{thread.hex}</span>
                                 </div>
                                 {editable && (
@@ -102,8 +110,9 @@ export const ComparePage = () => {
                     {threads.length > 1 && (
                         <section className="card">
                             <h2>How different they look</h2>
+                            <p className="muted">Each cell shows the row's color on the left and the column's color on the right.</p>
                             <div style={{ overflowX: 'auto' }}>
-                                <table className="matrix">
+                                <table className="matrix pair-matrix">
                                     <thead>
                                         <tr>
                                             <th />
@@ -133,7 +142,20 @@ export const ComparePage = () => {
                                                 </th>
                                                 {threads.map(column => (
                                                     <td key={column.key}>
-                                                        {row.key === column.key ? <span className="muted">—</span> : <DeltaChip deltaE={deltaE2000(row.lab, column.lab)} />}
+                                                        {row.key === column.key ? (
+                                                            <div className="pair-cell">
+                                                                <span className="pair-cell-swatch" style={{ background: swatchBackground(row) }} />
+                                                                <span className="pair-cell-label muted">Same thread</span>
+                                                            </div>
+                                                        ) : (
+                                                            <div className="pair-cell" title={`${shortLabel(row)} | ${shortLabel(column)}`}>
+                                                                <span className="pair-cell-swatch">
+                                                                    <span style={{ background: swatchBackground(row) }} />
+                                                                    <span style={{ background: swatchBackground(column) }} />
+                                                                </span>
+                                                                <DeltaChip deltaE={deltaE2000(row.lab, column.lab)} />
+                                                            </div>
+                                                        )}
                                                     </td>
                                                 ))}
                                             </tr>
