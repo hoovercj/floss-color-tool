@@ -98,13 +98,18 @@ export const Header = () => {
         const update = () => {
             const style = getComputedStyle(inner);
             const available = inner.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+            if (available <= 0) {
+                // Not laid out (e.g. hidden or a test environment): keep the current layout.
+                return;
+            }
             const actions = width('[data-measure="actions"]');
             const fullLogo = width('[data-measure="logo"]');
             // On very narrow screens the logo drops its name before the support button would be squeezed.
             const compact = fullLogo + actions + HEADER_GAP > available;
             const logo = compact ? width('[data-measure="logo-mark"]') : fullLogo;
-            setCompactLogo(compact);
-            setLayout(chooseLayout(available, logo, width('[data-measure="nav-labels"]'), width('[data-measure="nav-icons"]'), actions));
+            const next = chooseLayout(available, logo, width('[data-measure="nav-labels"]'), width('[data-measure="nav-icons"]'), actions);
+            setCompactLogo(current => (current === compact ? current : compact));
+            setLayout(current => (current === next ? current : next));
         };
         update();
         const observer = new ResizeObserver(update);
