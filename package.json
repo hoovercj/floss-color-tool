@@ -1,6 +1,7 @@
 {
   "name": "floss-color-tool",
   "version": "1.0.0",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "homepage": "https://www.codyhoover.com/floss-color-tool",
