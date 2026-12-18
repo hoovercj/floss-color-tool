@@ -21,9 +21,11 @@ const useApplyTheme = () => {
 };
 
 const LogoMark = () => (
-    <svg className="logo-mark" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M5 5l14 14M19 5L5 19" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-    </svg>
+    <img className="logo-mark" src={`${import.meta.env.BASE_URL}floss-icon-final-192.png`} width="44" height="44" alt="" />
+);
+
+const LogoLockup = () => (
+    <img className="logo-lockup" src={`${import.meta.env.BASE_URL}floss-navbar-logo.png`} width="172" height="50" alt="" />
 );
 
 const NavItem = ({ to, icon, label, badge, active }: { to: string; icon: ReactNode; label: string; badge?: number; active?: boolean }) => (
@@ -147,8 +149,7 @@ export const Header = () => {
         <header className="app-header" ref={headerRef} data-layout={layout}>
             <div className="app-header-inner" ref={innerRef}>
                 <Link to="/" className="logo" aria-label="Floss Color Tool">
-                    <LogoMark />
-                    {!compactLogo && <span>Floss Color Tool</span>}
+                    {compactLogo ? <LogoMark /> : <LogoLockup />}
                 </Link>
                 <nav className="main-nav" aria-label="Main" data-labels={layout.endsWith('labels') ? 'shown' : 'hidden'}>
                     {navItems}
@@ -156,7 +157,7 @@ export const Header = () => {
                 <div className="header-actions">{actions}</div>
             </div>
             <div className="header-measure" ref={measureRef} aria-hidden="true" inert>
-                <span className="logo" data-measure="logo"><LogoMark /><span>Floss Color Tool</span></span>
+                <span className="logo" data-measure="logo"><LogoLockup /></span>
                 <span className="logo" data-measure="logo-mark"><LogoMark /></span>
                 <nav className="main-nav" data-labels="shown" data-measure="nav-labels">{navItems}</nav>
                 <nav className="main-nav" data-labels="hidden" data-measure="nav-icons">{navItems}</nav>

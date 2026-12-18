@@ -196,7 +196,7 @@ p {
     display: flex;
     align-items: center;
     gap: 16px;
-    min-height: 52px;
+    min-height: 64px;
     max-width: 1280px;
     margin: 0 auto;
     padding: 0 16px;
@@ -217,8 +217,10 @@ p {
     color: var(--text);
 }
 
-.logo-mark {
-    color: var(--primary);
+.logo-mark,
+.logo-lockup {
+    display: block;
+    object-fit: contain;
 }
 
 .main-nav {

@@ -3,8 +3,13 @@
   "name": "Embroidery Floss Color Tool for Finding Alternatives and Substitutes for DMC and Anchor Embroidery Threads",
   "icons": [
     {
-      "src": "favicon.ico",
+      "src": "floss-icon-final-192.png",
       "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "floss-icon-final-512.png",
+      "sizes": "512x512",
       "type": "image/png"
     }
   ],
