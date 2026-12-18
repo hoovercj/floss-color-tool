@@ -217,10 +217,40 @@ p {
     color: var(--text);
 }
 
-.logo-mark,
 .logo-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.logo-mark {
     display: block;
+    width: 40px;
+    height: 40px;
     object-fit: contain;
+}
+
+.logo-wordmark {
+    display: block;
+    width: 169px;
+    height: 27px;
+    background: var(--primary);
+    mask-position: center;
+    mask-repeat: no-repeat;
+    mask-size: contain;
+    -webkit-mask-position: center;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-size: contain;
+}
+
+:root[data-theme="dark"] .logo-wordmark {
+    background: var(--text);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) .logo-wordmark {
+        background: var(--text);
+    }
 }
 
 .main-nav {

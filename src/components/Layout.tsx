@@ -25,7 +25,16 @@ const LogoMark = () => (
 );
 
 const LogoLockup = () => (
-    <img className="logo-lockup" src={`${import.meta.env.BASE_URL}floss-navbar-logo.png`} width="172" height="50" alt="" />
+    <span className="logo-lockup">
+        <LogoMark />
+        <span
+            className="logo-wordmark"
+            style={{
+                maskImage: `url("${import.meta.env.BASE_URL}floss-navbar-wordmark.png")`,
+                WebkitMaskImage: `url("${import.meta.env.BASE_URL}floss-navbar-wordmark.png")`,
+            }}
+        />
+    </span>
 );
 
 const NavItem = ({ to, icon, label, badge, active }: { to: string; icon: ReactNode; label: string; badge?: number; active?: boolean }) => (
