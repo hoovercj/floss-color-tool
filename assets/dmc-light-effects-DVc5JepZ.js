@@ -1,0 +1,38 @@
+var e=`code,name,hex
+E5200,Snow White,FAFAFF
+E940,Glow White,FCFCFC
+E155,Blue Violet MD DK,7665AB
+E168,Pewter V LT,ABB3B7
+E130,Gemstone,815160
+E135,Golden Dawn,59913D
+E211,Lavender LT,D6B5E3
+E301,Mahogany MD,994725
+E307,Fluorescent Yellow,FBDE18
+E310,Black,000000
+E316,Mauve Antique MD,AF6A7F
+E317,Pewter Grey,4F5460
+E321,Red,AC0025
+E334,Blue Baby MD,4A75A6
+E415,Pearl Grey,9FA6B1
+E436,Tan,B97C4A
+E677,Old Gold V LT,EACF8E
+E699,Green,005F3D
+E990,Fluorescent Green,00703E
+E703,Chartreuse,60A746
+E718,Plum,A7206F
+E746,White Off,FAF1C7
+E747,Blue Sky V LT,ADDBE1
+E815,Garnet MD,700D23
+E818,Pink Baby,FFD0D2
+E825,Blue DK,1B4F86
+E898,Brown Coffee V DK,4A2E23
+E966,Green Baby MD,8DBF8E
+E967,Apricot V LT,FFBEA9
+E3685,Mauve V DK,6A1836
+E3747,Violet Blue V LT,ADBADF
+E3821,Straw,E3B044
+E3837,Lavender Ultra DK,6C3681
+E3843,Blue Electric,0081C7
+E3849,Teal Green LT,44918D
+E3852,Straw V DK,C3801B
+`;export{e as default};

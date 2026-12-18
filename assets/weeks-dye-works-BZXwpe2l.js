@@ -1,0 +1,360 @@
+var e=`code,name,hex
+1083,Bashful,D5D6E0
+1086,Icicle,D4DBDB
+1088,White Lightning,D8D0CB
+1091,Whitewash,E7E1DA
+1092,Grits,E2DACE
+1094,Linen,E6D1BF
+1098,Queen Anne,E2CAB5
+1101,Light Khaki,CFBB9D
+1103,Baby's Breath,D7C3BD
+1105,Arrowhead,DBC9BA
+1106,Beige,DBC4A0
+1107,Cattail,D5C0B0
+1108,Honeysuckle,EAD2AB
+1109,Angel Hair,E5D0BB
+1110,Parchment,DECDB5
+1111,Fawn,E5D0B4
+1112,Banana Pudding,E5C9A4
+1113,Moonglow,DFD1A6
+1114,Lemonade,DDD7C7
+1115,Banana Popsicle,E2D3B2
+1116,Shasta,AD9660
+1118,Goldenrod,DFC48B
+1119,Daffodil,D8D067
+1120,Wasabi,CFD2B2
+1121,Straw,DBAD80
+1122,Winter Wheat,C9A97D
+1123,Cornsilk,CDBA8C
+1124,Sandcastle,D6B57F
+1126,Coleus,B68288
+1127,Skinny Dip,E3C9B4
+1129,Peach Fuzz,E6BFB1
+1131,Peach,D5A98C
+1132,Saltwater Taffy,D4AF9C
+1133,Conch,DFC0AF
+1134,Cherub,E7C8B9
+1135,Meredith's Pink,D6BDC6
+1136,Carnation,C9A195
+1137,Rose Quartz,C894B5
+1138,Sophie's Pink,EFC0C8
+1139,Chablis,E3C8C2
+1141,Foxglove,BDB8B7
+1146,Clara,C1A173
+1147,Oyster,B89E9F
+1150,Spanish Moss,9E9084
+1151,Pebble,B8A28E
+1152,King Mackerel,AAA8AE
+1153,Galvanized,B5A095
+1154,Graphite,857874
+1155,Blue Heron,92A4B2
+1156,Grape Ice,9C96A7
+1161,Hydrangea,C8C8D8
+1166,Sea Foam,B3C3B4
+1171,Dove,A9AD9C
+1173,Grey,BAAA93
+1174,Tin Roof,B3AD9F
+1176,Pewter,8995A7
+1181,Cape Cod,93A3A7
+1183,Artichoke,BAB88F
+1186,Wisteria,A5A488
+1189,Butter Bean,C7BF8E
+1191,Dried Sage,B5B98E
+1193,Guacamole,ABA55C
+1194,Broom Tree,BEB282
+1196,Taupe,C0B294
+1198,London Fog,958763
+1201,Putty,B9A16D
+1206,White Chocolate,B9AE9D
+1211,White Walnut,C7AE95
+1216,Caramel,BCB8AB
+1219,Oak,C6A27C
+1221,Latte,AF9C8C
+1222,Driftwood,B29378
+1223,Schneckley,B48E36
+1223a,Bees Knees,C69C58
+1224,Amber,DB9846
+1225,Tiger's Eye,B46C19
+1226,Butterscotch,BC8A54
+1227,Bright Leaf,B5732F
+1228,Pecan,BB6D2C
+1228a,Cinnamon Twist,B15A28
+1229,Chickpea,CD8C4B
+1230,Havana,835A29
+1231,Neapolitan,A48978
+1232,Palomino,966D3A
+1232a,Oilcloth,8E6E44
+1233,Cocoa,896036
+1235,Roasted Figs,93431C
+1238,Cappuchino,BF8A71
+1239,Flatfish,856947
+1240,Dirt Road,AB8240
+1241,Desert,9E9588
+1246,Sage,B2985B
+1251,Hosta,949A96
+1256,Thyme,9E955C
+1259,Pamilco,7F7156
+1261,Celadon,AA9E69
+1264,Loden,9F8B31
+1265,Garrison Green,84733A
+1266,Caper,5F522B
+1267,Kris' Bon Bons,632B22
+1268,Molasses,523424
+1269,Chestnut,763E27
+1270,Rum Raisin,4F181E
+1271,Bark,5C4A2D
+1272,Tatanka,3D241F
+1273,Grape Vine,6B492F
+1274,Terrapin,4F4B35
+1276,Blue Spruce,5D6F4B
+1277,Collards,535A34
+1279,Holly,0D4B30
+1280,Verdigris,86A68C
+1281,Mallard,558A88
+1282,Ocean,147C88
+1283,Mount. Mist (var),203B39
+1284,Cadet,5A8072
+1285,Twilight,1A4655
+1286,Salt Glaze,6285A4
+1288,River Rock,835F5D
+1289,Stepping Stone,58383C
+1290,River Otter,7B5F4D
+1291,Basil,9D7B7E
+1295,Blackboard,665D65
+1296,Dolphin,7E807D
+1298,Gunmetal,484246
+1299,Porpoise,92807D
+1300,Seagull,B1A297
+1300a,Chia,887772
+1301,Julian,A36790
+1302,Pelican Grey,7A6B55
+1303,Charcoal,302F31
+1304,Onyx,241F1C
+1305,Merlin,191441
+1306,Navy,04345C
+1307,Americana,02376D
+1309,Michael's Navy,07234E
+1311,Taffeta,47314A
+1313,Purple Haze,8E627B
+1316,Mulberry,402037
+1317,Eggplant,433345
+1318,Concord,772852
+1321,Williamsburg,861E36
+1323,Cranberry Ice,631431
+1326,Rust,63301D
+1329,Blackberry,540448
+1330,Baked Apple,AF2D39
+1331,Brick,862027
+1332,Red Pear,C2656D
+1333,Lancaster Red,97061E
+1334,Merlot,83021A
+1336,Raspberry,85072F
+1337,Raspberry Tart,AF688C
+1339,Bordeaux,67032E
+1343,Boysenberry,830538
+2020,Amethyst,A77BA7
+2101,Miami,0A6095
+2102,Fathom,141F31
+2103,Pea Coat,16272C
+2104,Deep Sea,20485C
+2104a,Winnie B Blue,5E8CA3
+2106,Santorini,C4CED7
+2107,Blue Jeans,4E6D80
+2107a,Blue Suede,2E3F59
+2108,Battleship,686C7C
+2108a,Shepard's Blue,78778B
+2109,Morris Blue,C5D4DB
+2110,Jay Bird,91A6AD
+2111,Sky,698DA6
+2112,Glacial Melt,4F949F
+2113,Union Blue,4F8AAD
+2114,Santa Cruz,024B86
+2116,Blue Fescue,8AB0B2
+2118,Blue Topaz,389EB0
+2120,Capri,71B0B7
+2121,Bermuda,87ACAF
+2126,Madras,B5B3C1
+2129,Robin's Egg,9CD2E2
+2131,Aqua,96CBC3
+2133,Island Breeze,8CC8C7
+2135,Turquoise,0A9FA4
+2136,Caribbean,5EBDB3
+2139,Sea Glass,2CC6C2
+2141,Lagoon,4FBBA2
+2142,Islamorada,047672
+2149,Peacock,026F9C
+2151,Gulf,89B9A6
+2152,Kentucky Bluegrass,307C76
+2153,Cypress,2A655D
+2156,Hunter,547948
+2158,Juniper,37442F
+2159,Seaweed,515A42
+2161,Julep,83A3A2
+2166,Bayberry,739D80
+2168,Monkey Grass,537047
+2171,Emerald,8AA781
+2173,Envy,068C44
+2176,Meadow,B9D1A3
+2181,Cactus,93BAA6
+2186,Iceberg,B0C8BF
+2191,Granny Smith,ABCFB6
+2194,Lily Pad,615522
+2195,Grassland,7B7841
+2196,Scuppernong,9E9C5A
+2197,Oscar,866E23
+2198,Ivy,89976F
+2199,Tarragon,766F52
+2200,Kudzu,9C9064
+2201,Moss,7E7715
+2202,Bullfrog,5E5916
+2202a,Apple Pucker,91AD42
+2203,Chartreuse,C2E88D
+2204,Absinthe,9FD949
+2204a,Paris Green,93C42A
+2205,Grasshopper,9A9427
+2206,Pistachio,BCBC73
+2207,Pepperoncini,BCB019
+2208,Lichen,D8B531
+2210,Citronella,CFC58A
+2211,Olive,C09E3A
+2213,Beehive,B6834B
+2216,Citron,B8B081
+2217,Lemon Chiffon,ECD956
+2218,Sally's Sunshine,F0D28C
+2219,Whiskey,D8A236
+2220,Curry,E3B231
+2221,Gold,D2B166
+2221a,Yukon Gold,EEC47B
+2222,Cornbread,D89E68
+2223,Saffron,FCD682
+2224,Squash,E6AC27
+2225,Marigold,F5AA1C
+2225a,Marmalade,E99C49
+2226,Carrot,EE8951
+2227,Daylily,F4A871
+2228,Pumpkin,F5631C
+2229,Jack-O-Lantern,6F4520
+2230,Clockwork,EA6B33
+2230a,Persimmon,EF6A15
+2231,Mimosa,E8AD8C
+2233,Hot Rod,F98D2F
+2234,Autumn Leaves,F9825D
+2235,Blaze,F72D05
+2236,Copper,A15B30
+2237,Hazelnut,A25222
+2238,Sweet Potato,D2551C
+2239,Terra Cotta,CB5534
+2239a,Carolina Cecil,AB3320
+2240,Red Rocks,AB0D14
+2240a,Cardinal,B9040C
+2241,Chrysanthemum,DA5F3B
+2242,Cognac,C2582D
+2243,Cantaloupe,F4867A
+2244,Grenadine,F13E33
+2245,Grapefruit,EB1B1C
+2246,Sunset,F99C7B
+2247,Flamingo,E88B94
+2248,Cherry Vanilla,E8A4C0
+2249,Sockeye,F68B83
+2251,Mexicali,DA948E
+2254,Cinnabar,D08373
+2256,Adobe,B65B4C
+2258,Aztec Red,E03355
+2259,Cayenne,9C0A19
+2260,Sun Dried,A60314
+2261,Sedona,891240
+2262,Watermelon Punch,EF1647
+2263,Begonia,D31655
+2264,Garnet,A6022D
+2265,Strawberry Fields,DC0C5C
+2266,Turkish Red,BA0218
+2266a,Louisiana Hot Sauce,B2011A
+2267,Ladybug,730221
+2268,Fire,F2080E
+2268a,Candy Apple,DB021B
+2269,Liberty,E50327
+2271,Peony,ED8CAE
+2272,Busy Lizzie,D4819B
+2274,Romance,C40B52
+2275,Crepe Myrtle,F298A7
+2275a,Bubble Gum,FD79A6
+2276,Camellia,ED85A1
+2280,Emma's Pink,EDA1B5
+2281,Mauve,A2839B
+2282,Charlotte's Pink,D19296
+2284,Madison Rose,D08C91
+2285,Pink Sand,C28C83
+2286,Thistle,B29591
+2289,Lavender Rose,D0A2B8
+2291,Sugar Plum,B979C3
+2293,Dahlia,BE248D
+2296,Sweet Pea,80588F
+2301,Lavender,816CAE
+2306,Blue Aster,C99BD5
+2311,Cyclamen,82448A
+2316,Iris,6B4371
+2321,Plum,81637F
+2326,Stone,9D6F58
+2329,Purple Majesty,550D60
+2331,Violet,431F57
+2333,Peoria Purple,876BA9
+2334,Lilac,B7A6C2
+2335,Jealousy,AC1663
+2336,Ultaviolet,592389
+2337,Periwinkle,7D8FB4
+2338,Purple Rain,140956
+2339,Blue Bonnet,0D67AC
+2342,Dutch Iris,899DBE
+3500,Sand,DCC7C4
+3550,Williamsburg Blue,3E4983
+3850,Williamsburg Red,7E1A4D
+3860,Crimson,5C0214
+3900,Kohl,1B181C
+3910,Mascara,151115
+3940,Okefenokee,1A383C
+3950,Chesapeake,162C2E
+3960,Teal Frost,4C7575
+4101,Trick or Treat,C87405
+4103,Harvest,C47B61
+4105,Noel,B67956
+4107,Confetti,0E797F
+4109,Love,A9397B
+4111,Lucky,8B9F6C
+4113,Spring Bouquet,DAD2D4
+4115,Mother's Day,B07396
+4117,Father's Day,022A69
+4119,Independence,DDB1C5
+4121,Indian Summer,78012A
+4123,Celebration,CEAABE
+4125,Snowflake,DADFE9
+4127,Mermaid,93A16B
+4129,Swamp Water,4C3931
+4131,Fiesta,F17726
+4133,Old Glory,B895A9
+4135,Foliage,6E907D
+4137,Santa Claus,CCA1BA
+4139,Bethlehem,86528A
+4141,Clam Shell,C2BCBD
+4143,Calypso,FDB95F
+4145,Azaleas,E14A88
+4147,Spumoni,C9A5B9
+4149,Beach Comber,BABED3
+4151,Peach Cobbler,CD9F99
+6550,Bluecoat Blue,459FD8
+6650,Buttercup,F5EADC
+6850,Bluecoat Red,E93D68
+1090,Chantilly,ECE9D4
+1130,Butterfly Kisses,E3AB7E
+1258,Olive Branch,8E7F68
+1312,Catmint,B79CBC
+1319,Acai Berry,5D2F3E
+2253,Sanguine,D59C88
+4153,Berry Splash,E35183
+4155,Tobacco Road,9A5D35
+1122a,Coquina,DAC9A9
+1225a,Liquid Gold,CC7C12
+1227a,Turmeric,E18B28
+1301a,Battle Axe,7D7F7D
+2197a,Pickled Okra,7E6624
+2258a,Let Freedom Ring,B10621
+`;export{e as default};
